@@ -1,4 +1,4 @@
-### Basic Classes and Interfaces (Getter/Setter) for All Records
+
 Mutagen provides C# classes and interfaces for all records it supports.
 
 Here's an example of what an interface for the `Potion` record might look like:
