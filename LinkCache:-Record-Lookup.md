@@ -2,9 +2,9 @@ Records commonly have "pointers" to other records via [FormLink](ModKey%2C-FormK
 - **A relative context to look up against**.  Is the lookup relative to a single `Mod`, or a `LoadOrder`?
 - **Work to be done** to iterate over all records in a `Mod` or `LoadOrder`, so that it can be determined if the record is present.
 
-In Mutagen, this is handled by creating `LinkCache`s.  These help give the user direct control over:
+In Mutagen, these concepts are contained in an object called `LinkCache`.  These objects help give the user direct control over:
 - What to link against
-- How long to persist any linking caches
+- How long to persist any cached information about lookups
 
 ## Creating a LinkCache
 ```
@@ -28,6 +28,10 @@ if (npc.Race.TryResolve(linkCache, out var race))
 {
    System.Console.WriteLine($"{npc.EditorID} was of race {race.EditorID}");
 }
+else
+{
+   System.Console.WriteLine($"{npc.EditorID} had no race, or it wasn't found");
+}
 ```
 
 ### Lookup Optimizations
@@ -43,13 +47,15 @@ One aspect of this that might not be immediately apparent is that a LinkCache on
 If later a record is queried contained in a mod deeper than 3 levels, it will then do the additional work to search deeper into the LoadOrder.
 
 ### Cache Lifetime Control
-`LinkCache` objects cache information about past lookups, so the information can be returned immediately for subsequent lookups.  Because a `LinkCache` is just an object the user created, they can choose how long they want the cache to persist.  If a cache is becoming too big and is a strain on memory usage, for example, a user can choose to make a new instance, or `.Clear()` the cache.  A `LinkCache` can be made once for the lifetime of the program, or they can be created and released to GC frequently (at the expense of lost lookup work).  The user is in charge of choosing the patterns that suit their needs best.
+`LinkCache` objects cache information about past lookups, so the information can be returned immediately for subsequent lookups.  One aspect of this is that an internal `Dictionary<FormKey, IMajorRecord>` exists, where a `LinkCache` retains references to the `MajorRecord`s it found.  This can ruin the low memory footprint of the [Binary Overlay](Binary-Overlay-Concepts) pattern.  As such, it might be important for a user to have control over when/how caches are retained.
+
+Because a `LinkCache` is just an object the user created, they can choose how long they want the cache to persist.  If a cache is becoming too big and is a strain on memory usage, a user can choose to make a new instance or `.Clear()` the cache.  A `LinkCache` can be made once for the lifetime of the program, or they can be created and released to GC frequently (at the expense of lost lookup work).  The user is in charge of choosing the patterns that suit their needs best.
 
 ### Modification Safety
-One important thing to note about `LinkCache`s is that they are not "modification safe".  This means that if a `Mod` or `LoadOrder` is modified, then `LinkCache` objects looking at them are no longer reliable.  
+One important thing to note about `LinkCache`s is that they are not "modification safe".  This means that if a `Mod` or `LoadOrder` is modified, then existing `LinkCache` objects looking at them are no longer reliable.  
 
 New `LinkCache`s should be constructed after any modifications that:
 - Add or Remove a `MajorRecord` in a mod
 - If `Mod`s are added/removed/reordered on a `LoadOrder`
 
-Changing values inside of a `MajorRecord` (Name/Health/etc) is safe to do, without the need of worrying about `LinkCache` corruption.
+Changing values inside of a `MajorRecord` (Name/Health/etc) is safe to do and will not cause `LinkCache` corruption.
