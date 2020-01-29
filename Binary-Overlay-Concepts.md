@@ -1,19 +1,33 @@
 # Reasoning for an Alternate Pattern
+### Memory Usage is Frontloaded
 One of the downsides of typical importing is that all the data must be read into an object upfront and continues existing in memory until the object is released to the GC.  Many operations only want to process each record once and then move on.  They do not need all the records to exist in memory at the same time and would actually prefer if they weren't.
 
+### User Must Specify Interest
+Additionally, the user must specify to the import function all of the record types that they are interested in.  Otherwise, the import function will parse and create records for everything in the mod, wasting time and memory usage.  If the user fails to list a record type, but then proceeds to query for them, then bugs can occur.
+
+### All Records are Parsed (for Interest Groups)
+When a specific Group is marked for interest and imported, all aspects of those Records are parsed and created in memory with no regard to whether the user will actually make use of them all.  This is a lot of wasted work and memory usage for data that will go unused.
+
 # Introduction to Overlay Concepts
-The Binary Overlay concept is an alternate method of importing/reading mods in an on-demand and transient way.  Here's how it looks:
+The Binary Overlay concept is an alternate method of importing/reading mods in an on-demand and transient way. 
 ```
 using (var stream = new FileStream("C:/Steam/blah/blah/Oblivion.esm", FileMode.Open))
 {
    IOblivionModGetter mod = OblivionMod.CreateFromBinaryOverlay(stream);
 }
 ```
-**One noticable difference is that it returns a `Getter` interface.**  You can only read from an overlay.  You cannot modify it.
+Some differences:
+### It returns a `Getter` interface.
+You can only read from an overlay.  You cannot modify it.
 
-Another noticable difference is the `using` statement on a FileStream.  **This is because the overlay pattern retains a constant open stream to the file while in use.**  The using statement makes sure to close that connection when we're done.
+### Requires an open Stream
+Binary Overlays keep reference to an open stream, so they can read it as appropriate.  This helps parse things in a lazy fashion, so that only the applicable data is processed and in-memory.
 
-With the overlay pattern, a mod object is returned almost immediately for use after having done almost no parsing.  As the user accesses members of the mod interface, the **parsing is done on demand for only the member accessed**.  As a record is discarded by the user after processing, it gets released to the GC for cleanup. 
+### No Up Front Parsing Work
+With the overlay pattern, a mod object is returned almost immediately for use after having done almost no parsing.  As the user accesses members of the `Mod`, the parsing is done on demand for only the members accessed.
+
+### No Persistent References to Records or Memory
+Binary Overlays keep no internal references to any record objects.  This means that when a user is done working with something and discards it, the GC is allowed to immediately clean it up.
 
 # Concrete Example
 It might be useful to walk through a concrete example, and some of the mechanics going on under the hood.  Consider this code:
@@ -23,8 +37,10 @@ using (var stream = new FileStream("C:/Steam/blah/blah/Oblivion.esm", FileMode.O
    IOblivionModGetter mod = OblivionMod.CreateFromBinaryOverlay(stream);
    foreach (var potion in mod.Potions.Records)
    {
-      if (!potion.EditorID_IsSet) continue;
-      System.Console.WriteLine(potion.EditorID);
+      // Check if the record has an EditorID, and get it
+      if (!potion.EditorID.TryGet(out var edid)) continue;
+      // Print the result
+      System.Console.WriteLine(edid);
    }
 }
 ```
@@ -32,29 +48,27 @@ This code is intended to print each Potion's Editor ID to the console.
 
 ### What work is actually done by this code?
 - A file is opened
-- A class that implements `IOblivionModGetter` and has a reference to the file stream is instantiated.
-- Quick skip-over parsing of the data is done to locate the locations of the Groups in the file.  Any memory used for this is released.
+- An overlay class that implements `IOblivionModGetter` and has a reference to the file stream is instantiated.
+- Quick skip-over parsing of the file is done to locate the locations of the Groups.
 - User accesses the Potion Group.
 - A Group overlay object is created, and the Potion Group's raw bytes are read from the file.
 - Group overlay object marks all locations of Potion records in its data.
 - User loops over all Potions in the Group.
 - For each loop iteration, an `IPotionGetter` overlay object is created, pointing to the memory location for that record.
 - The potion overlay object marks the location of all subrecords it contains.
-- The user checks if the EditorID is set.  The overlay object can tell by whether a location is marked for EDID.
-- The user accesses the EditorID member of `IPotionGetter`.
+- The user retrieves the EditorID (once), and checks if is set.
 - The EDID subrecord is parsed from the byte array as a string and returned.
 - The string is printed to the console.
-- After loop is over, the filestream is closed.
+- After loop is over, the stream is closed.
 
 ### What are some things that were not done?
-- No groups besides Potion were parsed. Their top level locations were noted, but no contents were processed.
-- No subrecords were parsed, except EDID.
+- No Groups besides Potion were parsed. Their top level locations were noted, but no contents were processed.
+- No subrecords were parsed, except EditorID (EDID).
 - No object had a reference to all the Potion records, so as to keep their contents in memory.  The Group object simply has a list of locations.  The user has the only reference to any Potion record at any given moment, and as soon as they were done with it was cleaned up.
-- No extra code was written by the user to help indicate they were only interested in Potions or EDIDs.  Writing code that accessed Potions was the implicit indication of interest itself.
+- No extra code was written by the user to help indicate they were only interested in Potions or EditorIDs.  Writing code that accessed them was the implicit indication of interest itself.
 
 # Summary Overview
-
-The Binary Overlay concept is a powerful tool that can be used for vast speed/memory improvements for certain jobs.  It is suggested for use in most importing scenarios.  Actual normal record objects should generally be used when constructing new/modified records for output.
+The Binary Overlay concept is a powerful tool that can be used for vast speed/memory improvements for certain jobs.  It is suggested for use in most importing scenarios.  Actual normal record objects should generally be reserved for use when constructing new/modified records for output.
 
 ### Pros
 - Much faster as there is no parsing of fields that are not used.
@@ -69,10 +83,10 @@ The Binary Overlay concept is a powerful tool that can be used for vast speed/me
 # Best Practices
 As noted above, the Overlay pattern has the downside that repeated access of properties means repeated parsing of the same data.  While this may sound scary at first, it shouldn't pose much of a problem in most scenarios as parsing is very quick.  Most caching solutions that attempt to "fix" this quality will probably be slower and come with the additional downside of bloating memory usage.
 
-However, this parse-per-access quality does encourage a slightly different coding pattern.  Ideally you still want to access properties as little as possible when you can.  Here are some suggestions and tricks:
+However, this parse-per-access quality does encourage a slightly different coding pattern if you want to squeeze out the tiniest optimization.  Ideally you still want to access properties as little as possible when you can.  Here are some suggestions and tricks:
 
 ### Save to Variable
-Here is an example of very slight misuse (when using an Overlay):
+Here is an example of very slight misuse (only when using an Overlay):
 ```
 if (npcOverlay.EditorID != null)
 {
@@ -85,15 +99,15 @@ Why is this bad practice?  Because `npcOverlay.EditorID` was accessed twice, and
 One simple way to reduce access calls when you know you're going to be doing several in a row is to just save the single access to a variable:
 ```
 var editorID = npcOverlay.EditorID;
-if (editorID  != null)
+if (editorID != null)
 {
     System.Console.WriteLine($"NPC's EditorID was: {editorID});
 }
 ```
-This is a simple way to remove the redundant parse.
+This is a simple way to remove the redundant access/parse.
 
 ### TryGet Pattern
-It is a common pattern, however, that a member might not be set.  An alternate way of dealing with this is via the TryGet pattern:
+It is a very common pattern that a member might not be set.  An alternate way of dealing with this (if the API is preferable) is via the TryGet pattern:
 ```
 if (npcOverlay.EditorID.TryGet(out var editorID))
 {
