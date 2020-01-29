@@ -7,7 +7,7 @@
   * [[Binary Exporting]]
   * [[Load Order Mechanics]]
   * [[ModKey, FormKey, FormLink]]
-  * [[Linking and Record Lookup]]
+  * [[LinkCache: Record Lookup]]
   * [[New Records / Duplication / Overriding]]
   * [[Masks]]
   * [[Equality Checks]]
