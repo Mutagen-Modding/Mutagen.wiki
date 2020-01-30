@@ -8,7 +8,7 @@
   * [[Load Order Mechanics]]
   * [[ModKey, FormKey, FormLink]]
   * [[LinkCache: Record Lookup]]
-  * [[New Records / Duplication / Overriding]]
+  * [[Records: Create, Duplicate, Override]]
   * [[Masks]]
   * [[Equality Checks]]
   * [[Binary Format Complexity Abstraction]]
