@@ -11,5 +11,6 @@
   * [[Records: Create, Duplicate, Override]]
   * [[Masks]]
   * [[Equality Checks]]
+  * [[Flags and Enums]]
   * [[Binary Format Complexity Abstraction]]
   * [[Low Level Record Parsing Tools]]
