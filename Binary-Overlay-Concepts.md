@@ -116,3 +116,17 @@ if (npcOverlay.EditorID.TryGet(out var editorID))
 ```
 
 This provides a nice if-exists-then-do pattern, where `EditorID` is only parsed once, and then its result exposed for use if it existed.
+
+### Safe Navigation Operator
+In C#, a call on a potentially null member can be short circuited easily by adding a Safe Navigation Operator (`?`).  This does a null check, and only calls the function or retrieves the data if it is not null.  Here's how it might be used:
+```
+System.Console.WriteLine($"NPC's EditorID was {npcOverlay.EditorID?.ToString()}");
+```
+`ToString()` is only called if EditorID is not null.  It has the upside of only accessing the property once before calling the function, and so is proper practice when calling functions on Overlay members that could be null.
+
+### Null Coalescing Operator
+Another common operator related to potentially null items is the Null Coalescing operator (`??`).  This checks if an item is null, and if so, returns a second value.
+```
+System.Console.WriteLine($"NPC's EditorID was {npcOverlay.EditorID ?? "UNKNOWN"}");
+```
+This will access and return EditorID, unless it is null, at which point "UNKNOWN" will be returned and printed.  It also has the upside of only accessing the property once before calling the function, and so is proper practice when accessing Overlay members that could be null.
