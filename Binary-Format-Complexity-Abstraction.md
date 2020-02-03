@@ -9,6 +9,8 @@ Most seasoned modders are familiar with the 4 character record headers. `EDID` i
 
 Most of these concepts are unnecessary in Mutagen.  Any member is exposed via its readable name: `npc.EditorID`, `npc.Name`, and `npc.Model`.  As such, there is no possibility of typos or misqueries, no need to remember the more obscure header strings, and no possibility of type mishandling.  Any typo or attempt to access a non-existent member will be caught by the compiler, instead of a failed string query at runtime.
 
+-------
+
 Depending on demand, it would be possible to add this generic RecordType query functionality to the system, if some users enjoyed working in that fashion.  It would likely be exposed as an index accessor:
 
 ```public object this[RecordType type] { get; set; }```
