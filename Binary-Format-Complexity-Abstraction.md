@@ -1,4 +1,4 @@
-Bethesda's binary format contains a lot implementation complexities that are unrelated to the actual content of the records.  A lot of times the exposure of these details are a source of confusion, without adding much upside in the way of flexibility or power into the hands of the user.  Mutagen attempts to abstract these complexities away so that the end user is dealing with the distilled record contents more directly, rather than wading through the gritty specifics that only matter in the context of their binary format on disk.
+Bethesda's binary format contains a lot implementation complexities that are unrelated to the actual content of the records.  A lot of times the exposure of these details are a source of confusion, and don't add much upside in the way of flexibility or power into the hands of the user.  Mutagen attempts to abstract these complexities away so that the end user is dealing with the distilled record content more directly, rather than wading through the gritty specifics that only matter in the context of their binary format on disk.
 
 # FormKeys and FormLinks
 This topic was covered in detail in the [ModKey, FormKey, FormLink](ModKey%2C-FormKey%2C-FormLink#formkeys) section, and so will not be covered here.
@@ -11,11 +11,63 @@ This topic was covered in detail in the [ModKey, FormKey, FormLink](ModKey%2C-Fo
 # List Mechanics
 There are a lot of varying list formats in the binary format:
 - Repeated subrecords, with their Record Header as the delimiter.  Unknown amount.
-  (SPLO) records in Oblivion
-- Extra subrecord /w the count of items in the list.  This can then be followed by repeated subrecords with Record Headers, or headerless raw data of known lengths.
-  (Keyword lists
+  (SPLO records in Oblivion)
+- Extra prepended subrecord /w the count of items in the list.  This can then be followed by repeated subrecords with Record Headers, or headerless raw data of known lengths.
+  (Keyword lists in Skyrim)
 - 
 
 # Global/Gamesetting types
+The Global and Gamesetting records contain many different types of data while each having their own unique rules of communicating what type of data they contain.  For example, `Global` records have a special subrecord `FNAM` with a single char `i`, `f`, `s` to symbolize the float field it contains should be interpreted as an `int`, `float`, or `short`.  `GameSetting` on the other hand prepends a character to its EditorID to communicate what type of data is stored in its `DATA` subrecord.
+
+This complexity is abstracted away by Mutagen by offering strongly typed subclasses for Globals and Gamesettings.  `GlobalInt`, `GlobalFloat`, `GameSettingInt`, `GameSettingString`, `GameSettingBool`, etc.  These subclasses expose a strongly typed member of the correct type to the user while internally handling the most of the details.
+
+Creating a new Global/Gamesetting might look like:
+```
+mod.Globals.Add(
+    new GlobalInt(mod.GetNextFormKey())
+    {
+        EditorID = "AnIntGlobal",
+        Data = 1234
+    });
+mod.Globals.Add(
+    new GlobalFloat(mod.GetNextFormKey())
+    {
+        EditorID = "AFloatGlobal",
+        Data = 1234.5
+    });
+mod.GameSettings.Add(
+    new GameSettingString(mod.GetNextFormKey())
+    {
+        EditorID = "AStringGameSetting",
+        Data = "HelloWorld"
+    });
+mod.GameSettings.Add(
+    new GameSettingFloat(mod.GetNextFormKey())
+    {
+        EditorID = "AFloatGameSetting",
+        Data = 1234.5
+    });
+```
+
+Note: For GameSettings, the EditorID stores the type data as its first character.  Any EditorID you set will automatically be processed to have the correct starting character.  As such, all GameSettings should have their EditorIDs set.
+
+Reading Globals/GameSettings consists of checking/casting the records to their correct subtype.  One easy way to do this is to use a switch:
+```
+foreach (GameSetting setting in mod.GameSettings.Records)
+{
+   switch (setting)
+   {
+       case GameSettingString stringSetting:
+           System.Console.WriteLine($"Found a string setting: {stringSetting.EditorID}");
+           System.Console.WriteLine($"   Value: {stringSetting.Data}");
+           break;
+       case GameSettingBool boolSetting:
+           System.Console.WriteLine($"Found a bool setting: {stringSetting.EditorID}");
+           System.Console.WriteLine($"   Value: {(stringSetting.Data ? "ON!" : "OFF!")}");
+           break;
+   }
+}
+```
 
 # PathGrid Point Zipping
+
