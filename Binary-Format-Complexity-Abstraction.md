@@ -5,8 +5,23 @@ This topic was covered in detail in the [ModKey, FormKey, FormLink](ModKey%2C-Fo
 
 # Record Types
 ## Four Character Headers
+Most seasoned modders are familiar with the 4 character record headers. `EDID` is `Editor ID`.  `FULL` is `Name`.  `MODL` is `Model`.  
 
+Most of these concepts are unnecessary in Mutagen.  Any member is exposed via its readable name: `npc.EditorID`, `npc.Name`, and `npc.Model`.  As such, there is no possibility of typos or misqueries, no need to remember the more obscure header strings, and no possibility of type mishandling.  Any typo or attempt to access a non-existent member will be caught by the compiler, instead of a failed string query at runtime.
+
+Depending on demand, it would be possible to add this generic RecordType query functionality to the system, if some users enjoyed working in that fashion.  It would likely be exposed as an index accessor:
+
+```public object this[RecordType type] { get; set; }```
+
+This would allow the user to do things such as:
+```
+string edid = (string)npc["EDID"];
+edid += " Modified";
+npc["EDID"] = edid;
+```
+This pattern requires a lot of knowledge by the user that cannot be garnered or confirmed by the compiler.  The user needs to know "EDID" is a valid record, and that it points to an object of type `string`, which they must then cast to for use.  Any mistakes will be seen at runtime, rather than compile time.
 ## Alternate Headers
+Additionally, some common Record Types have alternate versions to denote different fields.  A common example of this is the `Model` Record Type `MODL`.
 
 # List Mechanics
 There are a lot of varying list formats in the binary format:
