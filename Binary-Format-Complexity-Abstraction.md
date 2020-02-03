@@ -70,4 +70,6 @@ foreach (GameSetting setting in mod.GameSettings.Records)
 ```
 
 # PathGrid Point Zipping
+Path grid information in records such as Oblivion's `Road` are stored in two separate subrecord lists that need to be considered together in order to get the complete structure.  The points themselves are stored in the list `PGRP`, while the information about the connections between points is stored in `PGRR`.  If you want to know what points have what connections, you need to offset your queries into the `PGRR` subrecord properly.  Each Point exposes the number of connections it has.  Then, to find the connections for Point #7, you have to offset your query into `PGRR` by 12 * the number of connections Points #1-6 had.  You then have to extract the number of connection floats appropriate for Point #7, based on the number of connections it says it has.
 
+Mutagen abstracts this "zipping" work for you and offers a simple `IList<RoadPoint> Points;` member on `Road`.  Each `RoadPoint` has a `IList<P3Float> Connections;` with all the connections related to that point.  All the complexity of the dual subrecords is hidden from the user, and they can just manipulate these lists directly in a more straightforward and familiar fashion.
