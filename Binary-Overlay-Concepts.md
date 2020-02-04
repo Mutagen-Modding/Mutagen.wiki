@@ -11,9 +11,9 @@ When a specific Group is marked for interest and imported, all aspects of those 
 # Introduction to Overlay Concepts
 The Binary Overlay concept is an alternate method of importing/reading mods in an on-demand and transient way. 
 ```
-using (var stream = new FileStream("C:/Steam/blah/blah/Oblivion.esm", FileMode.Open))
+using (IOblivionModGetter mod = OblivionMod.CreateFromBinaryOverlay("C:/Steam/blah/blah/Oblivion.esm"))
 {
-   IOblivionModGetter mod = OblivionMod.CreateFromBinaryOverlay(stream);
+    // Code accessing the mod
 }
 ```
 Some differences:
@@ -32,9 +32,8 @@ Binary Overlays keep no internal references to any record objects.  This means t
 # Concrete Example
 It might be useful to walk through a concrete example, and some of the mechanics going on under the hood.  Consider this code:
 ```
-using (var stream = new FileStream("C:/Steam/blah/blah/Oblivion.esm", FileMode.Open))
+using (IOblivionModGetter mod = OblivionMod.CreateFromBinaryOverlay("C:/Steam/blah/blah/Oblivion.esm"))
 {
-   IOblivionModGetter mod = OblivionMod.CreateFromBinaryOverlay(stream);
    foreach (var potion in mod.Potions.Records)
    {
       // Check if the record has an EditorID, and get it
@@ -77,6 +76,7 @@ The Binary Overlay concept is a powerful tool that can be used for vast speed/me
 
 ### Cons:
 - The source stream must remain open for the lifetime of the overlay.
+- Any access of the mod or group objects can only be done if the stream is open.
 - Overlays are readonly, so copies to new objects must be made if user wishes to modify contents.
 - Parsing is done on access, which means repeated accesses means multiple parsing of the same data.  
 
