@@ -21,7 +21,7 @@ Some differences:
 You can only read from an overlay.  You cannot modify it.
 
 ### Requires an open Stream
-Binary Overlays keep reference to an open stream, so they can read it as appropriate.  This helps parse things in a lazy fashion, so that only the applicable data is processed and in-memory.
+Binary Overlays keep reference to an open stream internally, so they can read it as appropriate.  This helps parse things in a lazy fashion, so that only the applicable data is processed and in-memory.  Binary Overlay objects implement IDisposable, which closes the stream when they are disposed.  Putting them in `using` statements to close when appropriate is good practice.
 
 ### No Up Front Parsing Work
 With the overlay pattern, a mod object is returned almost immediately for use after having done almost no parsing.  As the user accesses members of the `Mod`, the parsing is done on demand for only the members accessed.
