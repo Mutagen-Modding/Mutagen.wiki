@@ -2,7 +2,7 @@
 * API and Feature Set
   * [[Classes and Interfaces]]
   * [[Binary Importing]]
-  * [[CopyIn]]
+  * [[Copy Functionality]]
   * [[Binary Overlay Concepts]]
   * [[Binary Exporting]]
   * [[Load Order Mechanics]]
