@@ -1,5 +1,5 @@
 * [[Home]]
-* [[Auto Generated Record Suite]]
+* [[Generated Record Suite]]
   * [[Classes, Interfaces, and Record Presence]]
   * [[Binary Importing]]
   * [[Copy Functionality]]
