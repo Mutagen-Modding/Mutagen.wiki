@@ -1,6 +1,6 @@
 * [[Home]]
 * API and Feature Set
-  * [[Classes and Interfaces]]
+  * [[Classes, Interfaces, and Record Presence]]
   * [[Binary Importing]]
   * [[Copy Functionality]]
   * [[Binary Overlay Concepts]]
