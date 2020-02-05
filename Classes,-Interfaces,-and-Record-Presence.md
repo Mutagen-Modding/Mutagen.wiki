@@ -73,11 +73,11 @@ Most Bethesda subrecords are optional; They can be set to a value, or not exist 
 
 **TLDR: Fields can be marked as to whether they are allowed to be null or not**:
 ```
-string NonOptionalField { get; set; }
+string RequiredField { get; set; }
 string? OptionalField { get; set; }
 ```
 
-The top field cannot be `null`, and always must have some value.  The bottom field is allowed to be `null`.  Mutagen utilizes this distinction to communicate that `OptionalField` is optional and is considered "unset" if/when it is `null`.
+The `RequiredField` cannot be `null`, and always must have some value.  The `OptionalField` is allowed to be `null`.  Mutagen utilizes this distinction to communicate that `OptionalField` is considered "unset" if/when it is `null`.
 
 Going off the earlier `Potion` interface:
 - FormKey cannot be null, and must always have a value.
