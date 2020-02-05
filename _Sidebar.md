@@ -13,3 +13,7 @@
   * [[Flags and Enums]]
   * [[Binary Format Complexity Abstraction]]
 * [[Low Level Tools]]
+  * [[Metadata]]
+  * [[BinaryStringUtility]]
+  * [[RecordLocator]]
+  * [[Preprocessors]]
