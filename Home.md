@@ -3,7 +3,7 @@ Mutagen is a C# library for analyzing, modifying, and creating Bethesda mods. It
 ## Goals
 What is Mutagen trying to provide?
 - Ability to analyze, create, or manipulate esp/esm mod files for Bethesda games in C#.
-- Strongly typed objects and fields for all records, which then naturally offer intellisense and type safety.
+- Strongly typed objects and fields for all records, which naturally offer Intellisense and type safety.
 - User abstraction from complex binary record structures/patterns, when appropriate and beneficial.
 - Performance via minimal internal layers between API and underlying work.
 - Heavy use of generated code to provide the above goals without requiring verbose manual development or maintenance.
