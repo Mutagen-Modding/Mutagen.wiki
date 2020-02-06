@@ -4,13 +4,15 @@ Bethesda's binary format contains a lot implementation complexities that are unr
 This topic was covered in detail in the [ModKey, FormKey, FormLink](ModKey%2C-FormKey%2C-FormLink#formkeys) section, and so will not be covered here.
 
 # Record Types
-## Four Character Headers
+### Four Character Headers
 Most seasoned modders are familiar with the 4 character record headers. `EDID` is `Editor ID`.  `FULL` is `Name`.  `MODL` is `Model`.  
 
 Most of these concepts are unnecessary in Mutagen.  Any member is exposed via its readable name: `npc.EditorID`, `npc.Name`, and `npc.Model`.  As such, there is no possibility of typos or misqueries, no need to remember the more obscure header strings, and no possibility of type mishandling.  Any typo or attempt to access a non-existent member will be caught by the compiler, instead of a failed string query at runtime.
 
--------
+### Alternate Headers
+Additionally, some common Record Types have alternate versions to denote different fields.  A common example of this is the `Model` Record Type `MODL`.
 
+### Possible Feature Addition
 Depending on demand, it would be possible to add this generic RecordType query functionality to the system, if some users enjoyed working in that fashion.  It would likely be exposed as an index accessor:
 
 ```public object this[RecordType type] { get; set; }```
@@ -22,8 +24,6 @@ edid += " Modified";
 npc["EDID"] = edid;
 ```
 This pattern requires a lot of knowledge by the user that cannot be garnered or confirmed by the compiler.  The user needs to know "EDID" is a valid record, and that it points to an object of type `string`, which they must then cast to for use.  Any mistakes will be seen at runtime, rather than compile time.
-## Alternate Headers
-Additionally, some common Record Types have alternate versions to denote different fields.  A common example of this is the `Model` Record Type `MODL`.
 
 # List Mechanics
 There are a lot of varying list formats in the binary format:
@@ -85,6 +85,30 @@ foreach (GameSetting setting in mod.GameSettings.Records)
    }
 }
 ```
+
+# Markers
+Some subrecords have specialized "marker" subrecords that precede them.  Sometimes they just mark the location of a section of subrecords, while other times they affect the context of the following subrecords.
+
+A specific example can be found in Skyrim's `Race`'s Skeletal Model subrecords.  A `Race` has a skeletal model path for males, and a skeletal model path for females.  Both of these paths are stored in `ANAM` subrecords.  Markers are placed right before the `ANAM` record to communicate if it's male or female.  An `MNAM` marker means male, a `FNAM` marker means female.  The binary might follow this pattern:
+```
+MNAM: No content, just a marker
+ANAM: Male skeletal model path
+FNAM: No content, just a marker
+ANAM: Female skeletal model path
+```
+
+Mutagen abstracts the concepts of markers away from the user.  In the example above, `IRace` just offers two members:
+```
+public interface IRace
+{
+   ...
+   string? MaleSkeletalModel { get; set; }
+   string? FemaleSkeletalModel { get; set; }
+   ...
+}
+```
+
+No concepts of markers exist in the API exposed; A user can just directly access the model string they're interested in.  If either model is set for exporting, the marker systems will be handled automatically during export internally.
 
 # PathGrid Point Zipping
 Path grid information in records such as Oblivion's `Road` are stored in two separate subrecord lists that need to be considered together in order to get the complete structure.  The points themselves are stored in the list `PGRP`, while the information about the connections between points is stored in `PGRR`.  If you want to know what points have what connections, you need to offset your queries into the `PGRR` subrecord properly.  Each Point exposes the number of connections it has.  Then, to find the connections for Point #7, you have to offset your query into `PGRR` by 12 * the number of connections Points #1-6 had.  You then have to extract the number of connection floats appropriate for Point #7, based on the number of connections it says it has.
