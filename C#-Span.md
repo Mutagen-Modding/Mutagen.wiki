@@ -8,7 +8,7 @@ A `Span<T>` is very similar to a `T[]`.  It points to a spot in memory where T o
 2) Make a new smaller array, and copy the data over, using that array with just the interesting data to represent a "subsection" of the original array.
 
 `Span<T>` would be an alternate way of handling the above problem.  It lets you "scope" to a small subsection of an array, without actually creating a new array.
-```
+```cs
 byte[] originalArray = new byte[150];
 
 // This scopes to only "contain" 5 bytes, framing indices 10-14 of the original array
@@ -29,7 +29,7 @@ Trimming off or grabbing a few characters on a `string` using Substring() means 
 
 `Span` concepts are great for Substring logic, as the original `string` memory can be reused while Span<char> just points to small substrings of the original string without copies or new allocations.
 
-```
+```cs
 string str = "Junk Good Stuff Junk";
 Span<char> origSpan = str.AsSpan();
 
@@ -53,7 +53,7 @@ System.Console.WriteLine(result.ToString());
 
 # Interpreting Data as Another Type
 Another cool trick `Span`s can do is overlay on top of a `byte[]` a `Span` of a different type:
-```
+```cs
 byte[] someBytes = new byte[16];
 // Fill with some data
 
@@ -78,7 +78,7 @@ for (int i = 0 ; i < uintSpan.Length ; i++)
 
 # Parsing Data from Span
 Numeric primitives can be extracted from a `Span<byte>` fairly easily:
-```
+```cs
 Span<byte> span = ...;
 
 // Read int from span's bytes starting at index 0
@@ -89,7 +89,7 @@ BinaryPrimitives.ReadInt16LittleEndian(span.Slice(7));
 ```
 
 Strings (at least in the realm of Mutagen) are not as easily extracted, as `char` is 2 bytes in C#, while Bethesda binary has 1 byte chars and have null termination concepts.  There are utility functions provided by Mutagen for this, though.
-```
+```cs
 Span<byte> span = ...;
 
 // Find next null termination, convert bytes to standard C# string
