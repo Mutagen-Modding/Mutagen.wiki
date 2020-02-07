@@ -57,19 +57,20 @@ Another cool trick `Span`s can do is overlay on top of a `byte[]` a `Span` of a 
 byte[] someBytes = new byte[16];
 // Fill with some data
 
-Span<int> intSpan = someBytes.AsInt32Span();
+// "Overlay" a uint Span on our bytes
+Span<uint> uintSpan = someBytes.AsUInt32Span();
 
-// Retrieve the int contained in bytes 4-7
-int secondNumber = intSpan[1];
+// Retrieve the uint contained in bytes 4-7
+uint secondNumber = uintSpan[1];
 
 // Will loop 4 times
-for (int i = 0 ; i < intSpan.Length ; i++) 
+for (int i = 0 ; i < uintSpan.Length ; i++) 
 {
-   // Print all 4 ints
-   System.Console.WriteLine(intSpan[i]);
+   // Print all 4 uints
+   System.Console.WriteLine(uintSpan[i]);
 
    // Can also set original data.  Setting bytes to FFFF
-   intSpan[i] = int.MaxValue;
+   uintSpan[i] = uint.MaxValue;
 }
 
 // All bytes in someBytes now contain 255 / 0xFF
