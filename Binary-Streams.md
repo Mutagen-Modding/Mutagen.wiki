@@ -1,5 +1,5 @@
 # BinaryReadStream
-`IBinaryReadStream` is an interface that exposes binary extraction from a stream, with `BinaryReadStream` being a basic implementation.  The interface offers calls to read `int`, `short, `uint`, `double`, `byte[]`, and even newer concepts such as `ReadOnlySpan<byte>` and `ReadOnlyMemorySlice<byte>`.
+`IBinaryReadStream` is an interface that exposes binary extraction from a stream, with `BinaryReadStream` being a basic implementation.  The interface offers calls to read `int`, `short`, `uint`, `double`, `byte[]`, and even newer concepts such as `ReadOnlySpan<byte>` and `ReadOnlyMemorySlice<byte>`.
 
 # MutagenBinaryReadStream
 This is just a further extension on BinaryReadStream, offering additionally:
