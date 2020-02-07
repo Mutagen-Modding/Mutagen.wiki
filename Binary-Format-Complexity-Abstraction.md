@@ -15,10 +15,12 @@ Additionally, some common Record Types have alternate versions to denote differe
 ### Possible Feature Addition
 Depending on demand, it would be possible to add this generic RecordType query functionality to the system, if some users enjoyed working in that fashion.  It would likely be exposed as an index accessor:
 
-```public object this[RecordType type] { get; set; }```
+```cs
+public object this[RecordType type] { get; set; }
+```
 
 This would allow the user to do things such as:
-```
+```cs
 string edid = (string)npc["EDID"];
 edid += " Modified";
 npc["EDID"] = edid;
@@ -39,7 +41,7 @@ The Global and Gamesetting records contain many different types of data while ea
 This complexity is abstracted away by Mutagen by offering strongly typed subclasses for Globals and Gamesettings.  `GlobalInt`, `GlobalFloat`, `GameSettingInt`, `GameSettingString`, `GameSettingBool`, etc.  These subclasses expose a strongly typed member of the correct type to the user while internally handling the most of the details.
 
 Creating a new Global/Gamesetting might look like:
-```
+```cs
 mod.Globals.Add(
     new GlobalInt(mod.GetNextFormKey())
     {
@@ -69,7 +71,7 @@ mod.GameSettings.Add(
 Note: For GameSettings, the EditorID stores the type data as its first character.  Any EditorID you set will automatically be processed to have the correct starting character.  As such, all GameSettings should have their EditorIDs set.
 
 Reading Globals/GameSettings consists of checking/casting the records to their correct subtype.  One easy way to do this is to use a switch:
-```
+```cs
 foreach (GameSetting setting in mod.GameSettings.Records)
 {
    switch (setting)
@@ -101,7 +103,7 @@ MODL: Body Data content for females
 ```
 
 Mutagen abstracts the concepts of markers away from the user.  In the example above, `IRace` just offers two members:
-```
+```cs
 public interface IRace
 {
    ...
