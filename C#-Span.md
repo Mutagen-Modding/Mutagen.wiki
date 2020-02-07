@@ -17,6 +17,9 @@ Span<byte> subSection = originalArray.AsSpan(10, 5);
 // This scopes in even farther, pointing to indices 2-3 of subSection,
 // which are also the indices 12-13 of the original array.
 Span<byte> evenSmallerSection = subSection.Slice(2, 2);
+
+// Modify a byte in the smaller sub section, affecting the single common array at index 13
+evenSmallerSection[1] = 123;
 ```
 
 Changing the value in `evenSmallerSection` will affect all others; They point to the same underlying array and space in memory.
