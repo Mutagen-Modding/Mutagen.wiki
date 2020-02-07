@@ -14,7 +14,7 @@
   * [[Binary Format Complexity Abstraction]]
 * [[Low Level Tools]]
   * [[HeaderConstants]]
-  * [[IBinaryReadStream]]
+  * [[Binary Streams]]
   * [[C# Span]]
   * [[Header Structs]]
   * [[Low Level Examples]]
