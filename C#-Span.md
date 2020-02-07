@@ -73,6 +73,6 @@ for (int i = 0 ; i < intSpan.Length ; i++)
 ```
 
 # MemorySlice Alternative for Non-Stack Usage
-One of the major downsides of `Span` is that it can only "live" on the stack.  This means it cannot be a member of a class, or even be associated with async/await concepts, among other things.
+One of the major downsides of `Span` is that it is a `ref struct` which can only "live" on the stack.  This means it cannot be a member of a class, or even be associated with async/await concepts, among other things.
 
 In this case, `MemorySlice` is an alternative concept (subsection of an array) that can live outside of the stack.
