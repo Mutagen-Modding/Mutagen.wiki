@@ -10,7 +10,7 @@ When a specific Group is marked for interest and imported, all aspects of those 
 
 # Introduction to Overlay Concepts
 The Binary Overlay concept is an alternate method of importing/reading mods in an on-demand and transient way. 
-```
+```cs
 using (IOblivionModGetter mod = OblivionMod.CreateFromBinaryOverlay("C:/Steam/blah/blah/Oblivion.esm"))
 {
     // Code accessing the mod
@@ -31,7 +31,7 @@ Binary Overlays keep no internal references to any record objects.  This means t
 
 # Concrete Example
 It might be useful to walk through a concrete example, and some of the mechanics going on under the hood.  Consider this code:
-```
+```cs
 using (IOblivionModGetter mod = OblivionMod.CreateFromBinaryOverlay("C:/Steam/blah/blah/Oblivion.esm"))
 {
    foreach (var potion in mod.Potions.Records)
@@ -87,28 +87,28 @@ However, this parse-per-access quality does encourage a slightly different codin
 
 ### Save to Variable
 Here is an example of very slight misuse (only when using an Overlay):
-```
+```cs
 if (npcOverlay.EditorID != null)
 {
-    System.Console.WriteLine($"NPC's EditorID was: {npcOverlay.EditorID});
+    System.Console.WriteLine($"NPC's EditorID was: {npcOverlay.EditorID}");
 }
 ```
 
 Why is this bad practice?  Because `npcOverlay.EditorID` was accessed twice, and so the byte to string parsing for EditorID was executed twice.  In reality, this isn't the biggest deal as it's a small amount of data, and the parsing is extremely quick.  But we're here to talk about optimization and best practices.
 
 One simple way to reduce access calls when you know you're going to be doing several in a row is to just save the single access to a variable:
-```
+```cs
 var editorID = npcOverlay.EditorID;
 if (editorID != null)
 {
-    System.Console.WriteLine($"NPC's EditorID was: {editorID});
+    System.Console.WriteLine($"NPC's EditorID was: {editorID}");
 }
 ```
 This is a simple way to remove the redundant access/parse.
 
 ### TryGet Pattern
 It is a very common pattern that a member might not be set.  An alternate way of dealing with this (if the API is preferable) is via the TryGet pattern:
-```
+```cs
 if (npcOverlay.EditorID.TryGet(out var editorID))
 {
     System.Console.WriteLine($"NPC's EditorID was {editorID}");
@@ -119,14 +119,14 @@ This provides a nice if-exists-then-do pattern, where `EditorID` is only parsed 
 
 ### Safe Navigation Operator
 In C#, a call on a potentially null member can be short circuited easily by adding a Safe Navigation Operator (`?`).  This does a null check, and only calls the function or retrieves the data if it is not null.  Here's how it might be used:
-```
+```cs
 System.Console.WriteLine($"NPC's EditorID was {npcOverlay.EditorID?.ToString()}");
 ```
 `ToString()` is only called if EditorID is not null.  It has the upside of only accessing the property once before calling the function, and so is proper practice when calling functions on Overlay members that could be null.
 
 ### Null Coalescing Operator
 Another common operator related to potentially null items is the Null Coalescing operator (`??`).  This checks if an item is null, and if so, returns a second value.
-```
+```cs
 System.Console.WriteLine($"NPC's EditorID was {npcOverlay.EditorID ?? "UNKNOWN"}");
 ```
 This will access and return EditorID, unless it is null, at which point "UNKNOWN" will be returned and printed.  It also has the upside of only accessing the property once before calling the function, and so is proper practice when accessing Overlay members that could be null.
