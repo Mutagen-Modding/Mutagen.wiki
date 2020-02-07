@@ -10,7 +10,7 @@ int hash = npc1.GetHashCode();
 Mutagen generates additional helper classes called "Masks".  These can be used to help specify what fields a user wants to check for equality, or hash with.
 ```
 // Create a mask that will only check EditorID and Name
-NPC.Mask<bool> mask = new NPC.Mask<bool>(initialValue: false)
+NPC.Mask<bool> mask = new NPC.Mask(initialValue: false)
 {
     EditorID = true,
     Name = true,
