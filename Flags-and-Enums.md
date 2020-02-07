@@ -3,7 +3,7 @@ A lot of Record data is exposed via flags and enums.  All of known enum types an
 Certain fields have a certain subset of valid options.  These are exposed as enums, where only one choice can be made.
 
 For example, Oblivion's `Creature` has an enum that looks like this:
-```
+```cs
 public enum CreatureTypeEnum
 {
     Creature = 0,
@@ -16,12 +16,12 @@ public enum CreatureTypeEnum
 ```
 
 As a user, you can set the desired value by referencing this enum
-```
+```cs
 creature.CreatureType = CreatureTypeEnum.Undead;
 ```
 
 You can also read the enum and do things like switch:
-```
+```cs
 switch (creature.CreatureType)
 {
     case CreatureType.Creature:
@@ -43,7 +43,7 @@ switch (creature.CreatureType)
 Certain fields are allowed to have several values, and so make use of C#'s [Flags] enum systems.
 
 For example, Oblivion `NPC`'s flags look like this:
-```
+```cs
 [Flags]
 public enum NPCFlag
 {
@@ -56,7 +56,7 @@ public enum NPCFlag
 ```
 
 This enum can then be used to specify several flags on an NPC:
-```
+```cs
 // Mark the NPC an essential female
 npc.Flags = NPCFlag.Female | NPCFlag.Essential;
 
