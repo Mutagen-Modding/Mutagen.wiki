@@ -8,12 +8,12 @@
 ### Some API Examples
 #### Construction
 ##### Basic Constructor
-```
+```cs
 var modKey = new ModKey("Oblivion", master: true);
 ```
 
 ##### Factory Construction
-```
+```cs
 if (ModKey.TryFactory("Oblivion.esm", out var modKey))
 {
    // If conversion successful.
@@ -45,12 +45,12 @@ However, **note that the limit is still enforced when exporting to Binary**;  Wh
 ### Some API Examples
 #### Construction
 ##### Basic Constructor
-```
+```cs
 var modKey = new ModKey("Oblivion", master: true);
 var formKey = new FormKey(modKey, 0x123456);
 ```
 ##### Try Factory
-```
+```cs
 if (FormKey.TryFactory("123456:Oblivion.esm", out var formKey))
 {
    // If conversion successful
@@ -63,7 +63,7 @@ A `FormLink<T>` is a combination of:
 - A Major Record type `<T>`
 
 In addition to the safety added by `FormKey` concepts, records that have members that "point" to another record utilize `FormLink` objects for an added layer of type safety.  For example, an NPC's `Race` member might be of type: `FormLink<IRace>`, and that link is not allowed to point to or link against any record that is not a `Race`.  A user could not set the `FormLink<IRace>` link to an `IPotion` record.  This would result in a compiler error:
-```
+```cs
 Potion potion = new Potion(FormKey.Factory();
 NPC npc = new NPC(FormKey.Factory();
 npc.Race.Set(potion); // Compiler error, as member is `FormLink<Race>`
