@@ -12,7 +12,7 @@
   * [[Equality Checks]]
   * [[Flags and Enums]]
   * [[Binary Format Complexity Abstraction]]
-* [[Record Suite Examples]]
+* [[Examples]]
 * [[Setting Up Your First Project]]
   * [[Installing Visual Studio]]
   * [[New Project With Mutagen]]
