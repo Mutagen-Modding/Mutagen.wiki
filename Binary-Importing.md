@@ -1,6 +1,6 @@
 All Mods are generated with the ability to create themselves from their binary format.
 ## Basic Importing
-```
+```cs
 string path = "C:/Steam/blah/blah/Oblivion.esm";
 OblivionMod mod = OblivionMod.CreateFromBinary(path);
 ```
@@ -8,7 +8,7 @@ At this point, the entire mod will have been loaded into memory via classes crea
 
 ## Group Masks
 Normally, users are not interested in ALL records that a mod contains.  Group Masks are an optional parameter that allows you to specify which record types you are interested in importing.
-```
+```cs
 string path = "C:/Steam/blah/blah/Oblivion.esm";
 var mod = OblivionMod.CreateFromBinary(path ,
     importMask: new GroupMask()
