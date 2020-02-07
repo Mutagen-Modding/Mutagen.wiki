@@ -7,7 +7,7 @@ In Mutagen, these concepts are contained in an object called `LinkCache`.  These
 - How long to persist any cached information about lookups
 
 ## Creating a LinkCache
-```
+```cs
 // This LinkCache will look inside the Mod for any records
 ILinkCache<OblivionMod> modLinkCache = mod.CreateLinkCache();
 
@@ -21,7 +21,7 @@ An important aspect of LinkCaches is the context they are attached to:
 
 ## Querying a LinkCache
 Here's an example of looking up an NPC's Race.
-```
+```cs
 ILinkCache<OblivionMod> linkCache = ...;
 NPC npc = ...;
 if (npc.Race.TryResolve(linkCache, out var race))
