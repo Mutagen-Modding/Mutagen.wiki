@@ -76,6 +76,30 @@ for (int i = 0 ; i < uintSpan.Length ; i++)
 // All bytes in someBytes now contain 255 / 0xFF
 ```
 
+# Parsing Data from Span
+Numeric primitives can be extracted from a `Span<byte>` fairly easily:
+```
+Span<byte> span = ...;
+
+// Read int from span's bytes starting at index 0
+BinaryPrimitives.ReadInt32LittleEndian(span);
+
+// Read short from span's bytes starting at index 7 (going to index 8)
+BinaryPrimitives.ReadInt16LittleEndian(span.Slice(7));
+```
+
+Strings (at least in the realm of Mutagen) are not as easily extracted, as `char` is 2 bytes in C#, while Bethesda binary has 1 byte chars and have null termination concepts.  There are utility functions provided by Mutagen for this, though.
+```
+Span<byte> span = ...;
+
+// Find next null termination, convert bytes to standard C# string
+string str = BinaryStringUtility.ProcessWholeToZString(span);
+
+// Assumes entire span is relevant string information, and will turn
+// all contained bytes into a resulting string
+str = BinaryStringUtility.ToZString(span.Slice(11, 23));
+```
+
 # MemorySlice Alternative for Non-Stack Usage
 One of the major downsides of `Span` is that it is a `ref struct` which can only "live" on the stack.  This means it cannot be a member of a class, or even be associated with async/await concepts, among other things.
 
