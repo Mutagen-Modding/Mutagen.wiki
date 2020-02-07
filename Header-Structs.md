@@ -92,7 +92,7 @@ if (frame.Header.RecordType == edidType)
 # Variable Struct
 When it is uncertain ahead of time if the next section of data is a SubRecord, Group, or MajorRecord, the "Variable" struct can be used instead.  
 
-# Writable Variants
+# Writable Structs
 All the above concepts mentioned have been read-only.  Header Structs can be overlaid on top of spans, and read data from them.
 
 There are writable structs as well, which have both getter and setter API.  You can then read a section of data, and then make modifications which will affect the source `byte[]` at the correct indices.
