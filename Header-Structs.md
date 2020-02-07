@@ -4,7 +4,7 @@ In [[C# Span]] the foundational `ref struct` is discussed which acts as a low-le
 Mutagen combines these concepts with [[HeaderConstants]] to define Header Structs that streamline and speed up header parsing.
 
 ## Example Header Struct:
-```
+```cs
 public ref struct MajorRecordHeader
 {
     public HeaderConstants Meta { get; }
@@ -45,7 +45,7 @@ You can skirt this downside by instead storing a `MemorySlice` pointing to the r
 ## From Raw Bytes
 Header Structs can be applied on top of any `byte[]` or `ReadOnlySpan<byte>`.  Construction is done via the `HeaderConstants` object they will be aligned to.
 
-```
+```cs
 var someBytes = ...;
 var meta = HeaderConstants.Skyrim;
 
@@ -56,7 +56,7 @@ System.Console.WriteLine($"Record Type of {header.RecordType} /w Total Record Le
 ## From Stream Object
 Header Structs can be constructed from `IBinaryReadStream` as well, in `get` or `read` style.
 
-```
+```cs
 var someStream = ...;
 var meta = HeaderConstants.Skyrim;
 
@@ -74,7 +74,7 @@ Frames are just:
 - A Header Struct
 - The record data content, measured out and exposed as a Span for easy usage
 
-```
+```cs
 var someStream = ...;
 var meta = HeaderConstants.Skyrim;
 var edidType = new RecordType("EDID");
