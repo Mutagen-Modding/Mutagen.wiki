@@ -3,7 +3,7 @@
 Mutagen provides C# classes and interfaces for all records it supports.
 
 Here's an example of what an interface for the `Potion` record might look like:
-  ```
+```cs
 public interface IPotion : IMajorRecord, IPotionGetter
 {
     // Major Record Fields
@@ -18,10 +18,10 @@ public interface IPotion : IMajorRecord, IPotionGetter
     
     ...
 }
-  ```
+```
 
 And its corresponding Getter interface:
-  ```
+```cs
 public interface IPotionGetter : IMajorRecordGetter
 {
     // Major Record Fields
@@ -41,7 +41,7 @@ public interface IPotionGetter : IMajorRecordGetter
 These two interfaces that are generated for each record are pivotal touchstones of the entire library.  All functionality exposed will typically deal in one of these two types of interfaces, depending on whether the API requires/desires readonly functionality.
 
 Interfaces need implementing classes, so of course Mutagen offers straight classes for use as well:
-```
+```cs
 public class Potion : MajorRecord, IPotion
 {
     // Major Record Fields
@@ -72,7 +72,7 @@ Of course, classes are also generated for the concepts of Mods themselves (`Obli
 Most Bethesda subrecords are optional; They can be set to a value, or not exist at all.  Mutagen uses a field's nullability to indicate which fields/subrecords are optional.   This leverages one of C#'s newer concepts of [Nullable References](https://docs.microsoft.com/en-us/dotnet/csharp/nullable-references).
 
 **TLDR: Fields can be marked as to whether they are allowed to be null or not**:
-```
+```cs
 string RequiredField { get; set; }
 string? OptionalField { get; set; }
 ```
