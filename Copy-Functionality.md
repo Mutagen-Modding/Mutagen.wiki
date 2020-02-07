@@ -5,7 +5,7 @@ Mutagen provides functionality for copying in data to an already existing object
 
 This separates the new object from the original object so that modifying either has no effect on the other.
 
-```
+```cs
 IPotionGetter potionSource = ...;
 Potion potionCopy = (Potion)potionSource.DeepCopy();
 ```
@@ -19,7 +19,7 @@ Some things to note:
 # DeepCopyIn
 **This call will copy in all fields from a second object to an already existing object**
 
-```
+```cs
 IPotionGetter potionSource = ...;
 Potion potionCopy = mod.Potions.AddNew();
 potionCopy.DeepCopyIn(potionSource);
@@ -32,7 +32,7 @@ Some things to note:
 # Translation Masks
 As with many other translational tasks in Mutagen, Copy functionality comes with the option to provide Masks to control what will get copied.
 
-```
+```cs
 var onlyScriptsMask = new Potion.TranslationMask(defaultOn: false)
 {
     Script = true
@@ -47,7 +47,7 @@ In addition to being able to copy in fields from another object via DeepCopyIn, 
 
 This mainly only applies to Mod objects, rather than individual Major Records.  It is also less granular than other translation sources, and only lets you mask per Group type.
 
-```
+```cs
 OblivionMod mod = ...;
 mod.CopyInFromBinary(
     path: "C:/SomePath/SomeMod.esp",
