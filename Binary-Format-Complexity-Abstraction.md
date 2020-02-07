@@ -89,12 +89,15 @@ foreach (GameSetting setting in mod.GameSettings.Records)
 # Markers
 Some subrecords have specialized "marker" subrecords that precede them.  Sometimes they just mark the location of a section of subrecords, while other times they affect the context of the following subrecords.
 
-A specific example can be found in Skyrim's `Race`'s Skeletal Model subrecords.  A `Race` has a skeletal model path for males, and a skeletal model path for females.  Both of these paths are stored in `ANAM` subrecords.  Markers are placed right before the `ANAM` record to communicate if it's male or female.  An `MNAM` marker means male, a `FNAM` marker means female.  The binary might follow this pattern:
+A good specific example can be found in Skyrim's `Race`'s Body Data subrecords.  A `Race` has a body data struct for males, and a body data struct for females.  These records are first "marked" by an empty `NAM0` record.  They are then further "marked" by empty `MNAM` or `FNAM` subrecords, to indicate if the following data is for males or females.  The binary might follow this pattern:
 ```
+NAM0: No content, just a marker
 MNAM: No content, just a marker
-ANAM: Male skeletal model path
+INDX: Body Data content for males
+MODL: Body Data content for males
 FNAM: No content, just a marker
-ANAM: Female skeletal model path
+INDX: Body Data content for females
+MODL: Body Data content for females
 ```
 
 Mutagen abstracts the concepts of markers away from the user.  In the example above, `IRace` just offers two members:
@@ -102,13 +105,13 @@ Mutagen abstracts the concepts of markers away from the user.  In the example ab
 public interface IRace
 {
    ...
-   string? MaleSkeletalModel { get; set; }
-   string? FemaleSkeletalModel { get; set; }
+   BodyData? MaleBodyData { get; set; }
+   BodyData? FemaleBodyData { get; set; }
    ...
 }
 ```
 
-No concepts of markers exist in the API exposed; A user can just directly access the model string they're interested in.  If either model is set for exporting, the marker systems will be handled automatically during export internally.
+No concepts of markers exist in the API exposed; A user can just directly access the data for the gender they're interested in.  If either is set for exporting, the marker systems will be handled automatically during export internally.
 
 # PathGrid Point Zipping
 Path grid information in records such as Oblivion's `Road` are stored in two separate subrecord lists that need to be considered together in order to get the complete structure.  The points themselves are stored in the list `PGRP`, while the information about the connections between points is stored in `PGRR`.  If you want to know what points have what connections, you need to offset your queries into the `PGRR` subrecord properly.  Each Point exposes the number of connections it has.  Then, to find the connections for Point #7, you have to offset your query into `PGRR` by 12 * the number of connections Points #1-6 had.  You then have to extract the number of connection floats appropriate for Point #7, based on the number of connections it says it has.
