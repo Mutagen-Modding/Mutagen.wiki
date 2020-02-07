@@ -1,4 +1,3 @@
-# HeaderConstants
 As Bethesda games are released, headers are modified slightly.  They still have a lot in common, but certain things move or the total length changes, or something else that will misalign any common parsing code.
 
 `HeaderConstants` is a class containing all the various alignment information specific to a game.  Things like:
