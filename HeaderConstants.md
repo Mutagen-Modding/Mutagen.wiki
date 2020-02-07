@@ -14,4 +14,4 @@ oblivionHeaderData= HeaderConstants.Get(GameMode.Oblivion);
 var headerLength = oblivionHeaderData.MajorConstants.HeaderLength;
 ```
 
-The usefulness of this "registry" is that code can be written once, while referring to a header meta object to account for differences in the games.  Give the code a different meta object to refer to for the appropriate game, and all the alignment works out.  Thus, the fact that Oblivion's MajorRecord header length is 20 while Skyrim's is 24 won't cause problems for the code.
+The usefulness of this "registry" is that code can be written once, while referring to a header meta object to account for differences in the games.  Give the code a different meta object to refer to for the appropriate game, and all the alignment works out.
