@@ -33,7 +33,9 @@ var majorFrame = meta.MajorRecordFrame(majorRecordBytes.AsSpan());
 
 foreach (KeyValuePair<RecordType, int> loc in majorFrame.EnumerateSubrecords())
 {
-    var subHeader = meta.SubRecord(majorFrame.Content.Slice(loc.Value));
+    // Scope to the start of the subrecord's data, relative to the MajorRecord content
+    var subRecordSpan = majorFrame.Content.Slice(loc.Value);
+    var subHeader = meta.SubRecord(subRecordSpan);
     System.Console.WriteLine($"Found subrecord {loc.Key} at position {loc.Value}, with length {subHeader.ContentLength}");
 }
 ```
@@ -55,7 +57,9 @@ var finds = majorFrame.FindFirstSubrecords("EDID", "FULL");
 // If EDID found
 if (finds[0] != -1)
 {
-    var subFrame = meta.SubRecord(majorFrame.Content.Slice(finds[0]));
+    // Scope to the start of the subrecord's data, relative to the MajorRecord content
+    var subRecordSpan = majorFrame.Content.Slice(finds[0]);
+    var subFrame = meta.SubRecord(subRecordSpan);
     System.Console.WriteLine($"Found EDID with length {subFrame.Header.ContentLength}: ");
     System.Console.WriteLine($"   {BinaryStringUtility.ProcessWholeToZString(subFrame.Content)}");
 }
@@ -63,7 +67,9 @@ if (finds[0] != -1)
 // If FULL found
 if (finds[1] != -1)
 {
-    var subFrame = meta.SubRecord(majorFrame.Content.Slice(finds[1]));
+    // Scope to the start of the subrecord's data, relative to the MajorRecord content
+    var subRecordSpan = majorFrame.Content.Slice(finds[1]);
+    var subFrame = meta.SubRecord(subRecordSpan);
     System.Console.WriteLine($"Found FULL with length {subFrame.Header.ContentLength}: ");
     System.Console.WriteLine($"   {BinaryStringUtility.ProcessWholeToZString(subFrame.Content)}");
 }
@@ -80,7 +86,9 @@ var finds = majorFrame.CompileFirstSubrecordLocations(edid, full);
 // If EDID found
 if (finds.TryGetValue(edid, out var loc))
 {
-    var subFrame = meta.SubRecord(majorFrame.Content.Slice(loc));
+    // Scope to the start of the subrecord's data, relative to the MajorRecord content
+    var subRecordSpan = majorFrame.Content.Slice(loc);
+    var subFrame = meta.SubRecord(subRecordSpan);
     System.Console.WriteLine($"Found EDID with length {subFrame.Header.ContentLength}: ");
     System.Console.WriteLine($"   {BinaryStringUtility.ProcessWholeToZString(subFrame.Content)}");
 }
@@ -88,7 +96,9 @@ if (finds.TryGetValue(edid, out var loc))
 // If FULL found
 if (finds.TryGetValue(full, out loc))
 {
-    var subFrame = meta.SubRecord(majorFrame.Content.Slice(loc));
+    // Scope to the start of the subrecord's data, relative to the MajorRecord content
+    var subRecordSpan = majorFrame.Content.Slice(loc);
+    var subFrame = meta.SubRecord(subRecordSpan);
     System.Console.WriteLine($"Found FULL with length {subFrame.Header.ContentLength}: ");
     System.Console.WriteLine($"   {BinaryStringUtility.ProcessWholeToZString(subFrame.Content)}");
 }
