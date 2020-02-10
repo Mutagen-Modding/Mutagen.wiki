@@ -28,7 +28,6 @@
   * [[Binary Streams]]
   * [[C# Span]]
   * [[Header Structs]]
-  * [[RecordLocator]]
   * [[Binary Utility]]
 * [[Testing and Correctness]]
 * [[.NET Information]]
