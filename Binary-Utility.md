@@ -1,5 +1,99 @@
 # BinaryStringUtility
+Bethesda games store their strings on disk in a single byte format, with a null terminator.  There are some convenience parsing functions inside `BinaryStringUtility` to convert these to C# strings.
 
-# Record Locator
+### ToZString
+This function assumes the entire input span is bytes that need to be converted to a string.  There should be no null termination at the end, or it will be included in the resulting string.
+
+### ProcessWholeToZString
+This function assumes the entire input span is part of the string, and may have a null termination.  It will trim off the null termination if it exists, and return a string.  Good for typical use.
+```
+var subRecordBytes = ...;
+var subRecordFrame = meta.SubRecordFrame(someBytes.AsSpan());
+string str = BinaryStringUtility.ProcessWholeToZString(subRecordFrame.Content);
+```
+
+### ParseUnknownLengthString
+Sometimes you might not be able to trim your input span to a string's contents exactly.  This call will help by locating the first null byte, and retrieving the string up until that point.
+```
+var bytesOfUnknownLength = ...;
+string str = BinaryStringUtility.ParseUnknownLengthString(bytesOfUnknownLength.AsSpan());
+var amountParsed = str.Length + 1; // +1 for the null termination that was trimmed
+```
+
+
+# SubRecord Iteration and Location
+There are some convenience methods for iterating and locating Subrecords in a set of raw bytes in `UtilityTranslation`.  These are extension methods onto `HeaderConstants` and `MajorRecordFrame`, so they can be used directly from those objects.
+
+### EnumerateSubrecords
+Print some metadata for all Subrecords in a MajorRecord
+```cs
+var meta = HeaderConstants.Skyrim;
+byte[] majorRecordBytes = ...;
+var majorFrame = meta.MajorRecordFrame(majorRecordBytes.AsSpan());
+
+foreach (KeyValuePair<RecordType, int> loc in majorFrame.EnumerateSubrecords())
+{
+    var subHeader = meta.SubRecord(majorFrame.Content.Slice(loc.Value));
+    System.Console.WriteLine($"Found subrecord {loc.Key} at position {loc.Value}, with length {subHeader.ContentLength}");
+}
+```
+
+### TryFindFirstSubrecord
+This call returns the first location of a subrecord type.  Good for locating a specific subrecord
+```cs
+if (majorFrame.TryFindFirstSubrecord("EDID", out SubRecordFrame subFrame))
+{
+    System.Console.WriteLine($"Found EDID with length {subFrame.Header.ContentLength}: ");
+    System.Console.WriteLine($"   {BinaryStringUtility.ProcessWholeToZString(subFrame.Content)}");
+}
+```
+
+### FindFirstSubrecords
+This call returns the first location of each subrecord type queried for.  Good for finding a set of subrecords in one pass.
+```cs
+var finds = majorFrame.FindFirstSubrecords("EDID", "FULL");
+// If EDID found
+if (finds[0] != -1)
+{
+    var subFrame = meta.SubRecord(majorFrame.Content.Slice(finds[0]));
+    System.Console.WriteLine($"Found EDID with length {subFrame.Header.ContentLength}: ");
+    System.Console.WriteLine($"   {BinaryStringUtility.ProcessWholeToZString(subFrame.Content)}");
+}
+
+// If FULL found
+if (finds[1] != -1)
+{
+    var subFrame = meta.SubRecord(majorFrame.Content.Slice(finds[1]));
+    System.Console.WriteLine($"Found FULL with length {subFrame.Header.ContentLength}: ");
+    System.Console.WriteLine($"   {BinaryStringUtility.ProcessWholeToZString(subFrame.Content)}");
+}
+```
+
+### CompileFirstSubrecordLocations
+Similar to FindFirstSubrecords, except the results are put into a `Dictionary<RecordType, int>` for cleaner use.  Comes at the cost of higher overhead to construct this dictionary.  Another low cost alternative is just using `EnumerateSubrecords` with a `switch` statement.
+
+```cs
+var edid = new RecordType("EDID");
+var full = new RecordType("FULL");
+var finds = majorFrame.CompileFirstSubrecordLocations(edid, full);
+
+// If EDID found
+if (finds.TryGetValue(edid, out var loc))
+{
+    var subFrame = meta.SubRecord(majorFrame.Content.Slice(loc));
+    System.Console.WriteLine($"Found EDID with length {subFrame.Header.ContentLength}: ");
+    System.Console.WriteLine($"   {BinaryStringUtility.ProcessWholeToZString(subFrame.Content)}");
+}
+
+// If FULL found
+if (finds.TryGetValue(full, out loc))
+{
+    var subFrame = meta.SubRecord(majorFrame.Content.Slice(loc));
+    System.Console.WriteLine($"Found FULL with length {subFrame.Header.ContentLength}: ");
+    System.Console.WriteLine($"   {BinaryStringUtility.ProcessWholeToZString(subFrame.Content)}");
+}
+```
+
+# Group Record Locator
 
 # Decompression
