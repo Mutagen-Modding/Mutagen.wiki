@@ -6,7 +6,7 @@ This function assumes the entire input span is bytes that need to be converted t
 
 ### ProcessWholeToZString
 This function assumes the entire input span is part of the string, and may have a null termination.  It will trim off the null termination if it exists, and return a string.  Good for typical use.
-```
+```cs
 var subRecordBytes = ...;
 var subRecordFrame = meta.SubRecordFrame(someBytes.AsSpan());
 string str = BinaryStringUtility.ProcessWholeToZString(subRecordFrame.Content);
@@ -14,7 +14,7 @@ string str = BinaryStringUtility.ProcessWholeToZString(subRecordFrame.Content);
 
 ### ParseUnknownLengthString
 Sometimes you might not be able to trim your input span to a string's contents exactly.  This call will help by locating the first null byte, and retrieving the string up until that point.
-```
+```cs
 var bytesOfUnknownLength = ...;
 string str = BinaryStringUtility.ParseUnknownLengthString(bytesOfUnknownLength.AsSpan());
 var amountParsed = str.Length + 1; // +1 for the null termination that was trimmed
@@ -94,6 +94,65 @@ if (finds.TryGetValue(full, out loc))
 }
 ```
 
-# Group Record Locator
+# RecordLocator
+`RecordLocator` is a convenience class that processes a mod stream and returns all the locations of Groups and MajorRecords.
+
+
+It takes a few optional arguments:
+- RecordInterest, to limit the search to specific `RecordType`s
+- Additional Criteria lambda, to add custom filter logic
+
+```cs
+using var stream = new MutagenReadStream(pathToMod, HeaderConstants.Skyrim);
+RecordLocator.FileLocations locs = RecordLocator.FileLocations.GetFileLocations(
+    stream,
+    // Only search for NPCs
+    new RecordInterest("NPC_"),
+    // That are compressed
+    additionalCriteria: (stream, recordType, recLength) =>
+    {
+        var majorHeader = stream.Meta.GetMajorRecord(stream);
+        return majorHeader.IsCompressed;
+    });
+
+/// Can enumerate Group locations
+foreach (var groupLoc in locs.GrupLocations)
+{
+   System.Console.WriteLine($"Group located at: {groupLoc}");
+}
+
+/// Can enumerate MajorRecord locations
+foreach (KeyValuePair<long, (FormID FormID, RecordType Record)> recLoc in locs.ListedRecords)
+{
+   System.Console.WriteLine($"MajorRecord located at: {recLoc.Key}, {recLoc.Value.FormID}");
+}
+
+/// Can query a specific FormID's location
+if (locs.TryGetSection(someFormID, out RangeInt64 loc))
+{
+   stream.Position = loc.Min;
+   var header = stream.Meta.ReadMajorRecord(stream);
+   System.Console.WriteLine($"MajorRecord type: {header.RecordType}");
+}
+
+/// Can query what record exists at a location
+if (locs.TryGetRecord(loc: 0x1234, out (FormID FormID, RecordType Record) rec))
+{
+   System.Console.WriteLine($"{rec.Record}: {rec.FormID}");
+}
+
+/// Can enumerate the parent Group locations for a FormID
+foreach (var groupLoc in locs.GetContainingGroupLocations(someFormID))
+{
+   stream.Position = groupLoc;
+   var groupHeader = stream.Meta.ReadGroupHeader(stream);
+   System.Console.WriteLine($"{someFormID} has parent group at: {groupLoc}.  Type: {groupHeader.GroupType}");
+}
+```
+
+This class just provides a common use case of locating records.  If more fine tuned logic is needed, just fall back to using [[Header Struct]] parsing yourself with the extra logic you need.
+
+Note that this class uses FormID, and does not make use of the abstraction concepts found in [[ModKey, FormKey, FormLink]]
 
 # Decompression
+MajorRecords with their compression flag enabled come in a compressed format.  The byte content needs to be unzipped before it can be read.
