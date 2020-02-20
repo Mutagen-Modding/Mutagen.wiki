@@ -37,7 +37,7 @@ Span<char> origSpan = str.AsSpan();
 Span<char> result = origSpan.Slice(4);
 
 // Get rid of second junk by using TrimEnd of string "Junk"
-result = result.TrimEnd(origSpan.Slice(0, 4));
+result = result.TrimEnd("Junk".AsSpan());
 
 // Trim whitespace
 result = result.Trim();
