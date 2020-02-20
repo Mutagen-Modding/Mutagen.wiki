@@ -82,10 +82,10 @@ Numeric primitives can be extracted from a `Span<byte>` fairly easily:
 Span<byte> span = ...;
 
 // Read int from span's bytes starting at index 0
-BinaryPrimitives.ReadInt32LittleEndian(span);
+int i = BinaryPrimitives.ReadInt32LittleEndian(span);
 
 // Read short from span's bytes starting at index 7 (going to index 8)
-BinaryPrimitives.ReadInt16LittleEndian(span.Slice(7));
+short s = BinaryPrimitives.ReadInt16LittleEndian(span.Slice(7));
 ```
 
 Strings (at least in the realm of Mutagen) are not as easily extracted, as `char` is 2 bytes in C#, while Bethesda binary has 1 byte chars and have null termination concepts.  There are utility functions provided by Mutagen for this, though.
