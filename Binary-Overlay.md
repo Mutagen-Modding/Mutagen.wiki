@@ -85,7 +85,7 @@ As noted above, the Overlay pattern has the downside that repeated access of pro
 
 However, this parse-per-access quality does encourage a slightly different coding pattern if you want to squeeze out the tiniest optimization.  Ideally you still want to access properties as little as possible when you can.  Here are some suggestions and tricks:
 
-### Save to Variable
+### Example of Misuse
 Here is an example of very slight misuse (only when using an Overlay):
 ```cs
 if (npcOverlay.EditorID != null)
@@ -96,6 +96,7 @@ if (npcOverlay.EditorID != null)
 
 Why is this bad practice?  Because `npcOverlay.EditorID` was accessed twice, and so the byte to string parsing for EditorID was executed twice.  In reality, this isn't the biggest deal as it's a small amount of data, and the parsing is extremely quick.  But we're here to talk about optimization and best practices.
 
+### Save to Variable
 One simple way to reduce access calls when you know you're going to be doing several in a row is to just save the single access to a variable:
 ```cs
 var editorID = npcOverlay.EditorID;
@@ -107,7 +108,7 @@ if (editorID != null)
 This is a simple way to remove the redundant access/parse.
 
 ### TryGet Pattern
-It is a very common pattern that a member might not be set.  An alternate way of dealing with this (if the API is preferable) is via the TryGet pattern:
+It is a very common pattern that a member might not be set.  An alternate way of dealing with this is via the TryGet pattern:
 ```cs
 if (npcOverlay.EditorID.TryGet(out var editorID))
 {
