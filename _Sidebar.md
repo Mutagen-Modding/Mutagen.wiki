@@ -32,4 +32,4 @@
   * [[Header Structs]]
   * [[Binary Utility]]
 * [[Testing and Correctness]]
-* [[.NET Information]]
+* [[Comparison to Alternatives]]
