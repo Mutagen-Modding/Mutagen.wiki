@@ -31,5 +31,4 @@
   * [[C# Span]]
   * [[Header Structs]]
   * [[Binary Utility]]
-* [[Testing and Correctness]]
 * [[Comparison to Alternatives]]
