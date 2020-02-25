@@ -140,3 +140,42 @@ public class GenderedItem<T>
 race.Height.Male = 1.5f;
 float femaleHeight = race.Height.Female;
 ```
+
+# Pseudo Enum Dictionaries
+Skyrim's Race record has a hacky binary implementation for its `Biped Object Names` field.
+
+This field is supposed to expose the names associated with the different values of this enum:
+```
+[Flags]
+public enum BipedObjectFlag : uint
+{
+    Head = 0x0000_0001,
+    Hair = 0x0000_0002,
+    Body = 0x0000_0004,
+    ...
+    Ears = 0x0000_2000,
+    DecapitateHead = 0x0010_0000,
+    Decapitate = 0x0020_0000,
+    FX01 = 0x8000_0000,
+}
+```
+
+With this field, a user can specify different string names for the Head slot, the Hair slot, etc.  Oddly, though, this is all stored as a list, where the 3rd item would be associated with the `Body`, for example.  Additionally, to get out to the later enum values, empty list items must be inserted for each unknown flag index.
+
+```
+// Example binary structure
+NAME - "Top Thing"  // Head index
+NAME - "Inedible Spaghetti" // Hair index
+NAME - "Gut Housing" // Body index
+...
+NAME - "Future Wings" // Ear index
+NAME - empty // Empty index for 0x0000_4000
+NAME - empty // Empty index for 0x0000_8000
+...
+NAME - empty // Empty index for 0x0008_0000
+NAME - "Decapitate Head" // Decapitate Head index
+```
+
+Notice that the user needs to coordinate/know that the third index is the body index.  They also need to make sure to insert/count the proper empty indices in order to "reach" the later flags.  If any item is inserted/removed, all the surrounding items are now misaligned, etc.
+
+Mutagen wraps these List concepts internally, and exposes `Dictionary<BipedObjectFlag, string>` in its public API instead.  The user can get/set the dictionary in a more natural way, and the error prone list implementation will be handled for them under the hood.
