@@ -119,3 +119,24 @@ No concepts of markers exist in the API exposed; A user can just directly access
 Path grid information in records such as Oblivion's `Road` are stored in two separate subrecord lists that need to be considered together in order to get the complete structure.  The points themselves are stored in the list `PGRP`, while the information about the connections between points is stored in `PGRR`.  If you want to know what points have what connections, you need to offset your queries into the `PGRR` subrecord properly.  Each Point exposes the number of connections it has.  Then, to find the connections for Point #7, you have to offset your query into `PGRR` by 12 * the number of connections Points #1-6 had.  You then have to extract the number of connection floats appropriate for Point #7, based on the number of connections it says it has.
 
 Mutagen abstracts this "zipping" work for you and offers a simple `IList<RoadPoint> Points;` member on `Road`.  Each `RoadPoint` has a `IList<P3Float> Connections;` with all the connections related to that point.  All the complexity of the dual subrecords is hidden from the user, and they can just manipulate these lists directly in a more straightforward and familiar fashion.
+
+# Multiple Flag Consolidation
+Some records have so many flags that they overflow above the typical 4 bytes.  Bethesda will then put a second set of flags elsewhere in the record with the overflow flag values.  One example of this happening is in Skyrim's Race record.  Mutagen merges the overflow into one Flag field exposing all of the values in one place.
+
+# GenderedItem
+Bethesda records have a lot of fields that come in a Male/Female pair.  While not too much of a problem by itself, most of the complexity comes in the variety of ways that these pairs can be organized.  Sometimes the M/F data is held in dedicated `MNAM`/`FNAM` records.  Sometimes those records are prepended by a marker, as mentioned above.  Sometimes instead both are found in a single subrecord, with the data just back to back.
+
+Mutagen standardizes all the various cases, and exposes the male/female alternatives using a `GenderedItem` struct in the public API:
+```
+public class GenderedItem<T>
+{
+    public T Male { get; set; }
+    public T Female { get; set; }
+}
+
+...
+
+// Using Oblivion's Race's Height as an example
+race.Height.Male = 1.5f;
+float femaleHeight = race.Height.Female;
+```
