@@ -12,28 +12,28 @@ Most of these concepts are unnecessary in Mutagen.  Any member is exposed via it
 ### Alternate Headers
 Additionally, some common Record Types have alternate versions to denote different fields.  A common example of this is the `Model` Record Type `MODL`.
 
-### Possible Feature Addition
-Depending on demand, it would be possible to add this generic RecordType query functionality to the system, if some users enjoyed working in that fashion.  It would likely be exposed as an index accessor:
-
-```cs
-public object this[RecordType type] { get; set; }
-```
-
-This would allow the user to do things such as:
-```cs
-string edid = (string)npc["EDID"];
-edid += " Modified";
-npc["EDID"] = edid;
-```
-This pattern requires a lot of knowledge by the user that cannot be garnered or confirmed by the compiler.  The user needs to know "EDID" is a valid record, and that it points to an object of type `string`, which they must then cast to for use.  Any mistakes will be seen at runtime, rather than compile time.
-
 # List Mechanics
 There are a lot of varying list formats in the binary format:
 - Repeated subrecords, with their Record Header as the delimiter.  Unknown amount.
-  (SPLO records in Oblivion)
+  _(SPLO records in Oblivion)_
 - Extra prepended subrecord /w the count of items in the list.  This can then be followed by repeated subrecords with Record Headers, or headerless raw data of known lengths.
-  (Keyword lists in Skyrim)
-- 
+  _(Keyword lists in Skyrim)_
+- A Record Header for the list itself, followed immediately by a uint count, followed by undelimited content of known length. _(Skyrim Model's Alternate Textures)_
+- Probably others
+
+No matter what pattern is followed for the binary format on disk, all of these are exposed via the API as just straight up lists:
+```
+// Oblivion spells
+IList<FormLink<Spell>> Spells { get; set; }
+
+// A keyword list
+IList<FormLink<Keyword>> Keywords { get; set; }
+
+// A model's alternate textures
+IList<AlternateTexture> AlternateTextures { get; set; }
+```
+
+None of the exposed API has to deal with the internal specifics of how those lists are stored on-disk.
 
 # Global/Gamesetting types
 The Global and Gamesetting records contain many different types of data while each having their own unique rules of communicating what type of data they contain.  For example, `Global` records have a special subrecord `FNAM` with a single char `i`, `f`, `s` to symbolize the float field it contains should be interpreted as an `int`, `float`, or `short`.  `GameSetting` on the other hand prepends a character to its EditorID to communicate what type of data is stored in its `DATA` subrecord.
@@ -102,18 +102,7 @@ INDX: Body Data content for females
 MODL: Body Data content for females
 ```
 
-Mutagen abstracts the concepts of markers away from the user.  In the example above, `IRace` just offers two members:
-```cs
-public interface IRace
-{
-   ...
-   BodyData? MaleBodyData { get; set; }
-   BodyData? FemaleBodyData { get; set; }
-   ...
-}
-```
-
-No concepts of markers exist in the API exposed; A user can just directly access the data for the gender they're interested in.  If either is set for exporting, the marker systems will be handled automatically during export internally.
+Mutagen abstracts the concepts of markers away from the user completely.  No concepts of markers exist in the API exposed.  A user can just directly access the data they're interested in, and if a marker-related field is set for exporting, the marker systems will be handled automatically during export internally.
 
 # PathGrid Point Zipping
 Path grid information in records such as Oblivion's `Road` are stored in two separate subrecord lists that need to be considered together in order to get the complete structure.  The points themselves are stored in the list `PGRP`, while the information about the connections between points is stored in `PGRR`.  If you want to know what points have what connections, you need to offset your queries into the `PGRR` subrecord properly.  Each Point exposes the number of connections it has.  Then, to find the connections for Point #7, you have to offset your query into `PGRR` by 12 * the number of connections Points #1-6 had.  You then have to extract the number of connection floats appropriate for Point #7, based on the number of connections it says it has.
