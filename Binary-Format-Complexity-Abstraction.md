@@ -13,7 +13,7 @@ Most of these concepts are unnecessary in Mutagen.  Any member is exposed via it
 Additionally, some common Record Types have alternate versions to denote different fields.  A common example of this is the `Model` Record Type `MODL`.
 
 # List Mechanics
-There are a lot of varying list formats in the binary format:
+There are a lot of varying ways that lists are stored in the binary format:
 - Repeated subrecords, with their Record Header as the delimiter.  Unknown amount.
   _(SPLO records in Oblivion)_
 - Extra prepended subrecord /w the count of items in the list.  This can then be followed by repeated subrecords with Record Headers, or headerless raw data of known lengths.
@@ -21,7 +21,7 @@ There are a lot of varying list formats in the binary format:
 - A Record Header for the list itself, followed immediately by a uint count, followed by undelimited content of known length. _(Skyrim Model's Alternate Textures)_
 - Probably others
 
-No matter what pattern is followed for the binary format on disk, all of these are exposed via the API as just straight up lists:
+No matter what pattern is used for a specific set of records, they are all exposed via straight up lists in the API:
 ```
 // Oblivion spells
 IList<FormLink<Spell>> Spells { get; set; }
@@ -32,8 +32,6 @@ IList<FormLink<Keyword>> Keywords { get; set; }
 // A model's alternate textures
 IList<AlternateTexture> AlternateTextures { get; set; }
 ```
-
-None of the exposed API has to deal with the internal specifics of how those lists are stored on-disk.
 
 # Global/Gamesetting types
 The Global and Gamesetting records contain many different types of data while each having their own unique rules of communicating what type of data they contain.  For example, `Global` records have a special subrecord `FNAM` with a single char `i`, `f`, `s` to symbolize the float field it contains should be interpreted as an `int`, `float`, or `short`.  `GameSetting` on the other hand prepends a character to its EditorID to communicate what type of data is stored in its `DATA` subrecord.
