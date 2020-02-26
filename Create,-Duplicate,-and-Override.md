@@ -1,5 +1,5 @@
 # Create New Records
-New records can be constructed in a few ways.  Note that a record's FormKey is required during construction, and immutable.  If you want to change the FormKey of a record, a new one should be made.  Any desired fields can be brought over via [[CopyIn]] mechanics.
+New records can be constructed in a few ways.  Note that a record's FormKey is required during construction, and immutable.  If you want to change the FormKey of a record, a new one should be made.  Any desired fields can be brought over via [CopyIn](Copy-Functionality#deepcopyin) mechanics.
 ## By Constructor
 Any standalone record can be made by using its constructor.
 ```cs
@@ -16,7 +16,7 @@ var potion = mod.Potions.AddNew();
 The new record will have the next available `FormKey` from that mod based on the metadata in its header, and automatically be added to the Group it originated from.  Note this is not applicable to Binary Overlays, as they are getter only interfaces, so this concept is not applicable.  This is instead meant for new Mod objects that have been created for the purpose of modification and eventual export.
 
 ## By Duplication
-Duplicating a record is the equivalent of creating a fresh record, and then copying in data to match a different record.  This can be done via [[CopyIn]] API, but there are some convenience methods for this as well
+Duplicating a record is the equivalent of creating a fresh record, and then copying in data to match a different record.  This can be done via [CopyIn](Copy-Functionality#deepcopyin) API, but there are some convenience methods for this as well
 
 # Overriding Records
 To override a record and modify it, you will want to make a copy of the original record object you want to modify (so that it has the same FormKey as the original), and then add the copy to the Mod object you want to contain the override.
