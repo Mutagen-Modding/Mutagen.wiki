@@ -10,7 +10,8 @@ At this point, the entire mod will have been loaded into memory via classes crea
 Normally, users are not interested in ALL records that a mod contains.  Group Masks are an optional parameter that allows you to specify which record types you are interested in importing.
 ```cs
 string path = "C:/Steam/blah/blah/Oblivion.esm";
-var mod = OblivionMod.CreateFromBinary(path ,
+var mod = OblivionMod.CreateFromBinary(
+    path,
     importMask: new GroupMask()
     {
         Potions = true,
