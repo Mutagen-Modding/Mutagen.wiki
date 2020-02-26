@@ -29,9 +29,10 @@ var outputMod = ...; // Some mod to eventually export
 // Find the record to override
 IPotionGetter firstPotion = inputMod.Potions.First();
 // Make a new mutable object that is a copy of the record to override
+// Note that this has the same FormKey as the original, so it's considered an "override"
 Potion potionCopy = (Potion)firstPotion.DeepCopy();
 // Change the name of the record in our override copy
 potionCopy.Name = "My Potion";
-// Add the new version to the mod we want to contain it
+// Add the override to the mod we want to contain it
 outputMod.Potions.Add(potionCopy);
 ```
