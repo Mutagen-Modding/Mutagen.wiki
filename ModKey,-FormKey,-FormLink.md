@@ -75,4 +75,4 @@ A user can still skirt this safety a small amount, by doing the following:
 However there is still type safety even in that scenario.  When that malformed link is used to "get" the record, it will return not found as the `FormKey` points to a Potion record, which is not allowed.
 
 ### Some API Examples
-API for `FormLink`s are covered more in-depth in [[Linking and Record Lookup]]
+API for `FormLink`s are covered more in-depth in [[LinkCache: Record Lookup]]
