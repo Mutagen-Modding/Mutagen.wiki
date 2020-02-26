@@ -1,3 +1,5 @@
+Binary Overlays are an alternative to the more simplistic [[Binary Importing]] concepts.
+
 # Reasoning for an Alternate Pattern
 ### Memory Usage is Frontloaded
 One of the downsides of typical importing is that all the data must be read into an object upfront and continues existing in memory until the object is released to the GC.  Many operations only want to process each record once and then move on.  They do not need all the records to exist in memory at the same time and would actually prefer if they weren't.
