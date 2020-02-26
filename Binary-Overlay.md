@@ -34,7 +34,7 @@ Binary Overlays keep no internal references to any record objects.  This means t
 # Concrete Example
 It might be useful to walk through a concrete example, and some of the mechanics going on under the hood.  Consider this code:
 ```cs
-using (IOblivionModGetter mod = OblivionMod.CreateFromBinaryOverlay("C:/Steam/blah/blah/Oblivion.esm"))
+using (IOblivionModGetter mod = OblivionMod.CreateFromBinaryOverlay(pathToMod))
 {
    foreach (var potion in mod.Potions.Records)
    {
