@@ -11,7 +11,7 @@ When a specific Group is marked for interest and imported, all aspects of those 
 # Introduction to Overlay Concepts
 The Binary Overlay concept is an alternate method of importing/reading mods in an on-demand and transient way. 
 ```cs
-using (IOblivionModGetter mod = OblivionMod.CreateFromBinaryOverlay("C:/Steam/blah/blah/Oblivion.esm"))
+using (IOblivionModGetter mod = OblivionMod.CreateFromBinaryOverlay(pathToMod))
 {
     // Code accessing the mod
 }
