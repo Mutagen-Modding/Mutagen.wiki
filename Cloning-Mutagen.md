@@ -13,7 +13,7 @@ SomePath/Repos/
 ```
 
 3)  Check out the "proper" commits inside `Loqui` and `CSharpExt`, referring to `/Mutagen/.harmonize` file to find what they are.  Alternatively, the latest master commit is likely alright as well.
-4)  Open the `Mutagen.sln` inside the Mutagen repo
+4)  With Visual Studio, open the `Mutagen.sln` inside the Mutagen repo
 5)  Build
 
 This setup might be refactored in the future, but is the current state of things.
