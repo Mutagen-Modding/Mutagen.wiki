@@ -2,7 +2,7 @@ This is the quintessential "Hello World" program in Mutagen flavor.
 
 Its goal is to load up a mod, and print the names of all the NPCs.
 ```csharp
-using (IOblivionModGetter mod = OblivionMod.CreateFromBinaryOverlay(pathToMod))
+using (var mod = OblivionMod.CreateFromBinaryOverlay(pathToMod))
 {
     foreach (var name in mod.NPCs.Records
         .Select(npc => npc.Name)
