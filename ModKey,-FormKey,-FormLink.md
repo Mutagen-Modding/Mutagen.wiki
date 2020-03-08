@@ -64,8 +64,8 @@ A `FormLink<T>` is a combination of:
 
 In addition to the safety added by `FormKey` concepts, records that have members that "point" to another record utilize `FormLink` objects for an added layer of type safety.  For example, an NPC's `Race` member might be of type: `FormLink<IRace>`, and that link is not allowed to point to or link against any record that is not a `Race`.  A user could not set the `FormLink<IRace>` link to an `IPotion` record.  This would result in a compiler error:
 ```cs
-Potion potion = new Potion(FormKey.Factory();
-NPC npc = new NPC(FormKey.Factory();
+Potion potion = ...;
+NPC npc = ...;
 npc.Race.Set(potion); // Compiler error, as member is `FormLink<Race>`
 ```
 
