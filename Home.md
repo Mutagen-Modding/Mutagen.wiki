@@ -12,6 +12,6 @@ What is Mutagen trying to provide?
 - Other tooling related to Bethesda modding in C#
 
 ## Installing Mutagen
-Mutagen can be added to your C# project via NuGet.  Search for it in Visual Studio, or find it here:
+Mutagen can be added to your C# project via NuGet, under the package name `Mutagen.Bethesda`.  Search for it in Visual Studio, or find it [here](https://www.nuget.org/packages/Mutagen.Bethesda/).
 
-Please check out [[Generated Record Suite]] and [[Setting Up Your First Project]] to get you started.
+Please check out [Setting Up Your First Project](https://github.com/Noggog/Mutagen/wiki/Setting-Up-Your-First-Project) to get you started.
