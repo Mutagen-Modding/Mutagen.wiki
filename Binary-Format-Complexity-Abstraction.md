@@ -12,7 +12,10 @@ Most of these concepts are unnecessary in Mutagen.  Any member is exposed via it
 ### Alternate Headers
 Additionally, some common Record Types have alternate versions to denote different fields.  A common example of this is the `Model` Record Type `MODL`.
 
+(finish writing)
+
 # List Mechanics
+## Item Storage
 There are a lot of varying ways that lists are stored in the binary format:
 - Repeated subrecords, with their Record Header as the delimiter.  Unknown amount.
   _(SPLO records in Oblivion)_
@@ -32,6 +35,9 @@ IList<FormLink<Keyword>> Keywords { get; set; }
 // A model's alternate textures
 IList<AlternateTexture> AlternateTextures { get; set; }
 ```
+
+## Count Subrecords
+(finish writing)
 
 # Global/Gamesetting types
 The Global and Gamesetting records contain many different types of data while each having their own unique rules of communicating what type of data they contain.  For example, `Global` records have a special subrecord `FNAM` with a single char `i`, `f`, `s` to symbolize the float field it contains should be interpreted as an `int`, `float`, or `short`.  `GameSetting` on the other hand prepends a character to its EditorID to communicate what type of data is stored in its `DATA` subrecord.
