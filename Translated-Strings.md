@@ -53,4 +53,20 @@ if (stringsFolderOverlay.TryLookup(source, language, modKey, key))
 {
     System.Console.WriteLine($"{source} Strings contained {language} string for {stringKey}: {containedString}");
 }
-```  
+```
+
+## StringsWriter
+A class for exporting strings of various languages into the appropriate strings files.  This currently only supports export into Loose Files, not into a packed BSA.  A `StringsWriter` can be loaded with strings, and then exports to disk when disposed.
+```csharp
+ModKey modKey = ...;
+StringsSource source = StringsSource.DL;
+TranslatedString myStr = new TranslatedString();
+myStr.String = "Goblin";
+myStr.Set(Language.French, "Lutin");
+
+using (var stringsWriter = new StringsWriter(modKey, pathToStringsFolder))
+{
+    uint key = stringsWriter.Register(myStr, source);
+    System.Console.WriteLine($"{myStr} was registered into the strings files for {source} under key: {key}.");
+}
+```
