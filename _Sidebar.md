@@ -11,6 +11,7 @@
   * [[Create, Duplicate, and Override]]
   * [[Equality Checks]]
   * [[Flags and Enums]]
+  * [[Translated Strings]]
   * [[Binary Format Complexity Abstraction]]
 * [[Examples]]
   * [[Print Some Content]]
