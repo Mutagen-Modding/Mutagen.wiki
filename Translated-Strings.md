@@ -15,10 +15,10 @@ npc.Name = "New English Name";
 Npc npc = ...;
 if (npc.Name.TryLookup(Language.French, out var frenchString))
 {
-    // Found the french version
+    System.Console.WriteLine($"French name: {frenchString}");
 }
 
-npc.Name.Set(Language.French, "");
+npc.Name.Set(Language.French, "Lutin");
 ```
 
 ### Data Loading Patterns
