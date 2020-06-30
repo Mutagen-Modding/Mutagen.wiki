@@ -35,7 +35,7 @@ var stringsOverlay = new StringsLookupOverlay(pathToStringsFile);
 uint stringKey = 1234;
 if (stringsOverlay.TryLookup(stringKey, out var containedString))
 {
-    System.Console.WriteLine($"Strings file {pathToStringsFile} contained string for {stringKey}: {containedString}");
+    System.Console.WriteLine($"{pathToStringsFile} contained {stringKey}: {containedString}");
 }
 ```  
 
@@ -51,7 +51,7 @@ StringsSource source = StringsSource.DL;
 var stringsFolderOverlay = StringsFolderLookupOverlay.TypicalFactory(pathToDataFolder);
 if (stringsFolderOverlay.TryLookup(source, language, modKey, key))
 {
-    System.Console.WriteLine($"{source} Strings contained {language} string for {stringKey}: {containedString}");
+    System.Console.WriteLine($"{source} {language} contained {stringKey}: {containedString}");
 }
 ```
 
