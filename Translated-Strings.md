@@ -32,10 +32,10 @@ This class lightly wraps the data from a single strings file, indexing the avail
 All operations on `StringsLookupOverlay` are threadsafe.
 ```csharp
 var stringsOverlay = new StringsLookupOverlay(pathToStringsFile);
-uint stringKey = 1234;
-if (stringsOverlay.TryLookup(stringKey, out var containedString))
+uint key = 1234;
+if (stringsOverlay.TryLookup(key, out var containedString))
 {
-    System.Console.WriteLine($"{pathToStringsFile} contained {stringKey}: {containedString}");
+    System.Console.WriteLine($"{pathToStringsFile} contained {key}: {containedString}");
 }
 ```  
 
@@ -49,9 +49,9 @@ Language language = Language.English;
 StringsSource source = StringsSource.DL;
 
 var stringsFolderOverlay = StringsFolderLookupOverlay.TypicalFactory(pathToDataFolder);
-if (stringsFolderOverlay.TryLookup(source, language, modKey, key))
+if (stringsFolderOverlay.TryLookup(source, language, modKey, key, out var containedString))
 {
-    System.Console.WriteLine($"{source} {language} contained {stringKey}: {containedString}");
+    System.Console.WriteLine($"{source} {language} contained {key}: {containedString}");
 }
 ```
 
