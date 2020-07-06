@@ -13,6 +13,7 @@
   * [[Flags and Enums]]
   * [[Translated Strings]]
   * [[Binary Format Complexity Abstraction]]
+  * [[Alternate Releases - SSE vs LE]]
 * [[Examples]]
   * [[Print Some Content]]
   * [[Locate Records via FormLinks]]
