@@ -1,7 +1,7 @@
 # What is a Header Struct
-In [[C# Span]] the foundational `ref struct` is discussed which acts as a low-level memory "overlay" that can only exist on the stack, but is extremely fast.  Custom `ref structs` with this same functionality are available as well.
+In [[C# Span]] the foundational building block is discussed which acts as a low-level memory "overlay".
 
-Mutagen combines these concepts with [[HeaderConstants]] to define Header Structs that streamline and speed up header parsing.
+Mutagen combines these concepts with [[HeaderConstants]] to define Header Structs that speed up and simplify header parsing.
 
 ## Example Header Struct:
 ```cs
@@ -31,19 +31,15 @@ This Header struct will take in a `ReadOnlySpan<byte>` and scope itself to a Maj
 
 Once the user accesses fields of this Header Struct, such as `HeaderLength` or `RecordType`, only at that point are the proper bytes parsed to provide the result.  The proper offsets for these fields are again able to be located by referring to the given `HeaderConstants`, if they ever differ.
 
-Upsides:
+**Some notable upsides:**
 - User can access the fields they are interested in, **without needing to worry about proper offsetting**.
 - **No parsing is done except what the user asks for**.  If `TotalLength` is the only field accessed, then most of the header data will remain unparsed, and that work skipped.
 - **Code written with this setup can work with any Bethesda game**, as swapping out `HeaderConstants` will realign everything properly.
-- **No data is copied**, as `ref struct`s are simply overlaid on top of the original source bytes.
-
-Downsides:
-- These **Header Structs cannot exist outside the stack**.  They cannot be members of a class, or part of an async function.
-You can skirt this downside by instead storing a `MemorySlice` pointing to the right section of memory, and overlaying a new Header Struct inside the actual function doing work on that data.
+- **No data is copied**, as the structs are simply overlaid on top of the original source bytes.
 
 # Example Construction
 ## From Raw Bytes
-Header Structs can be applied on top of any `byte[]` or `ReadOnlySpan<byte>`.  Construction is done via the `HeaderConstants` object they will be aligned to.
+Header Structs can be applied on top of any `byte[]` or `ReadOnlySpan<byte>` or `ReadOnlyMemorySlice<byte>`.  Construction is done via the `HeaderConstants` object they will be aligned to.
 
 ```cs
 var someBytes = ...;
