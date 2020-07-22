@@ -6,11 +6,11 @@ As Bethesda games are released, headers are modified slightly.  They still have 
 - LengthLength (amount of bytes the 'length' section is)
 - Etc
 
-`HeaderConstants` also has static instances of itself for each Bethesda game, so that users can look up the specific header details for a specific game.  There is also a `GameMode` enum that can be used to query to get the constants:
+`HeaderConstants` also has static instances of itself for each Bethesda game, so that users can look up the specific header details for a specific game.  There is also a `GameCategory` enum that can be used to query to get the constants:
 ```cs
 var oblivionHeaderData = HeaderConstants.Oblivion;
 // An alternate way
-oblivionHeaderData = HeaderConstants.Get(GameMode.Oblivion);
+oblivionHeaderData = HeaderConstants.Get(GameCategory.Oblivion);
 var headerLength = oblivionHeaderData.MajorConstants.HeaderLength;
 ```
 
