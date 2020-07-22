@@ -32,4 +32,3 @@
   * [[HeaderConstants]]
   * [[Binary Streams]]
   * [[Binary Utility]]
-  * [[C# Span]]
