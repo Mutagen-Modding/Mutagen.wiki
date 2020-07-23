@@ -5,7 +5,7 @@ Using Header Structs, very performant and low level parsing is possible while re
 
 Some notable features:
 - **Alignment is handled internally**.  User can access the fields they are interested in, without needing to worry about proper offsetting.
-- **No parsing is done except what the user asks for**.  If `TotalLength` is the only field accessed, then most of the header data will remain unparsed, and that work skipped.
+- **No parsing is done except what the user asks for**.  If only one field is accessed, then most of the header data will remain unparsed, and that work skipped.
 - **Code written with this setup can work with any Bethesda game**, as swapping out `GameConstants` will realign everything properly.
 - **No data is copied**, as the structs are simply overlaid on top of the original source bytes.
 
