@@ -88,7 +88,7 @@ foreach (var subrecordPin in majorRecordFrame)
    ...
 }
 ```
-This allows the user to easily iterate and process subrecords without needing to manually construct and align the headers themselves.
+This allows the user to easily iterate and process contained records without needing to manually construct and align the headers themselves.
 
 ## Subrecord Location
 MajorRecord Frames also have API for searching for a specific subrecord type.
