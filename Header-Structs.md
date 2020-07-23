@@ -107,7 +107,7 @@ Note that it does iterate each Subrecord internally, so it is not a good solutio
 
 ## Subrecord Frame Data Interpretation
 ### Primitives
-Once a Subrecord Frame is located that you wish to retrieve data from, the content is still only offered as raw bytes (or rather, ReadOnlyMemorySlice<byte>).  There are a lot of functions to help interpret that data to the appropriate type, while confirming correctness.
+Once a Subrecord Frame is located that you wish to retrieve data from, the content is still only offered as raw bytes (or rather, `ReadOnlyMemorySlice<byte>`).  There are a lot of functions to help interpret that data to the appropriate type, while confirming correctness.
 ```
 var subrecordFrame = ...;
 int contentAsInt = subrecordFrame.AsInt32();
