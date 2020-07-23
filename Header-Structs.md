@@ -1,94 +1,135 @@
-# What is a Header Struct
-In [[C# Span]] the foundational building block is discussed which acts as a low-level memory "overlay".
+# General Concept
+Header Structs are lightweight overlays that "lay" on top of some bytes and offers API to retrieve the various header fields or content bytes they contain.  They are extremely cheap to create, as they do no parsing unless asked.  They are aware of any differences in data alignments from game to game, so the same systems can be applied even if alignments change slightly.
 
-Mutagen combines these concepts with [[HeaderConstants]] to define Header Structs that speed up and simplify header parsing.
+Using Header Structs, very performant and low level parsing is possible while retaining a large degree of safety and usability.  
 
-## Example Header Struct:
-```cs
-public ref struct MajorRecordHeader
-{
-    public HeaderConstants Meta { get; }
-    public ReadOnlySpan<byte> Span { get; }
-
-    public MajorRecordHeader(HeaderConstants meta, ReadOnlySpan<byte> span)
-    {
-        this.Meta = meta;
-        this.Span = span.Slice(0, meta.MajorConstants.HeaderLength);
-    }
-
-    public GameMode GameMode => Meta.GameMode;
-    public sbyte HeaderLength => Meta.MajorConstants.HeaderLength;
-    public RecordType RecordType => new RecordType(BinaryPrimitives.ReadInt32LittleEndian(this.Span.Slice(0, 4)));
-    public uint RecordLength => BinaryPrimitives.ReadUInt32LittleEndian(this.Span.Slice(4, 4));
-    public int MajorRecordFlags => BinaryPrimitives.ReadInt32LittleEndian(this.Span.Slice(8, 4));
-    public FormID FormID => FormID.Factory(BinaryPrimitives.ReadUInt32LittleEndian(this.Span.Slice(12, 4)));
-    public long TotalLength => this.HeaderLength + this.RecordLength;
-    public bool IsCompressed => (this.MajorRecordFlags & Mutagen.Bethesda.Constants.CompressedFlag) > 0;
-}
-```
-
-This Header struct will take in a `ReadOnlySpan<byte>` and scope itself to a MajorRecord's header length worth of bytes.  It refers to the `HeaderConstants` object given to know how many that is.  No parsing work is done.
-
-Once the user accesses fields of this Header Struct, such as `HeaderLength` or `RecordType`, only at that point are the proper bytes parsed to provide the result.  The proper offsets for these fields are again able to be located by referring to the given `HeaderConstants`, if they ever differ.
-
-**Some notable upsides:**
-- User can access the fields they are interested in, **without needing to worry about proper offsetting**.
+Some notable features:
+- **Alignment is handled internally**.  User can access the fields they are interested in, without needing to worry about proper offsetting.
 - **No parsing is done except what the user asks for**.  If `TotalLength` is the only field accessed, then most of the header data will remain unparsed, and that work skipped.
-- **Code written with this setup can work with any Bethesda game**, as swapping out `HeaderConstants` will realign everything properly.
+- **Code written with this setup can work with any Bethesda game**, as swapping out `GameConstants` will realign everything properly.
 - **No data is copied**, as the structs are simply overlaid on top of the original source bytes.
 
-# Example Construction
-## From Raw Bytes
-Header Structs can be applied on top of any `byte[]` or `ReadOnlySpan<byte>` or `ReadOnlyMemorySlice<byte>`.  Construction is done via the `HeaderConstants` object they will be aligned to.
+They still require a lot of knowledge of the underlying binary structures of a mod, but the system goes a long way to empower the user to do it quickly, and with minimal potential for typo or misalignment errors.
 
-```cs
-var someBytes = ...;
-var meta = HeaderConstants.Skyrim;
-
-MajorRecordHeader header = meta.MajorRecord(someBytes.AsSpan());
-System.Console.WriteLine($"Record Type of {header.RecordType} /w Total Record Length: {header.TotalLength}");
-```
-
-## From Stream Object
-Header Structs can be constructed from `IBinaryReadStream` as well, in `get` or `read` style.
-
-```cs
-var someStream = ...;
-var meta = HeaderConstants.Skyrim;
-
-MajorRecordHeader header = meta.GetMajorRecord(someStream);
-System.Console.WriteLine($"Record Type of {header.RecordType} /w Total Record Length: {header.TotalLength}");
-
-// Print the exact same data, but we "read" it this time, which progresses the stream to past the
-// MajorRecord's header data
-header = meta.ReadMajorRecord(someStream);
-System.Console.WriteLine($"Record Type of {header.RecordType} /w Total Record Length: {header.TotalLength}");
-```
-
-# Frames
-Frames are just:
-- A Header Struct
-- The record data content, measured out and exposed as a Span for easy usage
-
-```cs
-var someStream = ...;
-var meta = HeaderConstants.Skyrim;
+# Example Usage
+The following code will print all EditorIDs of all npcs from any game type.
+```csharp
 var edidType = new RecordType("EDID");
+var npcType = new RecordType("NPC_");
+var gameConstants = GameConstants.Skyrim; // Could be any game
 
-// Extract data of next subrecord into a frame struct
-SubRecordFrame frame = meta.ReadSubRecordFrame(someStream);
-if (frame.Header.RecordType == edidType)
+using var stream = new MutagenBinaryReadStream(path, gameConstants);
+
+// Skip mod header
+stream.ReadModHeader();
+
+// Keep reading group frames out of the stream
+while (stream.TryReadGroupFrame(out var groupFrame))
 {
-    System.Console.WriteLine($"EDID is {BinaryStringUtility.ProcessWholeToZString(frame.Content)}");
-}
+    // Check that the group contains NPCs
+    if (groupFrame.ContainedRecordType != npcType) continue;
 
-// Can continue processing the next record
+    // Loop over all major record structs in the group's content
+    foreach (var majorFrame in groupFrame)
+    {
+        // Iterate and search the subrecords for EDID
+        if (majorFrame.TryLocateSubrecordFrame(edidType, out var subFrame))
+        {
+            // Interpret the subrecord's content as a string and print
+            System.Console.WriteLine($"{majorFrame.FormID} => {subFrame.AsString()}");
+        }
+    }
+
+    // We found a matching NPC group, we'll assume there's no others and break
+    break;
+}
 ```
 
-# Variable Struct
-When it is uncertain ahead of time if the next section of data is a SubRecord, Group, or MajorRecord, the "Variable" struct can be used instead.  
+This code will only do the minimal parsing necessary to locate/print the EditorIDs.  Most data will be skipped over and left unparsed.
+
+# Headers, Frames and Pins
+Header Structs come in a few combinations and flavors.  The above code makes use of several of them.
+## Categories
+There are Header Structs for:
+- Groups
+- MajorRecords
+- Subrecords
+- ModHeader
+
+These are the few different types of records we can expect to encounter in a mod file, and there is a separate struct for each, offering the specific API for its type.
+
+## Flavors
+Each category also comes in a few flavors.
+
+### Header
+This is the most basic version that has been discussed in the descriptions above.  It overlays on top of bytes and offers API to access the various aspects of the header.
+
+Typical accessors include:
+- `RecordType` that the header is (EDID, NPC_, etc)
+- `HeaderLength`
+- `ContentLength`
+- `TotalLength`
+- Other fields more specialized for the category (`MajorRecordFlags`, `FormID`, etc)
+
+All of these fields align themselves properly by bouncing off a GameConstants object which has all the appropriate alignment information.
+
+### Frame
+Frames add a single additional member `ReadOnlyMemorySlice<byte> Content { get; }`, and thus overlay on top of a whole record in its entirety, both the header and its content.  This struct offers a nice easy package to access anything about an entire record in one location.
+
+### Pin
+Pins add yet another single additional member `int Location { get; }`.  This represents the location a frame exists relative to its parent.  This facilitates parsing and operations where knowing a record's location is important.
+
+# Additional Functionality
+## Iteration
+Both Group and MajorRecord Frames offer iteration functionality.
+```
+foreach (var subrecordPin in majorRecordFrame)
+{
+   ...
+}
+```
+This allows the user to easily iterate and process subrecords without needing to manually construct and align the headers themselves.
+
+## Subrecord Location
+MajorRecord Frames also have API for searching for a specific subrecord type.
+
+```
+var edidType = new RecordType("EDID");
+if (majorRecordFrame.TryLocateSubrecordFrame(edidType, out var edidFrame))
+{
+   ...
+}
+```
+
+This allows users to easily locate a specific record they are looking for, without needing to iterate and search themselves.
+
+Note that it does iterate each Subrecord internally, so it is not a good solution if you are trying to process/find a large portion of Subrecords within a single Major Record.  It is more appropriate for finding one or two specific ones.  If you want to process all subrecords by type, it is recommended you iterate and switch on the type directly, or store the resulting SubrecordPins in a dictionary for later use.
+
+## Subrecord Frame Data Interpretation
+### Primitives
+Once a Subrecord Frame is located that you wish to retrieve data from, the content is still only offered as raw bytes (or rather, ReadOnlyMemorySlice<byte>).  There are a lot of functions to help interpret that data to the appropriate type, while confirming correctness.
+```
+var subrecordFrame = ...;
+int contentAsInt = subrecordFrame.AsInt32();
+```
+This code will interpret the Subrecord Frame's content as an int for you.  It will also do the additional safety check to confirm that the Subrecord's content is exactly 4 bytes.  If the content length is 3, or 5, say, then the call will throw an exception alerting you to an unexpected length.
+
+If you happen to want to extract an integer without enforcing that the content is exactly 4 bytes, then accessing the byte slice directly is the route to take.
+```
+var subrecordFrame = ...;
+int contentAsInt = subrecordFrame.Content.Int32();
+```
+This route will not do the check to enforce that the content length is exactly 4.  It would only throw if the content wasn't long enough to be an int at all (less than 4).
+### Strings
+Strings, unlike primitives, do not have a set length.  So the call to interpret a Subrecord Frame's content as a string is just for convenience, and does not add any safety mechanisms.
+```
+var subrecordFrame = ...;
+string contentAsString = subrecordFrame.AsString();
+```
 
 # Writable Structs
 All the above concepts mentioned have been read-only.  Header Structs can be overlaid on top of spans, and read data from them.
 
 There are writable structs as well, which have both getter and setter API.  You can then read a section of data, and then make modifications which will affect the source `byte[]` at the correct indices.
+
+These systems are less mature, but will be expanded on in the future.
