@@ -15,7 +15,7 @@
   * [[Binary Format Complexity Abstraction]]
 * [[Low Level Tools]]
   * [[Header Structs]]
-  * [[HeaderConstants]]
+  * [[Game Constants]]
   * [[Binary Streams]]
   * [[Binary Utility]]
 * [[Examples]]
