@@ -45,7 +45,7 @@ foreach (var mod in loadOrder.PriorityOrder)
 ```
 
 # Winning Overrides
-Lastly, it is very common task to retrieve the highest priority version of each record.  There are extension methods to help with this task:
+Lastly, it is very common task to retrieve the highest priority version of each record.  There are extension methods to streamline this:
 ```csharp
 LoadOrder<ModListing<ISkyrimModGetter>> loadOrder = ...;
 foreach (var npc in loadOrder.PriorityOrder.WinningOverrides<INpcGetter>())
@@ -54,4 +54,4 @@ foreach (var npc in loadOrder.PriorityOrder.WinningOverrides<INpcGetter>())
 }
 ```
 
-It is very common to take winning overrides and add them to your mod, which is covered more in depth [here](https://github.com/Noggog/Mutagen/wiki/Create,-Duplicate,-and-Override#getoraddasoverride).
+If you then want to take winning overrides and add them to your mod with some modifications, this topic is covered more in depth [here](https://github.com/Noggog/Mutagen/wiki/Create,-Duplicate,-and-Override#getoraddasoverride).
