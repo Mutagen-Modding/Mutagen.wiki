@@ -8,11 +8,6 @@ IEnumerable<ModKey> loadOrder = LoadOrder.GetUsualLoadOrder(GameRelease.SkyrimSE
 
 This gives a simple enumerable of the ModKeys in the order they will be loaded.  For certain games like Oblivion, this also relies on timestamps of the files on disk.
 
-You can also load any file in a more direct manner:
-```csharp
-IEnumerable<ModKey> loadOrder = LoadOrder.FromPath(pathToPluginsFile);
-```
-
 # Loading All Mods In a LoadOrder
 Usually you want more than just the list of ModKeys in order; You want the associated mods as accessible objects to use.
 
