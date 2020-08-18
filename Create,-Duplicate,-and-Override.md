@@ -23,7 +23,7 @@ It is very common to want to modify a record that is from another mod.  This jus
 
 ## GetOrAddAsOverride
 The quick any easy way to override a record is to utilize a Group.GetOrAddAsOverride call.  This will check if the record already exists as an override in your group, and return it if so.  Otherwise, it will copy the source record to a new object, and add it to your mod for you.
-```
+```csharp
 INpcGetter sourceNpc = ...;
 // Retrieve or copy-and-add the record to our mod
 INpcSetter override = myMod.Npcs.GetOrAddAsOverride(sourceNpc);
@@ -34,7 +34,7 @@ override.Name = "My New Name";
 ## Deep Copy Then Insert
 You can also get a bit more hands on and directly make a copy of the original record and add it yourself.  This is essentially what GetOrAddAsOverride is doing for you if the record doesn't already exist.
 
-```cs
+```csharp
 var inputMod = ...; // Some mod source
 var outputMod = ...; // Some mod to eventually export
 
