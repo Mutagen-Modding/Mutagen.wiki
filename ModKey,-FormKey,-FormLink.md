@@ -1,7 +1,7 @@
 # ModKey
 `ModKey` is just a simple struct of:
 - String of a mod's name (without '.esp' or '.esm')
-- A boolean of whether or not it is a master
+- An enum of whether it is a master, plugin, or light master
 
 `ModKey`s represent a unique identifier for a mod, as an alternative to a raw string.
 
@@ -9,7 +9,7 @@
 #### Construction
 ##### Basic Constructor
 ```cs
-var modKey = new ModKey("Oblivion", master: true);
+var modKey = new ModKey("Oblivion", type: ModType.Master);
 ```
 
 ##### Factory Construction
@@ -46,7 +46,7 @@ However, **note that the limit is still enforced when exporting to Binary**;  Wh
 #### Construction
 ##### Basic Constructor
 ```cs
-var modKey = new ModKey("Oblivion", master: true);
+var modKey = new ModKey("Oblivion", type: ModType.Master);
 var formKey = new FormKey(modKey, 0x123456);
 ```
 ##### Try Factory
