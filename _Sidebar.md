@@ -30,4 +30,7 @@
   * [[Utilizing the Patcher Pipeline]]
   * [[Venturing Outside]]
   * [[Other Resources]]
+* [[Specific Records]]
+  * Skyrim
+    * [[Skyrim Perks]]
 * [[Testing]]
