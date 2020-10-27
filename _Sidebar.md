@@ -23,13 +23,7 @@
   * [[Locate Records via FormLinks]]
   * [[Record Overrides and Duplication]]
   * [[Low Level Examples]]
-* [[Setting Up Your First Project]]
-  * [[Installing Visual Studio]]
-  * [[New Project With Mutagen]]
-  * [[Turning on Nullability Compiler Features]]
-  * [[Utilizing the Patcher Pipeline]]
-  * [[Venturing Outside]]
-  * [[Other Resources]]
+
 * [[Specific Records]]
   * Skyrim
     * [[Skyrim Perks]]
