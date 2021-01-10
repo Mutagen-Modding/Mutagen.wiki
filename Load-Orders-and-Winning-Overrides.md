@@ -49,4 +49,4 @@ foreach (var npc in loadOrder.PriorityOrder.WinningOverrides<INpcGetter>())
 }
 ```
 
-If you then want to take winning overrides and add them to your mod with some modifications, this topic is covered more in depth [here](https://github.com/Noggog/Mutagen/wiki/Create,-Duplicate,-and-Override#getoraddasoverride).
+If you then want to take winning overrides and add them to your mod with some modifications, this topic is covered more in depth [here](https://github.com/Mutagen-Modding/Mutagen/wiki/Create,-Duplicate,-and-Override#getoraddasoverride).

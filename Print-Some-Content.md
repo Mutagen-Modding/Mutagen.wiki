@@ -21,4 +21,4 @@ An outline of what is going on in the code above:
 
 This code is self-sufficient, aside from needing to supply the desired `pathToMod` to open.  No other bootstrap code or other frameworking is required.
 
-This example can be found in the Example Project, under the [PrintContent](https://github.com/Noggog/Mutagen/blob/master/Mutagen.Bethesda.Examples/Code/PrintContentCode.cs) section.
+This example can be found in the Example Project, under the [PrintContent](https://github.com/Mutagen-Modding/Mutagen/blob/master/Mutagen.Bethesda.Examples/Code/PrintContentCode.cs) section.
