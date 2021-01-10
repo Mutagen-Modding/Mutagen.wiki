@@ -7,7 +7,7 @@
   * [[Binary Exporting]]
   * [[Load Orders and Winning Overrides]]
   * [[ModKey, FormKey, FormLink]]
-  * [[LinkCache: Record Lookup]]
+  * [[LinkCache - Record Lookup]]
   * [[Create, Duplicate, and Override]]
   * [[Equality Checks]]
   * [[Flags and Enums]]
