@@ -26,5 +26,5 @@
 * [[Specific Records]]
   * Skyrim
     * [[Skyrim Perks]]
-    * [[Interfaces]]
+    * [[Skyrim Interfaces]]
 * [[Testing]]
