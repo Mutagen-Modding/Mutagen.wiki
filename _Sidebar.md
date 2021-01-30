@@ -24,6 +24,8 @@
   * [[Record Overrides and Duplication]]
   * [[Low Level Examples]]
 * Game Specific Documentation
+  * Oblivion
+    * [[Oblivion Link Interfaces]]
   * Skyrim
     * [[Skyrim Perks]]
     * [[Skyrim Link Interfaces]]
