@@ -29,4 +29,5 @@
   * Skyrim
     * [[Skyrim Perks]]
     * [[Skyrim Link Interfaces]]
+    * [[Skyrim Aspect Interfaces]]
 * [[Testing]]
