@@ -26,5 +26,5 @@
 * Game Specific Documentation
   * Skyrim
     * [[Skyrim Perks]]
-    * [[Skyrim Interfaces]]
+    * [[Skyrim Link Interfaces]]
 * [[Testing]]
