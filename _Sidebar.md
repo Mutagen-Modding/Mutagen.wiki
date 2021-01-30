@@ -23,7 +23,7 @@
   * [[Locate Records via FormLinks]]
   * [[Record Overrides and Duplication]]
   * [[Low Level Examples]]
-* [[Specific Records]]
+* Game Specific Documentation
   * Skyrim
     * [[Skyrim Perks]]
     * [[Skyrim Interfaces]]
