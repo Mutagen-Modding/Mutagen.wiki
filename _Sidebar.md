@@ -13,6 +13,7 @@
   * [[Flags and Enums]]
   * [[Translated Strings]]
   * [[Binary Format Complexity Abstraction]]
+  * [[Nullability to Indicate Optionality]]
 * [[Low Level Tools]]
   * [[Header Structs]]
   * [[Game Constants]]
