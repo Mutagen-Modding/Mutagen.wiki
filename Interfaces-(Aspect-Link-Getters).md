@@ -32,14 +32,13 @@ The Getter interfaces, specifically, are heavily used when reading data from a m
 # Aspect Interfaces
 Aspect Interfaces expose common fields that are shared among many records.  They are used to help write code that is more generic and can process more than just a single record type.
 ## Problem to Solve
-There are a lot of records that are "named". How could a function be written to process any record that had a name?
 ```cs
 public static void PrintName(Armor armor)
 {
    System.Console.WriteLine($"Found armor with name: {armor.Name}");
 }
 ```
-This works great!  For armors.
+This works great!  For armors only.
 What if you wanted this function to work on any record that had `Name`?  What type do you specify as the parameter?
 
 This is where Aspect Interfaces come to the rescue.
