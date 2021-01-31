@@ -25,6 +25,7 @@
   * [[Record Overrides and Duplication]]
   * [[Low Level Examples]]
 * Game Specific Documentation
+  * [[Link vs Aspect Interfaces]]
   * Oblivion
     * [[Oblivion Link Interfaces]]
     * [[Oblivion Aspect Interfaces]]
