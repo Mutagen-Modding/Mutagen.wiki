@@ -71,7 +71,11 @@ What if you wanted to write a function that could process any record that had a 
 public static void PrintNameAndModel<TRecord>(TRecord record)
     where TRecord : IMajorRecordCommon, INamed, IModeled
 {
-   System.Console.WriteLine($"{record.FormKey} with EditorID {record.EditorID} had name: {record.Name}.  Model file: {record.Model?.File}");
+   System.Console.WriteLine($"{record.FormKey} with EditorID {record.EditorID} had name: {record.Name}.");
+   if (record.Model != null)
+   {
+       System.Console.WriteLine($"   Model file: {record.Model.File}");
+   }
 }
 ```
 
