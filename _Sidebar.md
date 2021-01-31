@@ -27,10 +27,10 @@
   * [[Low Level Examples]]
 * Game Specific Documentation
   * Oblivion
-    * [[Oblivion Link Interfaces]]
     * [[Oblivion Aspect Interfaces]]
+    * [[Oblivion Link Interfaces]]
   * Skyrim
     * [[Skyrim Perks]]
-    * [[Skyrim Link Interfaces]]
     * [[Skyrim Aspect Interfaces]]
+    * [[Skyrim Link Interfaces]]
 * [[Testing]]
