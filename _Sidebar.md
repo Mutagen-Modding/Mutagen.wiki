@@ -1,6 +1,6 @@
 * [[Home]]
 * [[Generated Record Suite]]
-  * [[Classes, Interfaces]]
+  * [[Generated Classes]]
   * [[Nullability to Indicate Record Presence]]
   * [[Binary Importing]]
   * [[Copy Functionality]]
