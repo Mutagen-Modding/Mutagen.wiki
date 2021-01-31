@@ -9,7 +9,7 @@
   * [[Load Orders and Winning Overrides]]
   * [[ModKey, FormKey, FormLink]]
   * [[LinkCache - Record Lookup]]
-  * [[Interface Types]]
+  * [[Interfaces (Aspect/Link/Getters)]]
   * [[Create, Duplicate, and Override]]
   * [[Equality Checks]]
   * [[Flags and Enums]]
@@ -26,7 +26,6 @@
   * [[Record Overrides and Duplication]]
   * [[Low Level Examples]]
 * Game Specific Documentation
-  * [[Link vs Aspect Interfaces]]
   * Oblivion
     * [[Oblivion Link Interfaces]]
     * [[Oblivion Aspect Interfaces]]
