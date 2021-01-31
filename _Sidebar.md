@@ -26,6 +26,7 @@
 * Game Specific Documentation
   * Oblivion
     * [[Oblivion Link Interfaces]]
+    * [[Oblivion Aspect Interfaces]]
   * Skyrim
     * [[Skyrim Perks]]
     * [[Skyrim Link Interfaces]]
