@@ -9,6 +9,7 @@
   * [[Load Orders and Winning Overrides]]
   * [[ModKey, FormKey, FormLink]]
   * [[LinkCache - Record Lookup]]
+  * [[Interface Types]]
   * [[Create, Duplicate, and Override]]
   * [[Equality Checks]]
   * [[Flags and Enums]]
