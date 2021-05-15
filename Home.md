@@ -27,7 +27,7 @@ void PrintAll(IEnumerable<IMajorRecordCommonGetter> records)
     }
 }
 
-// Create a convenience bootstrapping state object with lots of common entry points
+// Create a bootstrapping state object with entry points for a typical installation
 using var env = GameEnvironment.Typical.Skyrim(SkyrimRelease.SkyrimSE);
 // Print all winning override weapon from all active mods in the game
 PrintAll(env.LoadOrder.PriorityOrder.Weapon().WinningOverrides());
