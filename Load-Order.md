@@ -90,7 +90,11 @@ The choice of specifying Getter or Setter interfaces (`ISkyrimMod` vs `ISkyrimMo
 # Writing a Load Order
 A `LoadOrder` can also export its contents to a file.
 ```
-loadOrder.Write(somePath, GameRelease.SkyrimSE);
+IEnumerable<ModListing> myListings = ...;
+LoadOrder.Write(
+   somePath, 
+   GameRelease.SkyrimSE,
+   myListings);
 ```
 
 # PluginListings and CreationClubListings
