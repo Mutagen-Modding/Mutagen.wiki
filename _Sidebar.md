@@ -24,9 +24,10 @@
   * [[Create, Duplicate, and Override]]
   * [[Translated Strings]]
 * WPF Controls
-  * [[FormKeyPicker]]
-  * [[ModKeyPicker]]
-  * [[LoadOrderView]]
+  * [[FormKey Picker]]
+  * [[ModKey Picker]]
+  * [[Load Order]]
+  * [[Reflection Powered Settings]]
 * [[Low Level Tools]]
   * [[Header Structs]]
   * [[Game Constants]]
