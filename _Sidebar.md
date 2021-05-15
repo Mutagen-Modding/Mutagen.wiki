@@ -48,6 +48,7 @@
 <details open>
   <summary>Getting Familiar</summary>
 
+  * 
   * Intellisense
   * [[Nullability to Indicate Record Presence]]
   * Navigate/Inspect definitions
