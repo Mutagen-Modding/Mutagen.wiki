@@ -1,4 +1,4 @@
-### Record Suite
+### Plugin Record Suite
 Mutagen offers custom classes, interfaces, and functionality for each Bethesda record type.  For example, if you want to deal with and modify Potions in a mod you can read/write using a `Potion` class which has members for every stat and field.  It comes with a suite of functionality alongside, such as how to print to string, how to compare equality, how to write itself, etc.
 
 ### Code is Generated
