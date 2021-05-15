@@ -54,11 +54,14 @@
   * [[Inspect Class Definitions]]
   * [[Debugging]]
 </details>
-<details open>
+<details>
   <summary>Best Practices and Optimizations</summary>
 
   * [[Access Overlays Once]]
-  * [[Unscoped LinkCache Resolutions]]
+  * [[LinkCache Resolution Type Choice]]
+  * [[Lists vs HashSet]]
+  * [[Solidifying Enumerables]]
+  * [[TryGet Concepts]]
 </details>
 <details open>
   <summary>[[WPF Library]]</summary>
