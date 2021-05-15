@@ -42,11 +42,11 @@ Check out the [Wiki](https://github.com/Mutagen-Modding/Mutagen/wiki) for more d
 ### Plugins
 Importing, exporting, and manipulating plugins (esp/esm.esl files)
  - [Mutable Classes](https://github.com/Mutagen-Modding/Mutagen/wiki/Generated-Record-Suite)
- - [Read-Only Overlays](https://github.com/Mutagen-Modding/Mutagen/wiki/Binary-Overlay)
- - [Low Level Parsing](https://github.com/Mutagen-Modding/Mutagen/wiki/Header-Structs)
+ - [Lightweight Read-only Access](https://github.com/Mutagen-Modding/Mutagen/wiki/Binary-Overlay)
+ - [Enhanced FormID Concepts](https://github.com/Mutagen-Modding/Mutagen/wiki/Generated-Record-Suite)
 ### Linking and Record Lookups
-Looking up records by FormID/FormKey/EditorID
- - [FormID Resolution](https://github.com/Mutagen-Modding/Mutagen/wiki/LinkCache---Record-Lookup#querying-a-linkcache)
+Following FormID pointers and looking up records by FormID/FormKey/EditorID
+ - [Record Lookup](https://github.com/Mutagen-Modding/Mutagen/wiki/LinkCache---Record-Lookup#querying-a-linkcache)
  - Context Concepts
  - Mutable vs Immutable Caches
 ### Load Order
