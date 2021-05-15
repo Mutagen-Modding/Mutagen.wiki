@@ -25,7 +25,7 @@
 <details open>
   <summary>[[Load Order]]</summary>
 
-  * [[Winning Overrides]]
+  * [Winning Override Iteration](https://github.com/Mutagen-Modding/Mutagen/wiki/Winning-Overrides)
   * Live File Monitoring
 </details>
 
