@@ -31,10 +31,6 @@
 
 [Archives (BSAs)](https://github.com/Mutagen-Modding/Mutagen/wiki/Archives)
 
-FormKey Allocation/Persistence
-
-Json
-
 <details open>
   <summary>Strings</summary>
 
@@ -72,6 +68,11 @@ Json
   * [[Load Order]]
   * [[Reflection Powered Settings]]
 </details>
+
+FormKey Allocation/Persistence
+
+Json
+
 <details open>
   <summary>[[Low Level Tools]]</summary>
 
