@@ -28,16 +28,23 @@
   * [[ModKey Picker]]
   * [[Load Order]]
   * [[Reflection Powered Settings]]
+* Best Practices and Optimizations
+  * [[Access Overlays Once]]
+  * [[Unscoped LinkCache Resolutions]]
+* Examples
+  * [[Print Some Content]]
+  * [[Locate Records via FormLinks]]
+  * [[Record Overrides and Duplication]]
+  * [[Low Level Examples]]
+* Getting Familiar
+  * Intellisense
+  * Navigate/Inspect definitions
+  * Debugging
 * [[Low Level Tools]]
   * [[Header Structs]]
   * [[Game Constants]]
   * [[Binary Streams]]
   * [[Binary Utility]]
-* [[Examples]]
-  * [[Print Some Content]]
-  * [[Locate Records via FormLinks]]
-  * [[Record Overrides and Duplication]]
-  * [[Low Level Examples]]
 * Game Specific Documentation
   * Oblivion
     * [[Oblivion Aspect Interfaces]]
