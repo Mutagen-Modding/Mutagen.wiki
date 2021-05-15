@@ -1,5 +1,5 @@
 This article covers three fundamental identifiers:
-- **ModKey** _(a unique identifier for a mod)_
+- **[ModKey](#modkey)** _(a unique identifier for a mod)_
 - **FormKey** _(FormID)_
 - **FormLink** _(Typing added to a FormKey)_
 
