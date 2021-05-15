@@ -1,7 +1,7 @@
 This article covers three fundamental identifiers:
 - **[ModKey](#modkey)** _(a unique identifier for a mod)_
-- **FormKey** _(FormID)_
-- **FormLink** _(Typing added to a FormKey)_
+- **[FormKey](#formkey)** _(FormID)_
+- **[FormLink](#formlink)** _(Typing added to a FormKey)_
 
 # ModKey
 `ModKey`s represent a unique identifier for a mod, as an alternative to a raw string.
@@ -32,7 +32,7 @@ else
 modKey = ModKey.FromFileName("Skyrim.esm");
 ```
 
-# FormKeys
+# FormKey
 A `FormKey` represents a unique identifier for a record. They are Mutagen's interpretation of a `FormID`.
 
 They contain:
@@ -69,7 +69,7 @@ if (FormKey.TryFactory("123456:Oblivion.esm", out var formKey))
 formKey = FormKey.Factory("123456:Skyrim.esm");
 ```
 
-# FormLinks
+# FormLink
 A `FormLink` adds type safety to the concept of a `FormKey`
 
 They contain:
