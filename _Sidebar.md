@@ -14,7 +14,6 @@
   * [[Create, Duplicate, and Override]]
 * Game Environment
 * Load Order
-  * [Listings]()
   * [Importing/Exporting]
   * Winning Override Iteration
   * Live File Monitoring
