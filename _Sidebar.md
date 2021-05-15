@@ -61,7 +61,7 @@
   * [[Unscoped LinkCache Resolutions]]
 </details>
 <details open>
-  <summary>WPF Controls</summary>
+  <summary>[[WPF Library]]</summary>
 
   * [[FormKey Picker]]
   * [[ModKey Picker]]
