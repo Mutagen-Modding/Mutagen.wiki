@@ -1,5 +1,5 @@
 * [[Home]]
-* [[Generated Record Suite]]
+* [[Plugins]]
   * [[Generated Classes]]
   * [[Nullability to Indicate Record Presence]]
   * [[Binary Importing]]
