@@ -10,6 +10,8 @@
   * [[Equality Checks]]
   * [[Flags and Enums]]
   * [[Binary Format Complexity Abstraction]]
+  * [[Interfaces (Aspect/Link/Getters)]]
+  * [[Create, Duplicate, and Override]]
 * Game Environment
 * Load Order
   * [Listings]()
@@ -20,9 +22,8 @@
   * [[LinkCache]]
   * [[ModContexts]]
 * Strings
-  * [[Interfaces (Aspect/Link/Getters)]]
-  * [[Create, Duplicate, and Override]]
   * [[Translated Strings]]
+  * [[Strings Overlays]]
 * WPF Controls
   * [[FormKey Picker]]
   * [[ModKey Picker]]
