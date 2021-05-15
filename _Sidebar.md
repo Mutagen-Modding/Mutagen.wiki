@@ -17,9 +17,8 @@
 
 [[Game Environment Bootstrapper]]
 <details open>
-  <summary>Load Order</summary>
+  <summary>[[Load Order]]</summary>
 
-  * [Importing/Exporting]
   * Winning Override Iteration
   * Live File Monitoring
 </details>
