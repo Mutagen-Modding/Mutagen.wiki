@@ -73,7 +73,7 @@
   * [[Binary Streams]]
   * [[Binary Utility]]
 </details>
-<details open>
+<details>
   <summary>Game Specific Documentation</summary>
 
 <details>
