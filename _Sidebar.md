@@ -17,16 +17,16 @@
 
 [[Game Environment Bootstrapper]]
 <details open>
-  <summary>[[Load Order]]</summary>
-
-  * Winning Override Iteration
-  * Live File Monitoring
-</details>
-<details open>
   <summary>Record Lookup</summary>
 
   * [[LinkCache]]
   * [[ModContexts]]
+</details>
+<details open>
+  <summary>[[Load Order]]</summary>
+
+  * Winning Override Iteration
+  * Live File Monitoring
 </details>
 
 [Archives (BSAs)](https://github.com/Mutagen-Modding/Mutagen/wiki/Archives)
