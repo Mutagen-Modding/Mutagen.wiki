@@ -25,7 +25,7 @@
 <details open>
   <summary>[[Load Order]]</summary>
 
-  * [Winning Override Iteration](Winning Overrides)
+  * [[Winning Overrides]]
   * Live File Monitoring
 </details>
 
