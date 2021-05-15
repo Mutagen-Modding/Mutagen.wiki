@@ -57,7 +57,7 @@
   * [[Access Overlays Once]]
   * [[Unscoped LinkCache Resolutions]]
 </details>
-<details>
+<details open>
   <summary>WPF Controls</summary>
 
   * [[FormKey Picker]]
@@ -65,7 +65,7 @@
   * [[Load Order]]
   * [[Reflection Powered Settings]]
 </details>
-<details>
+<details open>
   <summary>[[Low Level Tools]]</summary>
 
   * [[Header Structs]]
