@@ -39,11 +39,11 @@ PrintAll(mod.Armors);
 
 ## Major Features
 Check out the [Wiki](https://github.com/Mutagen-Modding/Mutagen/wiki) for more detailed explainations of Mutagen's API, and more typical use cases and examples.
-### Plugins
+### [Plugins](https://github.com/Mutagen-Modding/Mutagen/wiki/Plugin-Record-Suite)
 Importing, exporting, and manipulating plugins (esp/esm.esl files)
- - [Mutable Classes](https://github.com/Mutagen-Modding/Mutagen/wiki/Generated-Record-Suite)
+ - [Mutable Classes](https://github.com/Mutagen-Modding/Mutagen/wiki/Generated-Classes)
  - [Lightweight Read-only Access](https://github.com/Mutagen-Modding/Mutagen/wiki/Binary-Overlay)
- - [Enhanced FormID Concepts](https://github.com/Mutagen-Modding/Mutagen/wiki/Generated-Record-Suite)
+ - [Enhanced FormID Concepts](https://github.com/Mutagen-Modding/Mutagen/wiki/ModKey%2C-FormKey%2C-FormLink)
 ### Linking and Record Lookups
 Following FormID pointers and looking up records by FormID/FormKey/EditorID
  - [Record Lookup](https://github.com/Mutagen-Modding/Mutagen/wiki/LinkCache---Record-Lookup#querying-a-linkcache)
