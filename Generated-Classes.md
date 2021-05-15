@@ -1,5 +1,3 @@
-# Generated Classes
-
 Mutagen provides C# classes, as well as matching interfaces for all records it supports.
 
 Here's an example of what an interface for the `Potion` record might look like:
