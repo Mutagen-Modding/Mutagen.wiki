@@ -29,6 +29,9 @@
   * [[LinkCache]]
   * [[ModContexts]]
 </details>
+
+[Archives (BSAs)](#Archives)
+
 <details open>
   <summary>Strings</summary>
 
