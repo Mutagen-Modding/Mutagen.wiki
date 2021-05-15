@@ -15,10 +15,13 @@ A `ModListing` can also be generic, such as `ModListing<ISkyrimModGetter>`.  Thi
 - A nullable Mod object, which is present if the Mod in question exists on disk in the Data Folder
 
 
-# Priority vs Listed Ordering
-`LoadOrder` as a container has a lot of accessors like `TryGetValue(ModKey, out T item)` or `IndexOf(ModKey)` that make it act simultaneously like a dictionary and a list.  It does not expose itself as an `IEnumerable`, though.  Instead, two properties are exposed for when you want to enumerate:
-- ListedOrder - Enumerates items in the order they were listed
-- PriorityOrder - Enumerates the items so that highest priority comes first (reverse)
+# Interacting with LoadOrder
+`LoadOrder` as a container has a lot of accessors like `TryGetValue(ModKey, out T item)` or `IndexOf(ModKey)` that make it act simultaneously like a dictionary and a list.
+
+## Priority vs Listed Ordering
+While `LoadOrder` is a "list" of `ModListing` object, two properties are exposed for when you want to enumerate to help clarify behavior:
+- **ListedOrder** - Enumerates items in the order they were listed
+- **PriorityOrder** - Enumerates the items so that highest priority comes first (reverse)
 
 Enumeration is exposed like this just for the extra clarification and to reduce confusion of what ordering things are being iterated.  This is very clearly iterating the highest priority mods first, and will probably have `Skyrim.esm` or whatever base game file last:
 ```csharp
@@ -28,7 +31,39 @@ foreach (var mod in loadOrder.PriorityOrder)
 }
 ```
 
-# Retrieving a Load Order
+## Filtering Listings
+
+
+## Accessing Specific Listings
+`LoadOrder` has a lot accessors for checking if certain mods are on the list, and retrieving them.
+```cs
+var modKey = ModKey.FromFilePath("Skyrim.esm");
+LoadOrder loadOrder = ...;
+
+if (loadOrder.TryGetValue(modKey, out var listing)
+{
+   // Load order had that mod
+}
+
+// Also has typical contains and index access
+if (loadOrder.ContainsKey(modKey))
+{
+    listing = loadOrder[modKey];
+}
+
+// There is also int index API
+int index = loadOrder.IndexOf(modKey);
+if (loadOrder.TryGetIndex(index, out listing)
+{
+   // Got the listing by index
+}
+
+// And Clear/Add
+loadOrder.Clear();
+loadOrder.Add(listing);
+```
+
+# Reading a Load Order
 ## Getting Listings
 If you want to load the typical load order that the game itself will use:
 ```csharp
@@ -45,16 +80,28 @@ Usually you want more than just the list of `ModListings` in order; You want the
 ```csharp
 LoadOrder<IModListing<ISkyrimModGetter>> loadOrder = LoadOrder.Import<ISkyrimModGetter>(
    dataFolder: pathToDataFolder,
-   loadOrder: LoadOrder.GetUsualLoadOrder(GameRelease.SkyrimSE, pathToDataFolder),
+   loadOrder: LoadOrder.GetListings(GameRelease.SkyrimSE, pathToDataFolder),
    gameRelease: GameRelease.SkyrimSE);
 ```
 
-If you just want the standard datafolder locations, it can be made even more streamlined:
+### Specifying Getter vs Setter
+The choice of specifying Getter or Setter interfaces (`ISkyrimMod` vs `ISkyrimModGetter`) is important, as that will drive the style that the mods are imported with.  If the Getter is specified, then the more optimized [[Binary Overlay]] systems will be used.  If Setter is specified, then all the import work will need to be done up front into a mutable object.
 
-```csharp
-var loadOrder = LoadOrder.Import<ISkyrimModGetter>(GameRelease.SkyrimSE);
+# Writing a Load Order
+A `LoadOrder` can also export its contents to a file.
+```
+loadOrder.Write(somePath, GameRelease.SkyrimSE);
 ```
 
-## Specifying Getter vs Setter
-
 # PluginListings and CreationClubListings
+The above API abstracts away the complications that a Load Order is driven from a few sources:
+- Implicit Listings (Mods that don't need to be listed, but are assumed)
+- Normal Plugins File (Plugins.txt)
+- Installed Creation Club Mods ([GameName].ccc)
+
+Logic related to each concept lives in its own class:
+- Implicits.Listings
+- PluginListings
+- CreationClubListings
+
+In each you will be able to do tasks related to that specific load order source concept.
