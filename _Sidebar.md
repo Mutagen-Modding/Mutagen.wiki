@@ -24,41 +24,70 @@
   * Winning Override Iteration
   * Live File Monitoring
 </details>
+<details open>
+  <summary>Record Lookup</summary>
 
-* Record Lookup
   * [[LinkCache]]
   * [[ModContexts]]
-* Strings
+</details>
+<details open>
+  <summary>Strings</summary>
+
   * [[Translated Strings]]
   * [[Strings Overlays]]
-* WPF Controls
+</details>
+<details open>
+  <summary>WPF Controls</summary>
+
   * [[FormKey Picker]]
   * [[ModKey Picker]]
   * [[Load Order]]
   * [[Reflection Powered Settings]]
-* Best Practices and Optimizations
+</details>
+<details open>
+  <summary>Best Practices and Optimizations</summary>
+
   * [[Access Overlays Once]]
   * [[Unscoped LinkCache Resolutions]]
-* Examples
+</details>
+<details open>
+  <summary>Examples</summary>
+
   * [[Print Some Content]]
   * [[Locate Records via FormLinks]]
   * [[Record Overrides and Duplication]]
   * [[Low Level Examples]]
-* Getting Familiar
+</details>
+<details open>
+  <summary>Getting Familiar</summary>
+
   * Intellisense
   * Navigate/Inspect definitions
   * Debugging
-* [[Low Level Tools]]
+</details>
+<details open>
+  <summary>[[Low Level Tools]]</summary>
+
   * [[Header Structs]]
   * [[Game Constants]]
   * [[Binary Streams]]
   * [[Binary Utility]]
-* Game Specific Documentation
-  * Oblivion
-    * [[Oblivion Aspect Interfaces]]
-    * [[Oblivion Link Interfaces]]
-  * Skyrim
-    * [[Skyrim Perks]]
-    * [[Skyrim Aspect Interfaces]]
-    * [[Skyrim Link Interfaces]]
-* [[Testing]]
+</details>
+<details open>
+  <summary>Game Specific Documentation</summary>
+
+<details>
+  <summary>Oblivion</summary>
+
+* [[Oblivion Aspect Interfaces]]
+* [[Oblivion Link Interfaces]]
+</details>
+<details>
+  <summary>Skyrim</summary>
+
+* [[Skyrim Perks]]
+* [[Skyrim Aspect Interfaces]]
+* [[Skyrim Link Interfaces]]
+</details>
+</details>
+[[Testing]]
