@@ -31,6 +31,10 @@
 
 [Archives (BSAs)](https://github.com/Mutagen-Modding/Mutagen/wiki/Archives)
 
+FormKey Allocation/Persistence
+
+Json
+
 <details open>
   <summary>Strings</summary>
 
@@ -48,11 +52,11 @@
 <details open>
   <summary>Getting Familiar</summary>
 
-  * 
-  * Intellisense
+  * [[Namespaces]]
+  * [[Intellisense]]
   * [[Nullability to Indicate Record Presence]]
-  * Navigate/Inspect definitions
-  * Debugging
+  * [[Inspect Class Definitions]]
+  * [[Debugging]]
 </details>
 <details open>
   <summary>Best Practices and Optimizations</summary>
