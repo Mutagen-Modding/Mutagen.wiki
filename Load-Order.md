@@ -3,7 +3,7 @@ A Load Order represents a set of mods in a given order, where the mods loaded la
 # Getting a Load Order
 Typically you will not construct a Load Order object yourself.  Most times, using a [Game Environment](Game-Environment-Bootstrapper) is more desirable, and will have a Load Order for you to use.
 
-If you want to construct a Load Order object more manually, this will be discussed later in the article.
+If you want to construct a Load Order object more manually, this will be discussed [later](#retrieving-a-load-order) in the article.
 
 # ModListings
 A `ModListing` consists of:
