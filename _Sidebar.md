@@ -1,5 +1,7 @@
-* [[Home]]
-* [[Plugin Record Suite]]
+[[Home]]
+<details open>
+  <summary>[[Plugin Record Suite]]</summary>
+
   * [[ModKey, FormKey, FormLink]]
   * [[Generated Classes]]
   * [[Nullability to Indicate Record Presence]]
@@ -12,11 +14,17 @@
   * [[Binary Format Complexity Abstraction]]
   * [[Interfaces (Aspect/Link/Getters)]]
   * [[Create, Duplicate, and Override]]
-* Game Environment
-* Load Order
+</details>
+
+[[Game Environment]]
+<details open>
+  <summary>Load Order</summary>
+
   * [Importing/Exporting]
   * Winning Override Iteration
   * Live File Monitoring
+</details>
+
 * Record Lookup
   * [[LinkCache]]
   * [[ModContexts]]
