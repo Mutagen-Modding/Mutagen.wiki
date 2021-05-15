@@ -4,7 +4,6 @@
 
   * [[ModKey, FormKey, FormLink]]
   * [[Generated Classes]]
-  * [[Nullability to Indicate Record Presence]]
   * [[Binary Importing]]
   * [[Copy Functionality]]
   * [[Binary Overlay]]
@@ -62,6 +61,7 @@
   <summary>Getting Familiar</summary>
 
   * Intellisense
+  * [[Nullability to Indicate Record Presence]]
   * Navigate/Inspect definitions
   * Debugging
 </details>
