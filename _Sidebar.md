@@ -30,7 +30,7 @@
   * [[ModContexts]]
 </details>
 
-[Archives (BSAs)](#Archives)
+[Archives (BSAs)](https://github.com/Mutagen-Modding/Mutagen/wiki/Archives)
 
 <details open>
   <summary>Strings</summary>
