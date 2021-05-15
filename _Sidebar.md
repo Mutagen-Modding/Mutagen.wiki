@@ -6,12 +6,12 @@
   * [[Generated Classes]]
   * [[Binary Importing]]
   * [[Binary Overlay]]
+  * [[Interfaces (Aspect/Link/Getters)]]
   * [[Copy Functionality]]
   * [[Binary Exporting]]
   * [[Equality Checks]]
   * [[Flags and Enums]]
   * [[Binary Format Complexity Abstraction]]
-  * [[Interfaces (Aspect/Link/Getters)]]
   * [[Create, Duplicate, and Override]]
 </details>
 
