@@ -29,8 +29,9 @@ void PrintAll(IEnumerable<IMajorRecordCommonGetter> records)
     }
 }
 
-// Print all weapons from all mods in the game, using a environment bootstrap helper
+// Create a convenience bootstrapping state object with lots of access
 using var env = GameEnvironment.Typical.Skyrim(SkyrimRelease.SkyrimSE);
+// Print all winning override weapon from all active mods in the game
 PrintAll(env.LoadOrder.PriorityOrder.Weapon().WinningOverrides());
 
 // Print all armors from a specific mod
