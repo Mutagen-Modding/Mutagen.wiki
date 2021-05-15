@@ -16,7 +16,7 @@
   * [[Create, Duplicate, and Override]]
 </details>
 
-[[Game Environment]]
+[[Game Environment Bootstrapper]]
 <details open>
   <summary>Load Order</summary>
 
