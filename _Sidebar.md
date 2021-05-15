@@ -36,20 +36,6 @@
   * [[Strings Overlays]]
 </details>
 <details open>
-  <summary>WPF Controls</summary>
-
-  * [[FormKey Picker]]
-  * [[ModKey Picker]]
-  * [[Load Order]]
-  * [[Reflection Powered Settings]]
-</details>
-<details open>
-  <summary>Best Practices and Optimizations</summary>
-
-  * [[Access Overlays Once]]
-  * [[Unscoped LinkCache Resolutions]]
-</details>
-<details open>
   <summary>Examples</summary>
 
   * [[Print Some Content]]
@@ -66,6 +52,20 @@
   * Debugging
 </details>
 <details open>
+  <summary>Best Practices and Optimizations</summary>
+
+  * [[Access Overlays Once]]
+  * [[Unscoped LinkCache Resolutions]]
+</details>
+<details>
+  <summary>WPF Controls</summary>
+
+  * [[FormKey Picker]]
+  * [[ModKey Picker]]
+  * [[Load Order]]
+  * [[Reflection Powered Settings]]
+</details>
+<details>
   <summary>[[Low Level Tools]]</summary>
 
   * [[Header Structs]]
