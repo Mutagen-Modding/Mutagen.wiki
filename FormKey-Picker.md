@@ -85,7 +85,7 @@ This is a picker to select any number of FormKeys.
 public class MyViewModel : ViewModel
 {
     // FormKeyItemViewModel provided by Mutagen.WPF
-    public ObservableCollection<FormKeyItemViewModel> FormKeys { get; } = new();
+    public ObservableCollection<FormKeyItemViewModel> MyFormKeys { get; } = new();
 
     public ILinkCache MyLinkCache { get; }
 
