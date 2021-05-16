@@ -68,7 +68,7 @@
 
   * [[FormKey Picker]]
   * [[ModKey Picker]]
-  * [[Load Order]]
+  * [[Load Order Display]]
   * [[Reflection Powered Settings]]
   * [[Adding Required Resources]]
 </details>
