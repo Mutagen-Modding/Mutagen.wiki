@@ -70,6 +70,7 @@
   * [[ModKey Picker]]
   * [[Load Order]]
   * [[Reflection Powered Settings]]
+  * [[Adding Required Resources]]
 </details>
 
 FormKey Allocation/Persistence
