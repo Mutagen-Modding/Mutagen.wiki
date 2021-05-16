@@ -34,11 +34,9 @@ public class MyViewModel : ViewModel
     [Reactive]
     public FormKey MyFormKey { get; set; }
 
-    [Reactive]
-    public ILinkCache MyLinkCache { get; set; }
+    public ILinkCache MyLinkCache { get; }
 
-    [Reactive]
-    public IEnumerable<Type> MyDesiredTypes { get; set; }
+    public IEnumerable<Type> MyDesiredTypes { get; }
 
     public MyViewModel()
     {
@@ -87,11 +85,9 @@ public class MyViewModel : ViewModel
     // FormKeyItemViewModel provided by Mutagen.WPF
     public ObservableCollection<FormKeyItemViewModel> FormKeys { get; } = new();
 
-    [Reactive]
-    public ILinkCache MyLinkCache { get; set; }
+    public ILinkCache MyLinkCache { get; }
 
-    [Reactive]
-    public IEnumerable<Type> MyDesiredTypes { get; set; }
+    public IEnumerable<Type> MyDesiredTypes { get; }
 
     public MyViewModel()
     {
