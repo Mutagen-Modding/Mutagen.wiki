@@ -9,6 +9,8 @@ They can also be scoped to only allow or search for specific record types, if de
 
 Make sure you've added the [Required Resources](Adding-Required-Resources), or the controls will not have any display.
 
+The Mutagen [Test Display](https://github.com/Mutagen-Modding/Mutagen/tree/release/Mutagen.Bethesda.WPF.TestDisplay) app utilizes the FormKey pickers, and provides a good example of how to use them from within a WPF app.
+
 # FormKey Picker
 This is a picker to select a single FormKey.
 
@@ -110,5 +112,3 @@ public class MyViewModel : ViewModel
     }
 }
 ```
-
-The Mutagen [Test Display](https://github.com/Mutagen-Modding/Mutagen/tree/release/Mutagen.Bethesda.WPF.TestDisplay) app utilizes the FormKey pickers, and provides a good example of how to use them from within a WPF app.
