@@ -173,3 +173,19 @@ public class TestSettings
 
 Now `MyString` drives the display in the top navigation bar
 ![](https://i.imgur.com/6M99PZG.gif)
+
+# Allowed Field Types
+- `bool`
+- `string`
+- Integers (signed and unsigned)
+- `float`
+- `double`
+- `decimal`
+- `ModKey`
+- `FormKey`
+- FormLinks
+- Other classes with appropriate fields
+- Lists/Arrays/HashSets/IEnumerables (of the above types)
+- Dictionaries, in certain scenarios:
+   - Key is an enum
+   - Key is a `string`
