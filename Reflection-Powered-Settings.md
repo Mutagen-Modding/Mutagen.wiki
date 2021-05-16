@@ -171,5 +171,5 @@ public class TestSettings
 }
 ```
 
-Now `MySTring` drives the display in the top navigation bar
+Now `MyString` drives the display in the top navigation bar
 ![](https://i.imgur.com/6M99PZG.gif)
