@@ -49,7 +49,8 @@ public class SubSettings
 ```
 
 This would yield the following display:
-[https://i.imgur.com/EFHZxEE.gif](Nested reflection sections)
+
+![](https://i.imgur.com/EFHZxEE.gif)
 
 # View Side
 ```cs
@@ -172,6 +173,7 @@ public class TestSettings
 ```
 
 Now `MyString` drives the display in the top navigation bar
+
 ![](https://i.imgur.com/6M99PZG.gif)
 
 # Allowed Field Types
