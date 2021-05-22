@@ -1,4 +1,4 @@
-Mod Contexts are an opt-in advanced feature of most LinkCache functionality.  They act as storage for help context information, and the wiring and logic needed to perform certain actions in a context aware manner.
+Mod Contexts are an opt-in advanced feature of most LinkCache functionality.  They act as storage for contextual information and the wiring and logic needed to perform certain actions in a context aware manner.
 
 # Retrieving a ModContext
 A more typical [Record Lookup] call returns the record object directly:
