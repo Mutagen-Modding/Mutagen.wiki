@@ -49,6 +49,9 @@ ILoadOrderGetter<ISkyrimModGetter> readOnlyLoadOrder = ...;
 SkyrimMod mod = new SkyrimMod(ModKey.FromFileName("MyMod.esp"), SkyrimRelease.SkyrimSE);
 
 var linkCache = readOnlyLoadOrder.ToMutableLinkCache(mutableMods: mod);
+
+// No problems here
+var npc = mod.AddNew();
 ```
 
 The result will be a mostly immutable Link Cache, with a mutable component at the end for `mod`.  It it safe to add/remove records from `mod`, as the Link Cache will react and continue to return accurate results even after the changes.
