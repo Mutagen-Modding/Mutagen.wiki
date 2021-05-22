@@ -8,7 +8,7 @@ As this is such a common set of items that most programs want access to, Mutagen
 
 ```cs
 // Create the GameEnvironment object, and clean it up when we're done with the using statement
-using var env = GameEnvironment.Typical().Skyrim(SkyrimRelease.SkyrimSE);
+using var env = GameEnvironment.Typical.Skyrim(SkyrimRelease.SkyrimSE);
 
 // Now we can get straight to work
 Console.WriteLine($"Data folder was found to be at: {env.DataFolderPath}");
@@ -16,7 +16,7 @@ Console.WriteLine($"Load Order has {env.LoadOrder.Count} mods");
 
 foreach (var weapon in env.LoadOrder.PriorityOrder.Weapon().WinningOverrides())
 {
-    if (weapon.IdleSound.TryResolve(env.LinkCache, out var idleSound)
+    if (weapon.IdleSound.TryResolve(env.LinkCache, out var idleSound))
     {
         Console.WriteLine($"{weapon} has idle sound {idleSound}");
     }
