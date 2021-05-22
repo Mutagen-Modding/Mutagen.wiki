@@ -17,9 +17,9 @@
 
 [[Game Environment Bootstrapper]]
 <details open>
-  <summary>Record Lookup</summary>
+  <summary>[[LinkCache]]</summary>
 
-  * [[LinkCache]]
+  * [[Record Lookup]]
   * [[ModContexts]]
   * [[Previous Override Iteration]]
 </details>
