@@ -21,6 +21,7 @@
 
   * [[LinkCache]]
   * [[ModContexts]]
+  * [[Previous Override Iteration]]
 </details>
 <details open>
   <summary>[[Load Order]]</summary>
