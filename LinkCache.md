@@ -5,9 +5,9 @@ The LinkCache is the record lookup engine.  It powers a lot of functionality, su
 
 # Context
 Every LinkCache is created from a context:
-- From a single mod
-- From a [Load Order](Load-Order)
-- From any arbitrary enumeration of mods
+- A single mod
+- A [Load Order](Load-Order)
+- Any arbitrary enumeration of mods
 
 ```cs
 // Can attach to a single mod
