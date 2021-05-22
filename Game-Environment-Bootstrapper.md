@@ -1,8 +1,8 @@
 When writing a program that is going to interact with Bethesda mods, there are several things you typically want to interact with:
 - Data Folder
-- Load Ordering
+- [Load Order](Load-Order)
 - Mod Objects to read data from
-- Link Cache for looking up records
+- [LinkCache](LinkCache) for looking up records
 
 As this is such a common set of items that most programs want access to, Mutagen comes with a convenience bootstrapper object that constructs them all for a typical installation and exposes them all in one place:
 
