@@ -61,7 +61,7 @@
   * [[Access Overlays Once]]
   * [[LinkCache Resolution Type Choice]]
   * [[Lists vs HashSet]]
-  * [[Solidifying Enumerables]]
+  * [[Enumerable Laziness]]
   * [[TryGet Concepts]]
 </details>
 <details open>
