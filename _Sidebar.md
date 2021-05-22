@@ -59,6 +59,7 @@
   <summary>Best Practices and Optimizations</summary>
 
   * [[Getters Everywhere?]]
+  * [[FormLinks Instead of FormID/FormKey]]
   * [[LinkCache Resolution Type Choice]]
   * [[Lists vs HashSet]]
   * [[Enumerable Laziness]]
