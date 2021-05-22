@@ -58,11 +58,12 @@
 <details>
   <summary>Best Practices and Optimizations</summary>
 
-  * [[Access Overlays Once]]
+  * [[Getters Everywhere?]]
   * [[LinkCache Resolution Type Choice]]
   * [[Lists vs HashSet]]
   * [[Enumerable Laziness]]
   * [[TryGet Concepts]]
+  * [[Access Overlays Once]]
 </details>
 <details open>
   <summary>[[WPF Library]]</summary>
