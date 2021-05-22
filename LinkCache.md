@@ -36,7 +36,7 @@ If you do not plan to add/remove records from the Mods, it is always recommended
 ## Mutable Link Caches
 Sometimes it is desirable to have a mod on a Link Cache that you are allowed to modify.  [Synthesis](https://github.com/Mutagen-Modding/Synthesis), for example, needs to be able to modify the outgoing Patch Mod object.
 
-In these scenarios, we can create a Mutable Link Cache.  In reality, this is a combination of an Immutable Link Cache, for most of the mods in a load order we don't want to modify PLUS a mutable component for the final mods at the end that we want to modify.  As such there are a few things to consider:
+In these scenarios, we can create a Mutable Link Cache.  This is a combination of an Immutable Link Cache for most of the mods in a load order, PLUS a mutable component for the final mods at the end that we want to modify.  As such there are a few things to consider:
 - Most of the load order still gets the speed optimizations of being immutable
 - We only pay the speed price when dealing with the one (few) mutable mods at the end.
 - Because of this structure, the mutable mods MUST be at the end.
