@@ -57,7 +57,7 @@ var npc = mod.Npcs.AddNew();
 The result will be a mostly immutable Link Cache, with a mutable component at the end for `mod`.  It it safe to add/remove records from `mod`, as the Link Cache will react and continue to return accurate results even after the changes.
 
 # Memory Usage
-When using Immutable Link Caches, references to records will be kept inside the cache.  This can lead to memory growth, if a lot of records are queried for through the Link Cache.
+When using Immutable Link Caches, references to records will be kept inside the cache.  This can lead to memory growth as records are queried.
 
 Mutable components of Link Caches do not cache records, and so will not use memory (beyond the memory used by the mutable mod itself).
 
