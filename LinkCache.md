@@ -66,7 +66,7 @@ Since the LinkCache is just an object caching records relative to a context, you
 ## Identifier Only Caches
 In some situations like the [FormKey Picker](FormKey-Picker), we only care about the FormKey and EditorID of records.  Caching the entire record is a waste of memory.
 
-```
+```cs
 var linkCache = myLoadOrder.ToImmutableLinkCache(LinkCachePreferences.OnlyIdentifiers());
 ```
 
