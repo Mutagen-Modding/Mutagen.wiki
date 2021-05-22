@@ -1,6 +1,6 @@
 A lot of functionality like [Record Lookup](Record-Lookup) or [Winning Overrides](Winning-Overrides) deals with the "winning" version of a record, as in the record as it exists in the last Mod to override it on the Load Order.
 
-LinkCache offers an easy way to dig deeper into the load order, and access the non-winning versions of records from previous mods.
+LinkCache offers an easy way to dig deeper into the load order and access the non-winning versions of records from previous mods.
 
 # ResolveAll
 While you can call it on a LinkCache directly, typically the preferred way to tap into this functionality is off a [FormLink](https://github.com/Mutagen-Modding/Mutagen/wiki/ModKey%2C-FormKey%2C-FormLink#formlink):
@@ -18,7 +18,7 @@ foreach (INpcGetter npcRecord in npcLink.ResolveAll(myLinkCache))
 With this pattern, you can loop over and interact with every override a record has from within a load order.
 
 # ResolveAllContexts
-If you look at the above code snippet, it's not as useful as it could be.  It will print all the EditorIDs of every definition from every mod that Npc had in your load order, but if anything interesting happened, you would not be able to tell what mod was responsible.
+If you look at the above code snippet, it's not as useful as it could be.  It will print all the EditorIDs, but if anything interesting happened you would not be able to tell what mod was responsible.
 
 This is because `ResolveAll` enumerates over records directly, and records do not have knowledge of what mod contained them.  They know what mod defined the record in the first place (as that's part of its FormKey), but that might not be the mod that originated the record's state being interacted with.
 
