@@ -41,7 +41,8 @@ Every mod can have its FormKey allocator set, which is the logic that hands out 
 
 ```cs
 var mod = new SkyrimMod(...);
-mod.SetAllocator(new TextFileFormKeyAllocator(mod, pathToFile));
+var allocator = new TextFileFormKeyAllocator(mod, pathToFile);
+mod.SetAllocator(allocator);
 ```
 This would set the mod to sync its FormKeys to a text file at the given path.
 
@@ -60,7 +61,8 @@ This a simplistic 1:1 allocator from a single mod to a single file.  As such, th
 
 ```cs
 var mod = new SkyrimMod(...);
-mod.SetAllocator(new TextFileFormKeyAllocator(mod, pathToFile));
+var allocator = new TextFileFormKeyAllocator(mod, pathToFile);
+mod.SetAllocator(allocator);
 ```
 
 ### TextFileSharedFormKeyAllocator
@@ -68,10 +70,38 @@ This is a more advanced allocator for when several separate sources need to coor
 
 ```cs
 var mod = new SkyrimMod(...);
-mod.SetAllocator(new TextFileSharedFormKeyAllocator(mod, pathToFolder, "MyProgramName"));
+var allocator = new TextFileSharedFormKeyAllocator(mod, pathToFolder, "MyProgramName");
+mod.SetAllocator(allocator);
 ```
 
 This will save to a folder, instead, with a file within under "MyProgramName" that has this specific programs sync information.  However, the system will examine other files within that folder so that those FormKeys can be avoided when allocating fresh new FormKeys.
 
 ### Sqlite
 There is also the beginnings of a Sqlite backed persistence system within `Mutagen.Bethesda.Sqlite`.  It needs to be optimized before it will be a viable choice.
+
+## Saving Allocation State
+Allocators are created separately from a mod, even if they are assigned to a mod and tightly associated with it.  As such, allocators are themselves in charge of persisting their state once allocations have been made.  Typically this is done via disposal mechanics:
+
+```cs
+var mod = new SkyrimMod(...);
+// This API pattern will dispose the allocator when its variable goes out of scope
+using var allocator = new TextFileFormKeyAllocator(mod, pathToFile);
+mod.SetAllocator(allocator);
+
+// Or
+var mod2 = new SkyrimMod(...);
+using (var allocator2 = new TextFileFormKeyAllocator(mod, pathToFile))
+{
+    mod2.SetAllocator(allocator2);
+    // Do work on mod
+} // Allocator exports results to disk here
+
+// Or
+var mod3 = new SkyrimMod(...);
+var allocator3 = new TextFileFormKeyAllocator(mod, pathToFile)
+mod3.SetAllocator(allocator3);
+
+// Do work on mod
+// Manually dispose or persist allocator when done
+allocator3.Commit(); // Or Dispose
+```
