@@ -22,7 +22,7 @@ Once a preprocessed file that has been trimmed, aligned, and decompressed is rea
 # Helper UI
 There is an internal helper UI to to facilitate selecting which tests to run, as well as digesting the parallel output that results.
 
-![](https://i.imgur.com/clKzSP0.gif)
+![](https://i.imgur.com/YqFdom4.gif)
 
 ![](https://i.imgur.com/clKzSP0.gif)
 
