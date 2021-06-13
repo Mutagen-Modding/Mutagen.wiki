@@ -4,7 +4,7 @@ A very typical thing that can happen during processing mods is exporting a recor
 Mutagen may or may not get ITPO removal tooling in the future.  This would be powered by Equality/HashCode concepts, which already exist, but are not heavily tested for accuracy yet.  If/when they do get implemented, it will mostly be for feature completeness, rather than necessity.
 
 # Avoiding ITPOs
-How does one avoid/deal with ITPOs, then, and why is it not a bigger issue that needs to be tackled immediately?
+How does one avoid/deal with ITPOs, then?
 
 Typically, the best patterns avoid making ITPOs in the first place, rather than cleaning them up after they exist.
 
