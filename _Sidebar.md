@@ -65,6 +65,7 @@
   * [[Enumerable Laziness]]
   * [[TryGet Concepts]]
   * [[Access Overlays Once]]
+  * [[ITPO Avoidance]]
 </details>
 <details open>
   <summary>[[WPF Library]]</summary>
