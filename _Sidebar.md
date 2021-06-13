@@ -10,6 +10,7 @@
   * [[Copy Functionality]]
   * [[Binary Exporting]]
   * [[Equality Checks]]
+  * [[Translation Masks]]
   * [[Flags and Enums]]
   * [[Binary Format Complexity Abstraction]]
   * [[Create, Duplicate, and Override]]
