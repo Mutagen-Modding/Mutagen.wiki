@@ -66,7 +66,7 @@
   * [[TryGet Concepts]]
   * [[Access Overlays Once]]
   * [[ITPO Avoidance]]
-  * [[Translation Mask Optimizations]]
+  * [[Reuse Translation Masks]]
 </details>
 <details open>
   <summary>[[WPF Library]]</summary>
