@@ -2,7 +2,7 @@
 
 They typically look like this:
 ```cs
-var bookCopy = book.DeepCopy(new Book.TranslationMask(true)
+var bookCopy = book.DeepCopy(new Book.TranslationMask(defaultOn: true)
 {
     PickUpSound = false,
     PutDownSound = false,
@@ -14,7 +14,7 @@ However, code like the ones above are typically done in loops:
 ```cs
 foreach (var book in books)
 {
-    var bookCopy = book.DeepCopy(new Book.TranslationMask(true)
+    var bookCopy = book.DeepCopy(new Book.TranslationMask(defaultOn: true)
     {
         PickUpSound = false,
         PutDownSound = false,
@@ -25,7 +25,7 @@ This code will work, but is slightly wasteful, as it creates a new mask per loop
 
 A TranslationMask is just instructions for what to copy, so they can be reused.  A better way would look like this:
 ```cs
-var bookCopyMask = new Book.TranslationMask(true)
+var bookCopyMask = new Book.TranslationMask(defaultOn: true)
 {
     PickUpSound = false,
     PutDownSound = false,
