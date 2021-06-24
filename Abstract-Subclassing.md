@@ -1,5 +1,9 @@
 # What is Abstract Subclassing
-Occasionally records will have an Abstract subobject.  A simple example of this can be found in Skyrim's [NpcConfiguration records](https://github.com/Mutagen-Modding/Mutagen/blob/e1619008d45fb87da7b6a58acfd90553e319545c/Mutagen.Bethesda.Skyrim/Records/Major%20Records/Npc.xml#L72):
+Occasionally records will have an Abstract subobject.   
+
+This article will go over the concepts of Abstract Subclassing through the lens of looking at a specific example found in Skyrim Npc.   Other records have similar but different concepts.  
+
+Consider Skyrim's [NpcConfiguration records](https://github.com/Mutagen-Modding/Mutagen/blob/e1619008d45fb87da7b6a58acfd90553e319545c/Mutagen.Bethesda.Skyrim/Records/Major%20Records/Npc.xml#L72):
 
 ```cs
 public interface INpcConfigurationGetter
@@ -7,16 +11,18 @@ public interface INpcConfigurationGetter
     // ...
     short MagickaOffset { get; }
     short StaminaOffset { get; }
+    // The field below is an abstract subclass
     IANpcLevelGetter Level { get; }
     // ...
 }
 ```
 
-This article will go over the concepts of Abstract Subclassing through the lens of looking at this specific example.   Other records have similar but different concepts.
 
 # Why is it Needed?
 
-Why is the concept of Level a weird `ANpcLevel` object?  The subclassing helps encapsulate some complexity while remaining consistent and type safe.
+Why is the concept of Level a weird `ANpcLevel` object?  
+
+The subclassing helps encapsulate some complexity while remaining consistent and type safe.
 
 Consider that `NPC_`'s `Level` field is an integer normally.  But if you turn on the PC Level Mult flag, it suddenly acts as a float.   So how can Mutagen expose this in a type safe manner if the field can just change its type depending on a switch somewhere else?
 
@@ -80,9 +86,11 @@ Skyrim Npc is not the only record type that uses these concepts.  There are many
 
 Some other examples include:
 [Perk Effects](https://github.com/Mutagen-Modding/Mutagen/blob/e1619008d45fb87da7b6a58acfd90553e319545c/Mutagen.Bethesda.Skyrim/Records/Major%20Records/Perk.xml#L23)
+
 These show a more extreme example where the fields that a Perk Effect contains vary widely depending on the Perk type.  The subclassing helps only expose the applicable fields for a given effect type.
 
 [Magic Effects](https://github.com/Mutagen-Modding/Mutagen/blob/e1619008d45fb87da7b6a58acfd90553e319545c/Mutagen.Bethesda.Skyrim/Records/Major%20Records/MagicEffect.xml#L68)
+
 An effect can reference many different types of records, where some effect types can point to records of type ABC, while another effect type can only point to records of type XYZ.  The subclassing again helps expose only the correct typing depending on the effect type you're dealing with.
 
 # Documentation
