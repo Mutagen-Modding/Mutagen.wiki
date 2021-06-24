@@ -31,7 +31,7 @@ Mutagen exposes this by using subclassing.  `ANpcLevel` has two subclasses:
 - `PcLevelMult`, with `Level` as a float
 
 # Setting an Abstract Subclass Member
-You will notice Mutagen does not expose the `Pc Level Mult` flag.   Instead, you control the both "mode" that the `Level` is in, as well as `Level`'s value by choosing the appropriate subclass.  
+You will notice Mutagen does not expose the `Pc Level Mult` flag.   Instead, you simultaneously control both the "mode" that the `Level` is in, as well as `Level`'s value by choosing the appropriate subclass.  
 
 ```cs
 INpc n = ...
