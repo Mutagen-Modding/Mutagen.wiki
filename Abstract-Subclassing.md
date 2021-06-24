@@ -20,7 +20,7 @@ public interface INpcConfigurationGetter
 
 # Why is it Needed?
 
-Why is the concept of Level a weird `ANpcLevel` object?  
+Why is the concept of `Level` a weird `ANpcLevel` object?  
 
 The subclassing helps encapsulate some complexity while remaining consistent and type safe.
 
