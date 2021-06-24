@@ -14,6 +14,7 @@
   * [[Flags and Enums]]
   * [[Binary Format Complexity Abstraction]]
   * [[Create, Duplicate, and Override]]
+  * [[Abstract Subclassing]]
 </details>
 
 [[Game Environment Bootstrapper]]
