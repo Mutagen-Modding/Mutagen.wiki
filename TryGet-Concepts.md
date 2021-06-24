@@ -38,7 +38,7 @@ Instead, a better pattern might be:
 ```cs
 INpcGetter npc = ...;
 
-if (npc.Race.Resolve(someLinkCache, out var race))
+if (npc.Race.TryResolve(someLinkCache, out var race))
 {
     System.Console.WriteLine($"Race was {race}");
 }
@@ -53,7 +53,7 @@ Often, if in a loop, the cleanest pattern is:
 foreach (INpcGetter npc in someCollection)
 {
    // Look it up, otherwise go to next npc
-   if (!npc.Race.Resolve(someLinkCache, out var race)) continue;
+   if (!npc.Race.TryResolve(someLinkCache, out var race)) continue;
 
    System.Console.WriteLine($"Race was {race}");
 }
