@@ -40,11 +40,22 @@ INpcGetter npc = ...;
 
 if (npc.Race.Resolve(someLinkCache, out var race))
 {
-   // Found it
+    System.Console.WriteLine($"Race was {race}");
 }
 else
 {
-   // Did not find it.  Return? Skip?
+    // Did not find it.  Return? Skip?
+}
+```
+
+Often, if in a loop, the cleanest pattern is:
+```cs
+foreach (INpcGetter npc in someCollection)
+{
+   // Look it up, otherwise go to next npc
+   if (!npc.Race.Resolve(someLinkCache, out var race)) continue;
+
+   System.Console.WriteLine($"Race was {race}");
 }
 ```
 
