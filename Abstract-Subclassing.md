@@ -24,7 +24,7 @@ Why is the concept of `Level` a weird `ANpcLevel` object?
 
 The subclassing helps encapsulate some complexity while remaining consistent and type safe.
 
-Consider that `NPC_`'s `Level` field is an integer normally.  But if you turn on the PC Level Mult flag, it suddenly acts as a float.   So how can Mutagen expose this in a type safe manner if the field can just change its type depending on a switch somewhere else?
+Consider that `NPC_`'s `Level` field is an integer normally.  But if you turn on the `PC Level Mult` flag, it suddenly acts as a float.   So how can Mutagen expose this in a type safe manner if the field can just change its type depending on a switch somewhere else?
 
 Mutagen exposes this by using subclassing.  `ANpcLevel` has two subclasses:
 - `NpcLevel`, with `Level` as an integer
