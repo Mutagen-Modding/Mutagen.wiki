@@ -48,7 +48,7 @@ n.Configuration.Level = new PcLevelMult()
 };
 ```
 
-Now, it's very clear when `Level` is an integer, and when it is a float.  Both the flag and the type `Level` is are "bundled" in the subclass choice you make.
+Now, it's very clear when `Level` is an integer, and when it is a float.  The flag's value and `Level`'s type are "bundled" as one choice, depending on which subclass you make.
 
 # Reading an Abstract Subclass Member
 Reading needs to respect/consider these subclasses in the same way.  One easy way to do this is using a C# type switch:
