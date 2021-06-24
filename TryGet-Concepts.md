@@ -1,8 +1,8 @@
 There are many concepts within Mutagen that are optional, nullable, or may not link up at runtime.
 
 It is good practice to code in a way that is able to handle both situations:
-- The field exists.  The lookup found its target
-- The field doesn't exist.  The lookup failed to find its target
+- The field is not null.  The lookup found its target.  Etc
+- The field is null.  The lookup failed to find its target.  Etc
 
 To facilitate this, most API comes with `Try` alternatives.
 
