@@ -8,7 +8,7 @@ var weaponsWithDamageMoreThanTen =
     .Where(x =>
     {
         if (x.BasicStats == null) return false;
-        return x.BasicStats.Damage >= 10;
+        return x.BasicStats.Damage > 10;
     });
 
 // Print!
@@ -91,7 +91,7 @@ var weaponsWithDamageMoreThanTen =
     .Where(x =>
     {
         if (x.BasicStats == null) return false;
-        return x.BasicStats.Damage >= 10;
+        return x.BasicStats.Damage > 10;
     })
     // Tell the above instructions to run immediately
     // and put themselves into an array
