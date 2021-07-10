@@ -108,7 +108,7 @@ It is important to understand why Linq statements are lazy in the first place?  
 The laziness of a Linq enumerable is actually very powerful, as it allows us to short circuit work that is not needed.
 
 Consider this:
-```
+```cs
 var npcs = state.LoadOrder.PriorityOrder.Npc().WinningOverrides();
 
 foreach (var npc in npcs)
@@ -126,7 +126,7 @@ This logic will parse Npc records on disk until it finds a Goblin.  It will then
 The laziness of the Linq statement means that we only execute the instructions UNTIL we find a goblin.  If the first Npc record we saw was a Goblin, the program will have only parsed one Npc record.  This would be VERY fast, then.
 
 Compare to this:
-```
+```cs
 var npcs = state.LoadOrder.PriorityOrder.Npc().WinningOverrides()
     .ToArray();
 
