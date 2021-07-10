@@ -155,4 +155,4 @@ If a Linq statement is going to be reused, consider calling a `ToArray` to do th
 
 If the Linq statement only has one user, it's better to leave as a Deferred Linq statement, so that that one user can choose to stop processing early.
 
-If you're unsure, it is usually better to use the `ToArray`.  Doing unnecessary work once is a better gamble than doing the same work 1000x.
+If you're unsure, it is usually better to use the `ToArray`.  Doing unnecessary work once is a better gamble than potentially doing the same work 1000x.
