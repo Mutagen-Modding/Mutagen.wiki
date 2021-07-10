@@ -4,7 +4,7 @@ One common pitfall related to Enumerable/LINQ usage.  Take this basic Synthesis 
 var weaponsWithDamageMoreThanTen = 
     // Loop over all winning override weapons in the load order
     state.LoadOrder.PriorityOrder.Weapon().WinningOverrides()
-    // Filter any with damage below 10
+    // Only want ones with damage above 10
     .Where(x =>
     {
         if (x.BasicStats == null) return false;
@@ -87,7 +87,7 @@ The fix is just to execute those instructions ahead of time once, so that downst
 var weaponsWithDamageMoreThanTen = 
     // Loop over all winning override weapons in the load order
     state.LoadOrder.PriorityOrder.Weapon().WinningOverrides()
-    // Filter any with damage below 10
+    // Only want ones with damage above 10
     .Where(x =>
     {
         if (x.BasicStats == null) return false;
