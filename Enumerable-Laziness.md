@@ -75,7 +75,7 @@ Which would be more efficient?
 
 Or 
 
-`Using instructions for how to make an airplane once ahead of time, and passing that airplane around for every flight.`
+`Using instructions for how to make an airplane once ahead of time, and reusing that airplane for many flights.`
 
 Obviously making one airplane and reusing it is the better option.
 
