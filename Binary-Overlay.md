@@ -118,7 +118,7 @@ if (npcOverlay.EditorID is string editorID)
 }
 ```
 
-This provides a nice if-exists-then-do pattern, where `EditorID` is only parsed once and its result exposed for reuse if it existed.
+This provides a nice if-exists-then-do pattern, where `EditorID` is only parsed once and its result exposed in a non-null `string` variable to use inside the if statement.
 
 ### Safe Navigation Operator
 In C#, a call on a potentially null member can be short circuited easily by adding a Safe Navigation Operator (`?`).  This does a null check, and only calls the function or retrieves the data if it is not null.  Here's how it might be used:
