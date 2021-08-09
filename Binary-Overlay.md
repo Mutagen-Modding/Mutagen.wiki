@@ -120,6 +120,16 @@ if (npcOverlay.EditorID is string editorID)
 
 This provides a nice if-exists-then-do pattern, where `EditorID` is only parsed once and its result exposed in a non-null `string` variable to use inside the if statement.
 
+If you want a more `var`-like behavior, you can also consider this pattern
+```
+if (npcOverlay.EditorID is {} editorID)
+{
+    System.Console.WriteLine($"NPC's EditorID was {editorID}");
+}
+```
+
+You no longer need to specify the type `string`, but it's an odd looking pattern.  C# might introduce a better looking one in the future.
+
 ### Safe Navigation Operator
 In C#, a call on a potentially null member can be short circuited easily by adding a Safe Navigation Operator (`?`).  This does a null check, and only calls the function or retrieves the data if it is not null.  Here's how it might be used:
 ```cs
