@@ -109,16 +109,16 @@ if (editorID != null)
 ```
 This is a simple way to remove the redundant access/parse.
 
-### TryGet Pattern
-It is a very common pattern that a member might not be set.  An alternate way of dealing with this is via the TryGet pattern:
+### Pattern Matching
+It is a very common pattern that a member might not be set.  An alternate way of dealing with this is via Pattern Matching:
 ```cs
-if (npcOverlay.EditorID.TryGet(out var editorID))
+if (npcOverlay.EditorID is string editorID)
 {
     System.Console.WriteLine($"NPC's EditorID was {editorID}");
 }
 ```
 
-This provides a nice if-exists-then-do pattern, where `EditorID` is only parsed once, and then its result exposed for use if it existed.
+This provides a nice if-exists-then-do pattern, where `EditorID` is only parsed once and its result exposed for reuse if it existed.
 
 ### Safe Navigation Operator
 In C#, a call on a potentially null member can be short circuited easily by adding a Safe Navigation Operator (`?`).  This does a null check, and only calls the function or retrieves the data if it is not null.  Here's how it might be used:
