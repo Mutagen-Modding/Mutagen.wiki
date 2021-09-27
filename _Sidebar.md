@@ -69,6 +69,7 @@
   * [[Access Overlays Once]]
   * [[ITPO Avoidance]]
   * [[Reuse Translation Masks]]
+  * [[Modifying Groups Being Iterated]]
 </details>
 <details open>
   <summary>[[WPF Library]]</summary>
