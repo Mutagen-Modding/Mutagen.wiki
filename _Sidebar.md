@@ -57,7 +57,7 @@
   * [[Inspect Class Definitions]]
   * [[Debugging]]
 </details>
-<details>
+<details open>
   <summary>Best Practices and Optimizations</summary>
 
   * [[Getters Everywhere?]]
