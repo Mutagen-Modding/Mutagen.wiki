@@ -48,3 +48,6 @@ potionCopy.Name = "My Potion";
 // Add the override to the mod we want to contain it
 outputMod.Potions.Add(potionCopy);
 ```
+
+## Nested Records
+Some records like Placed Objects and Cells are often nested underneath other records.  This makes it harder to follow the above patterns.  For these you will want to make use of the [[ModContexts]] concepts.
