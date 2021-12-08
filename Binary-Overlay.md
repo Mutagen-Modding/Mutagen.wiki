@@ -14,10 +14,8 @@ When a specific Group is marked for interest and imported, all aspects of those 
 The Binary Overlay concept is an alternate method of importing/reading mods in an on-demand and transient way.  One of its main features is that only fields that are accessed get parsed, which saves a lot of time and work.
 
 ```cs
-using (IOblivionModGetter mod = OblivionMod.CreateFromBinaryOverlay(pathToMod))
-{
-    // Code accessing the mod
-}
+using var mod = OblivionMod.CreateFromBinaryOverlay(pathToMod);
+// Code accessing the mod
 ```
 Some differences:
 ### It returns a `Getter` interface.
