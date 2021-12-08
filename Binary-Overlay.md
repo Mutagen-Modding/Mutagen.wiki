@@ -11,7 +11,8 @@ Additionally, the user must specify to the import function all of the record typ
 When a specific Group is marked for interest and imported, all aspects of those Records are parsed and created in memory with no regard to whether the user will actually make use of them all.  This is a lot of wasted work and memory usage for data that will go unused.
 
 # Introduction to Overlay Concepts
-The Binary Overlay concept is an alternate method of importing/reading mods in an on-demand and transient way. 
+The Binary Overlay concept is an alternate method of importing/reading mods in an on-demand and transient way.  One of its main features is that only fields that are accessed get parsed, which saves a lot of time and work.
+
 ```cs
 using (IOblivionModGetter mod = OblivionMod.CreateFromBinaryOverlay(pathToMod))
 {
