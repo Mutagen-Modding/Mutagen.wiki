@@ -16,6 +16,11 @@ Going off the earlier `Potion` interface:
 ## Dealing with Nullable Fields
 In recent C#, the compiler will error out if you're trying to access or use a value that might be null without ensuring it is not null first.  When a field is nullable, you will want to adjust your code to deal with the potential that it might not exist.
 
+### Don't Check Unless Needed
+Not all fields are nullable.  If a field's type does not end with a `?` then it cannot be null and thus does not need to be checked.
+
+Checking if a non-nullable field is null is unnecessary, and actually confuses the compiler in certain circumstances.  Typically the compiler will let you know when something hasn't been checked by giving you an error.  You can usually wait until it complains before worrying about writing null checks.  
+
 ### Skipping if null
 If you're within a foreach loop you can opt to skip the record if the field you're interested in is null:
 ```cs
