@@ -13,6 +13,47 @@ Going off the earlier `Potion` interface:
 - FormKey cannot be null, and must always have a value.
 - EditorID, Name, Model, Icon are all optional, and will be null if they are not set.
 
+## Dealing with Nullable Fields
+In recent C#, the compiler will error out if you're trying to access or use a value that might be null without ensuring it is not null first.  When a field is nullable, you will want to adjust your code to deal with the potential that it might not exist.
+
+### Skipping if null
+If you're within a foreach loop you can opt to skip the record if the field you're interested in is null:
+```cs
+IObjectEffect objectEffect = ...;
+foreach (var effect in objectEffect.Effects)
+{
+    if (effect.Data == null) continue;
+    Console.WriteLine($"Magnitude was: {effect.Data.Magnitude}");
+}
+```
+### Using a fallback value if null
+You can also use [Null Conditional Operators](https://www.dotnetperls.com/null-coalescing) to help specify "fallback" values if a field is null
+```cs
+IObjectEffect objectEffect = ...;
+foreach (var effect in objectEffect.Effects)
+{
+    // This will be set to -1 if Data is null
+    var magnitude = effect.Data?.Magnitude ?? -1;
+    Console.WriteLine($"Magnitude was: {magnitude}");
+}
+```
+### Setting the null field to have a value
+Sometimes when you're creating a record, you might need to create the subclasses yourself on the nullable fields so that you can fill them.
+```cs
+IObjectEffect objectEffect = ...;
+foreach (var effect in objectEffect.Effects)
+{
+    // A fancy way of setting the field to a new EffectData if it's null
+    effect.Data ??= new EffectData();
+
+    // And now we can set its Magnitude knowing it will never be null
+    effect.Data.Magnitude = 100;
+}
+```
+
+### Other
+There are many other ways to deal with the potential of null values besides the examples given, depending on the circumstances and goals.
+
 # Enabling Compile Time Null Safety
 Included alongside C# 8's new [Nullable References](https://docs.microsoft.com/en-us/dotnet/csharp/nullable-references) API is some extra compiler features to allow it to do `null` checking for you.  When enabled it eliminates 99.9% of `NullReferenceException`s (Lysol style).  It works by refusing to compile if you to ever access something that could be null if you did not check/handle that possibility.  This effectively eliminates `NullReferenceException`s from ever occurring.
 
