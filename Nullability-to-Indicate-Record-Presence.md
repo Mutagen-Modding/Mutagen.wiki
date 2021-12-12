@@ -58,8 +58,3 @@ foreach (var effect in objectEffect.Effects)
 
 ### Other
 There are many other ways to deal with the potential of null values besides the examples given, depending on the circumstances and goals.
-
-# Enabling Compile Time Null Safety
-Included alongside C# 8's new [Nullable References](https://docs.microsoft.com/en-us/dotnet/csharp/nullable-references) API is some extra compiler features to allow it to do `null` checking for you.  When enabled it eliminates 99.9% of `NullReferenceException`s (Lysol style).  It works by refusing to compile if you to ever access something that could be null if you did not check/handle that possibility.  This effectively eliminates `NullReferenceException`s from ever occurring.
-
-**This feature is an opt-in feature, though, and must be enabled for your project consuming Mutagen, too.**  More info can be found in the [[Setting Up Your First Project]] section.
