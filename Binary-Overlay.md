@@ -111,7 +111,7 @@ This is a simple way to remove the redundant access/parse.
 ### Group Access Special Case
 Accessing a Group on a binary overlay mod object is a special case that is even more expensive.  The mod objects are designed to open the file and read the contents from disk at the Group level.  Compared to normal records/fields which multiple accesses will just result in parsing the same memory twice, multiple accesses of the same group will result in multiple reads of the content off the disk.  This is much slower.  
 
-As such, Groups should receive extra care to only access them once as describe in the tip above.  As a simple example:
+As such, Groups should receive extra care to only access them once.  As a simple example using the tip describe above:
 ```cs
 var overlayMod = ...;
 
