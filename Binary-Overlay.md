@@ -108,6 +108,23 @@ if (editorID != null)
 ```
 This is a simple way to remove the redundant access/parse.
 
+### Group Access Special Case
+Accessing a Group on a binary overlay mod object is a special case that is even more expensive.  The mod objects are designed to open the file and read the contents from disk at the Group level.  Compared to normal records/fields which multiple accesses will just result in parsing the same memory twice, multiple accesses of the same group will result in multiple reads of the content off the disk.  This is much slower.  
+
+As such, Groups should receive extra care to only access them once as describe in the tip above.  As a simple example:
+```cs
+var overlayMod = ...;
+
+// Retrieve the group once
+var npcs = overlayMod.Npcs;
+
+foreach (var thing in things)
+{
+   // Use the same variable many times
+   if (npcs.TryGetValue(thing.FormKey, out var record))
+      ...
+}
+```
 ### Pattern Matching
 It is a very common pattern that a member might not be set.  An alternate way of dealing with this is via Pattern Matching:
 ```cs
@@ -142,21 +159,3 @@ Another common operator related to potentially null items is the Null Coalescing
 System.Console.WriteLine($"NPC's EditorID was {npcOverlay.EditorID ?? "UNKNOWN"}");
 ```
 This will access and return EditorID, unless it is null, at which point "UNKNOWN" will be returned and printed.  It also has the upside of only accessing the property once before calling the function, and so is proper practice when accessing Overlay members that could be null.
-
-### Group Access Special Case
-Accessing a Group on a binary overlay mod object is a special case that is even more expensive.  The mod objects are designed to open the file and read the contents from disk at the Group level.  Compared to normal records/fields which multiple accesses will just result in parsing the same memory twice, multiple accesses of the same group will result in multiple reads of the content off the disk.  This is much slower.  
-
-As such, Groups should receive extra care to only access them once.  As a simple example:
-```cs
-var overlayMod = ...;
-
-// Retrieve the group once
-var npcs = overlayMod.Npcs;
-
-foreach (var thing in things)
-{
-   // Use the same variable many times
-   if (npcs.TryGetValue(thing.FormKey, out var record))
-      ...
-}
-```
