@@ -35,19 +35,22 @@ override.Name = "My New Name";
 You can also get a bit more hands on and directly make a copy of the original record and add it yourself.  This is essentially what GetOrAddAsOverride is doing for you if the record doesn't already exist.
 
 ```csharp
-var inputMod = ...; // Some mod source
-var outputMod = ...; // Some mod to eventually export
+INpcGetter sourceNpc = ...;
 
-// Find the record to override
-IPotionGetter firstPotion = inputMod.Potions.First();
+// Retrieve or copy-and-add the record to our mod
+INpcSetter override = myMod.Npcs.GetOrAddAsOverride(sourceNpc);
+// Modify the name to be different inside myMod
+override.Name = "My New Name";
+
 // Make a new mutable object that is a copy of the record to override
 // Note that this has the same FormKey as the original, so it's considered an "override"
-Potion potionCopy = (Potion)firstPotion.DeepCopy();
-// Change the name of the record in our override copy
-potionCopy.Name = "My Potion";
+INpcSetter npcCopy = sourceNpc.DeepCopy();
+// Modify the name
+npcCopy.Name = "My New Name";
 // Add the override to the mod we want to contain it
-outputMod.Potions.Add(potionCopy);
+outputMod.Npcs.Add(npcCopy);
 ```
+This strategy works well if you might change your mind and not add the copied record to the outgoing mod.
 
 ## Nested Records
 Some records like Placed Objects and Cells are often nested underneath other records.  This makes it harder to follow the above patterns.  For these you will want to make use of the [[ModContexts]] concepts.
