@@ -36,12 +36,6 @@ You can also get a bit more hands on and directly make a copy of the original re
 
 ```csharp
 INpcGetter sourceNpc = ...;
-
-// Retrieve or copy-and-add the record to our mod
-INpcSetter override = myMod.Npcs.GetOrAddAsOverride(sourceNpc);
-// Modify the name to be different inside myMod
-override.Name = "My New Name";
-
 // Make a new mutable object that is a copy of the record to override
 // Note that this has the same FormKey as the original, so it's considered an "override"
 INpcSetter npcCopy = sourceNpc.DeepCopy();
