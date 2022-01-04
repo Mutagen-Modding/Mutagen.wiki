@@ -17,6 +17,11 @@
   * [[Abstract Subclassing]]
 </details>
 
+<details open>
+  <summary>[[Environment]]</summary>
+
+  * [[Game Locations]]
+</details>
 [[Game Environment Bootstrapper]]
 <details open>
   <summary>[[LinkCache]]</summary>
