@@ -1,5 +1,5 @@
 # TryResolve
-`TryResolve` is the typical call for looking up records using a LinkCache.  The LinkCache will inspect the content it is attached to (whether it's a load order or a single mod) and try to locate the record that matches:
+`TryResolve` is the typical call for looking up records pointed to by a FormKey.  Similar to how Control-Clicking a FormID in xEdit will bring you to the record a FormID points to.  It takes a LinkCache as a parameter to the call, which will inspect the content it is attached to (whether it's a load order or a single mod) and try to locate the record that matches:
 - The FormKey (FormID)
 - The type specified
 
