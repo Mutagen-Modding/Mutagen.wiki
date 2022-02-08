@@ -33,7 +33,7 @@ if (myFormLink.TryResolveContext<ISkyrimMod, ISkyrimModGetter, INpc, INpcGetter>
 }
 ```
 
-Note:  The API call is much more verbose.  More on that [here](Complex-Call-Signature).
+Note:  The API call is much more verbose.  More on that [here](https://github.com/Mutagen-Modding/Mutagen/wiki/ModContexts#complex-call-signature).
 
 # Parent Concepts
 
