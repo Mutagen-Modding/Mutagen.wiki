@@ -14,14 +14,16 @@ They still require a lot of knowledge of the underlying binary structures of a m
 # Example Usage
 The following code will print all EditorIDs of all npcs from any game type.
 ```csharp
+Var modPath = ModPath.FromPath("SomeFolder/Skyrim.esm");
 var edidType = new RecordType("EDID");
 var npcType = new RecordType("NPC_");
-var gameConstants = GameConstants.Skyrim; // Could be any game
+var release = GameRelease.SkyrimSE;
+var encoding = MutagenEncodingProvider.Instance.GetEncoding(release, Language.English);
 
-using var stream = new MutagenBinaryReadStream(path, gameConstants);
+using var stream = new MutagenBinaryReadStream(modPath, release);
 
 // Skip mod header
-stream.ReadModHeader();
+stream.ReadModHeaderFrame();
 
 // Keep reading group frames out of the stream
 while (stream.TryReadGroupFrame(out var groupFrame))
@@ -30,13 +32,13 @@ while (stream.TryReadGroupFrame(out var groupFrame))
     if (groupFrame.ContainedRecordType != npcType) continue;
 
     // Loop over all major record structs in the group's content
-    foreach (var majorFrame in groupFrame)
+    foreach (var majorPin in groupFrame)
     {
         // Iterate and search the subrecords for EDID
-        if (majorFrame.TryLocateSubrecordFrame(edidType, out var subFrame))
+        if (majorPin.Frame.TryLocateSubrecordFrame(edidType, out var subFrame))
         {
             // Interpret the subrecord's content as a string and print
-            System.Console.WriteLine($"{majorFrame.FormID} => {subFrame.AsString()}");
+            System.Console.WriteLine($"{majorFrame.FormID} => {subFrame.AsString(encoding)}");
         }
     }
 
