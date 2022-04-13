@@ -32,10 +32,7 @@ The above would copy in the values of the `Height` and `Weight` from `npc2` into
 # Translation Mask Construction
 The above examples are very simple mask constructions.  They can get more complex when there are subobjects and/or lists involved.
 
-## Basic Construction
-The basic construction of a mask is covered somewhat in the above sections.
-
-### defaultOn Parameter 
+## defaultOn Parameter 
 When creating a mask, you can either give it `defaultOn: true` where all the fields will be marked `true` by default, and then you can selectively mark fields false as desired.  Inversely, you can give it `defaultOn: false` where all the fields will be marked `false` by default, and you'll need to turn specific fields `true` as needed.
 
 Easy copy of only one field:
@@ -56,7 +53,7 @@ var mask = new Npc.TranslationMask(defaultOn: true)
 };
 ```
 
-### onOverall Parameter
+## onOverall Parameter
 This one has a lot more nuance.  It relates to behavior for a nullable subobject, and gives the user more control as to how those are handled.
 
 It does not have any effect if it is the top level mask.   It only has an effect if it's a submask used within another mask.
