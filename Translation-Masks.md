@@ -81,19 +81,12 @@ rec.DeepCopy(new Npc.TranslationMask(true)
 ```
 This is an easy way to specify that you want all fields copied except the name.  Destructible's submask object will be left null, but in this case, that means we want to copy it.  (we shouldn't have to define Destructible's subobject in order to bring it over)
 
-Okay, but what about the case when we want to omit Destructible, then?
-```cs
-// Does this mean to not copy Destructible entirely and leave it null?
-// Or that we should copy the destructible subobject, but none of its fields?
-rec.DeepCopy(new Npc.TranslationMask(true)
-{
-    Name = false,
-    Destructible = new Destructible.TranslationMask(false)
-});
-// Not clear
-```
+Okay, but what about the case when we want to omit Destructible, then?  There's some confusion when you try to do this with nullable subobjects.  Does a false mean:
+- Destructible should not be considered at all during equality
+- All fields on the destructible mask should be false.
+Those are two slightly different things.
 
-Since the above example is not clear, we have the bool `onOverall`, which controls lets us mark that we dont want to copy the entire Destructible object
+The bool `onOverall` gives us the extra control to specify exactly what we want.
 
 ```
 // This will skip Destructible from being considered during the copy altogether
@@ -103,23 +96,27 @@ rec.DeepCopy(new Npc.TranslationMask(true)
     Destructible = new Destructible.TranslationMask(doesNotMatter, onOverall: false)
 });
 ```
+So whatever value the `rec.Destructible` had before, it will still have, as it will be not touched or considered at all.
 
 This is in contrast to this:
 ```
-// This will skip Destructible from being considered during the copy altogether
+// This is the most ty
 rec.DeepCopy(new Npc.TranslationMask(true)
 {
     Name = false,
-    Destructible = new Destructible.TranslationMask(false)
+    Destructible = new Destructible.TranslationMask(
+        defaultOn: false, 
+        // optional, but shown for clarity
+        onOverall: true)
     {
         Stages = true
     }
 });
 ```
-This setup has `onOverall` of true, and so the mask will be applied during the copy.
+This setup has `onOverall` of true, and so the mask will be applied and considered during the copy.
 `defaultOn` is false, and so by default it would only copy over the `Stages` member of Destructible, as well as respecting the nullability.  If the source Npc had a null Destructible, the the target will get a null Destructible.
 
-As you can see, `defaultOn = false` still means the mask has effects.  `onOverall = false` is what we'd set if we did not want it to have any effects, and wanted `Destructible` to be not considered whatsoever.
+As you can see, `defaultOn = false` still means the mask has effects during the copy job.  `onOverall = false` is what we'd set if we did not want it to have any effects, and wanted `Destructible` to not be considered whatsoever.
 
 # Best Practices
 ## Create Once, Use Many
