@@ -22,12 +22,13 @@ var mask = new Npc.TranslationMask(defaultOn: false)
 {
     Height = true,
     Weight = true,
+    Destructible = true,
 };
 
 npc.DeepCopyIn(npc2, mask);
 ```
 
-The above would copy in the values of the `Height` and `Weight` from `npc2` into `npc`.  All other members of `npc` would be left untouched.
+The above would copy in the values of the `Height`, `Weight`, and `Destructible` subobject from `npc2` into `npc`.  All other members of `npc` would be left untouched.
 
 # Translation Mask Construction
 The above examples are very simple mask constructions.  They can get more complex when there are subobjects and/or lists involved.
@@ -50,6 +51,19 @@ Copy of all but one field:
 var mask = new Npc.TranslationMask(defaultOn: true)
 {
     Height = false,
+};
+```
+
+## Subobjects
+When a record has subobjects, the subobject field is itself a Translation mask letting you set members within that subobject
+```cs
+// Copy destructible subobject, but not its Stages field
+var mask = new Npc.TranslationMask(defaultOn: true)
+{
+    Destructible = new Destructible.TranslationMask(true)
+    {
+        Stages = false
+    }
 };
 ```
 
@@ -88,7 +102,7 @@ Those are two slightly different things.
 
 The bool `onOverall` gives us the extra control to specify exactly what we want.
 
-```
+```cs
 // This will skip Destructible from being considered during the copy altogether
 rec.DeepCopy(new Npc.TranslationMask(true)
 {
@@ -99,8 +113,7 @@ rec.DeepCopy(new Npc.TranslationMask(true)
 So whatever value the `rec.Destructible` had before, it will still have, as it will be not touched or considered at all.
 
 This is in contrast to this:
-```
-// This is the most ty
+```cs
 rec.DeepCopy(new Npc.TranslationMask(true)
 {
     Name = false,
@@ -117,6 +130,21 @@ This setup has `onOverall` of true, and so the mask will be applied and consider
 `defaultOn` is false, and so by default it would only copy over the `Stages` member of Destructible, as well as respecting the nullability.  If the source Npc had a null Destructible, the the target will get a null Destructible.
 
 As you can see, `defaultOn = false` still means the mask has effects during the copy job.  `onOverall = false` is what we'd set if we did not want it to have any effects, and wanted `Destructible` to not be considered whatsoever.
+
+# Subobject Shorthand
+When dealing with subobjects, the above API can get a bit verbose.  For the basic situations of inclusion/exclusion, Translation Masks are implicitly convertible from `bool`s.  So you can do something like this:
+
+```cs
+rec.DeepCopy(new Npc.TranslationMask(true)
+{
+    // Boolean converts to a translation mask for you
+    Destructible = false
+    // Equivalent to
+    // Destructible = new Destructible.TranslationMask(false, false)
+});
+```
+
+This would copy over everything but the `Destructible` member, but is much easier to write.  Similarly, you can just provide `true` to include it in a false-by-default mask.
 
 # Best Practices
 ## Create Once, Use Many
