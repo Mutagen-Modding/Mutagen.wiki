@@ -24,3 +24,10 @@ The environment object that is given to you has lots of useful contextual items:
 - Data folder path
 - Load order file path (Plugins.txt)
 - Creation Club load order file path (Skyrim.ccc)
+
+# Target Game Installation
+Not everyone has just one installation of their game.  With tools such as [Wabbajack](https://github.com/wabbajack-tools/wabbajack), users might have dozens of game folders scattered around their system.
+
+Mutagen by default will construct Game Environments relative the game installation registered by Steam, as [described here](https://github.com/Mutagen-Modding/Mutagen/wiki/Game-Locations#sources).
+
+If you intend for your tool to target other ad-hoc game folders, you will need to have some way for the user to provide which game folder they wish to target, and then must use the [Game Environment Builder](https://github.com/Mutagen-Modding/Mutagen/wiki/Environment-Construction#game-environment-builder) to specify the exact data folder you wish to target.
