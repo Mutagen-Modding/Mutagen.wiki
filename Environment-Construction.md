@@ -22,7 +22,7 @@ But this has the downside of not knowing the type of mod it will contain at comp
 Lets you fluently tweak the environment that will be built to be customized to your needs.
 
 ## Problem
-There are a lot of times when the [Single Game Category Construction](Single-Game-Category-Construction) game environment does not suit your needs.  Consider:
+There are a lot of times when the [Single Game Category Construction](#single-game-category-construction) game environment does not suit your needs.  Consider:
 - Wanting to omit a mod
 - Wanting to add an output mod, and integrate it with the link cache
 
