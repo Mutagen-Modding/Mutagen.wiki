@@ -19,12 +19,16 @@ using (var env = GameEnvironment.Typical.Construct(someGameRelease))
 But this has the downside of not knowing the type of mod it will contain at compile time.  This means it will only expose `IModGetter` objects, which will be harder to interact with, depending on your goals
 
 # Game Environment Builder
+Lets you fluently tweak the environment that will be built to be customized to your needs.
+
+## Problem
 There are a lot of times when the [Single Game Category Construction](Single-Game-Category-Construction) game environment does not suit your needs.  Consider:
 - Wanting to omit a mod
 - Wanting to add an output mod, and integrate it with the link cache
 
 To do this with the simple bootstapper, you'd have to construct your own LoadOrder/LinkCache objects using the ones it gave you, but with your desired modifications.
 
+## Builder Pattern
 Instead, you can make use of the `GameEnvironmentBuilder` system:
 ```cs
 var outgoing = new SkyrimMod(ModKey.FromFileName("MyMod.esp"), SkyrimRelease.SkyrimSE);
