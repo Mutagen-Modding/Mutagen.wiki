@@ -11,11 +11,11 @@ The `Data` folder is usually within the `Game` folder: `%Game%/Data`.  This is w
 
 # Get__Folder
 You can query for a Game or Data folder easily:
-```
+```cs
 var dataFolder = GameLocations.GetDataFolder(GameRelease.SkyrimSE);
 ```
 Also via a Try pattern
-```
+```cs
 if (GameLocations.TryGetDataFolder(GameRelease.SkyrimSE, out var dataFolder))
 {
 }
@@ -27,15 +27,21 @@ Currently, Mutagen locates games via a few sources:
 - Looks in Steam systems (via [GameFinder](https://github.com/erri120/GameFinder))
 
 You can directly query the Registry, if you wish
-```
+```cs
 if (GameLocations.TryGetGameFolderFromRegistry(GameRelease.SkyrimSE, out var gameFolder))
 {
 }
 ```
 
-# GetGameFolders and AdHoc Installations
-There is an enumerable option to get all the Game folders from the above listed sources.  Currently that will only return at max two.
-
-Note that this will NOT locate ad-hoc game folders that exist randomly on your system.  It must be registered in one of the two above listed sources in order to be located.   Mutagen will not crawl the drives of your computer looking for installations.
+# AdHoc Installations
+Note that this API will NOT locate ad-hoc game folders that exist randomly on your system.  It must be registered in one of the two above listed sources in order to be located.   Mutagen will not crawl the drives of your computer looking for installations.
 
 As such, installations like [Wabbajack](https://github.com/wabbajack-tools/wabbajack) might have a game folder that is "off the grid".  In these situations, your tools need to offer some way for the user to define where their target data folder is, as the system will not be able to locate these unregistered folders automatically.
+
+# GetGameFolders
+There is an enumerable option to get all the Game folders from the above listed sources.  Currently that will only return at max two.
+```cs
+foreach (var location in GameLocations.GetGameFolders(GameRelease.SkyrimSE))
+{
+}
+```
