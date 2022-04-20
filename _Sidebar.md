@@ -20,6 +20,7 @@
 <details open>
   <summary>[[Environment]]</summary>
 
+  * [[Complex Game Environment Construction]]
   * [[Game Locations]]
 </details>
 [[Game Environment Bootstrapper]]
