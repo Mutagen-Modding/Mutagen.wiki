@@ -32,8 +32,9 @@ To do this with the simple bootstapper, you'd have to construct your own LoadOrd
 Instead, you can make use of the `GameEnvironmentBuilder` system:
 ```cs
 var outgoing = new SkyrimMod(ModKey.FromFileName("MyMod.esp"), SkyrimRelease.SkyrimSE);
-using var env = GameEnvironmentBuilder<ISkyrimMod, ISkyrimModGetter>.Create(GameRelease.SkyrimSE)
+using var env = GameEnvironment.Typical.Builder<ISkyrimMod, ISkyrimModGetter>(GameRelease.SkyrimSE)
     .TransformLoadOrder(x => x.Where(x => !x.ModKey.Name.Contains("SkipMe")))
+    .WithTargetDataFolder(someCustomDataFolderPath)
     .WithOutputMod(outgoing)
     .Build();
 ```
@@ -45,7 +46,5 @@ This gives you an Enumerable of mods, and lets you filter some out, or mix some 
 ### WithOutputMod
 This lets you mix in a mod that you plan on exporting content with.  It will be added to the end of the LinkCache as a mutable mod that is safe to change.   You can put multiple `WithOutputMod` calls in your builder chain, and the order they appear will determine how they're placed on the Load Order and which ends up being the winning override.
 
-### TargetGameFolder
-[Not Yet Implemented]
-
-Will allow you to customize what game folder the environment will be constructed against.  Useful when dealing with [ad-hoc installations](https://github.com/Mutagen-Modding/Mutagen/wiki/Game-Locations#adhoc-installations).
+### WithTargetDataFolder
+Allows you to customize what game folder the environment will be constructed against.  Useful when dealing with [ad-hoc installations](https://github.com/Mutagen-Modding/Mutagen/wiki/Game-Locations#adhoc-installations).
