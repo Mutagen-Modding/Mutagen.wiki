@@ -38,7 +38,7 @@ using var env = GameEnvironment.Typical.Builder<ISkyrimMod, ISkyrimModGetter>(Ga
     .WithOutputMod(outgoing)
     .Build();
 ```
-It uses a fluent API that lets you mix in the modifications you want to make to the environment as it's being built.  In this case the environment given to you will not include any mods that contain "SkipMe", and will contain the `outgoing` mod at the end of its LinkCache.
+It uses a fluent API that lets you mix in the modifications you want to make to the environment as it's being built.  In this case the environment given to you will not include any mods that contain "SkipMe", will target a custom data folder specified, and will contain the `outgoing` mod at the end of its LinkCache.
 
 ### TransformLoadOrder
 This gives you an Enumerable of mods, and lets you filter some out, or mix some in at your discretion.  You can list multiple `TransformLoadOrder` calls in your builder chain, and the order matters.
