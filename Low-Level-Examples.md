@@ -2,19 +2,18 @@
 The following code will open a _simple_ mod file from disk, and print all EditorIDs. 
 
 ```cs
-var meta = HeaderConstants.Oblivion;
+var meta = GameConstants.Oblivion;
 var edid = new RecordType("EDID");
 using var stream = new BinaryReadStream(File.Open(path));
 
 // Read/Skip mod header
-var modHeader = meta.ReadModHeader(stream);
-// stream.Position += meta.ModHeaderLength;
+stream.ReadModHeader(meta);
 
 // Read while stream has more data
 while (stream.Remaining > 0)
 {
     // Read bytes then overlay a GroupHeader struct
-    var groupMeta = meta.ReadGroup(stream);
+    var groupMeta = stream.ReadGroupHeader(meta);
 
     // Find the final position of the group's data
     var finalPos = stream.Position + groupMeta.ContentLength;
@@ -23,18 +22,15 @@ while (stream.Remaining > 0)
     while (stream.Position < finalPos)
     {
         // Note we're switching to "Frame" mechanics, just for kicks
-        var majorFrame = meta.ReadMajorRecordFrame(stream);
+        var majorFrame = stream.ReadMajorRecord(meta);
         
-        // Read while major record still has data
-        int majorRecordPos = 0;
-        while (majorRecordPos < majorFrame.Content.Length)
+        // Iterate over subrecords
+        foreach (var subRecord in majorFrame.EnumerateSubrecords())
         {
-            var subRecordFrame = meta.SubRecordFrame(majorFrame.Content.Slice(majorRecordPos));
-            if (subRecordFrame.Header.RecordType == edid)
+            if (subRecord.Header.RecordType == edid)
             {
-                System.Console.WriteLine(BinaryStringUtility.ProcessWholeToZString(subRecordFrame.Content));
+                System.Console.WriteLine(subRecord.AsString(MutagenEncodingProvider.Instance.GetEncoding(GameRelease.Oblivion, Language.English)));
             }
-            majorRecordPos += subRecordMeta.TotalLength;
         }
     }
 }
