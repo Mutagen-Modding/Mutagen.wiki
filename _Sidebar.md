@@ -15,6 +15,7 @@
   * [[Binary Format Complexity Abstraction]]
   * [[Create, Duplicate, and Override]]
   * [[Abstract Subclassing]]
+  * [[Printing]]
 </details>
 
 <details open>
