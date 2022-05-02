@@ -36,7 +36,7 @@
   <summary>[[Load Order]]</summary>
 
   * [Winning Override Iteration](https://github.com/Mutagen-Modding/Mutagen/wiki/Winning-Overrides)
-  * [Has Mod Assertions](https://github.com/Mutagen-Modding/Mutagen/wiki/Has-Mod-Assertions)
+  * [[Has Mod Assertions]]
   * Live File Monitoring
 </details>
 
