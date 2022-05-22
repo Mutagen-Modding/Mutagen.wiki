@@ -27,14 +27,14 @@ foreach (var listing in state.LoadOrder.ListedOrder)
 }
 ```
 
-[Related Wiki](https://github.com/Mutagen-Modding/Mutagen/wiki/Environment)
+[Read About Environments](https://github.com/Mutagen-Modding/Mutagen/wiki/Environment)
 
 # Construct a ModKey
 ```cs
 var modKey = ModKey.FromFileName("Skyrim.esm");
 modKey = new ModKey("Skyrim", ModType.Plugin);
 ```
-[Related Wiki](https://github.com/Mutagen-Modding/Mutagen/wiki/ModKey%2C-FormKey%2C-FormLink#modkey)
+[Read About ModKeys](https://github.com/Mutagen-Modding/Mutagen/wiki/ModKey%2C-FormKey%2C-FormLink#modkey)
 
 # Get List of Masters From A Mod
 ## Via MasterReferenceCollection
@@ -67,4 +67,4 @@ IMasterReferenceCollection masterCollection = ...;
 FormID formID = masterCollection.GetFormID(formKey);
 ```
 
-[Related Wiki](https://github.com/Mutagen-Modding/Mutagen/wiki/ModKey%2C-FormKey%2C-FormLink#formkey)
+[Read About FormKeys](https://github.com/Mutagen-Modding/Mutagen/wiki/ModKey%2C-FormKey%2C-FormLink#formkey)
