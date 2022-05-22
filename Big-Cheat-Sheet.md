@@ -27,6 +27,8 @@ foreach (var listing in state.LoadOrder.ListedOrder)
 }
 ```
 
+[Related Wiki](https://github.com/Mutagen-Modding/Mutagen/wiki/Environment)
+
 # Construct a ModKey
 ```cs
 var modKey = ModKey.FromFileName("Skyrim.esm");
