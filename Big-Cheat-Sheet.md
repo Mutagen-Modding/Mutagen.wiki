@@ -66,3 +66,5 @@ IMasterReferenceCollection masterCollection = ...;
 
 FormID formID = masterCollection.GetFormID(formKey);
 ```
+
+[Related Wiki](https://github.com/Mutagen-Modding/Mutagen/wiki/ModKey%2C-FormKey%2C-FormLink#formkey)
