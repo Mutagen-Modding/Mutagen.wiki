@@ -25,6 +25,7 @@ For these code examples, however, types will be made explicit for easier underst
 ModKey modKey = ModKey.FromFileName("Skyrim.esm");
 modKey = new ModKey("Skyrim", ModType.Plugin);
 ```
+[More Reading](https://github.com/Mutagen-Modding/Mutagen/wiki/ModKey%2C-FormKey%2C-FormLink#modkey)
 
 # Get List of Masters From A Mod
 ```cs
