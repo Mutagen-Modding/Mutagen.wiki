@@ -1,6 +1,7 @@
 [[Home]]
+[[Big Cheat Sheet]]
+
 <details open>
-  * [[Big Cheat Sheet]]
 
   <summary>[[Plugin Record Suite]]</summary>
 
