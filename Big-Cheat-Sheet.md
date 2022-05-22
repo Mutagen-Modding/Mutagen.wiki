@@ -12,6 +12,7 @@ When `...` is seen, that generally means the example will not cover how that obj
 
 ## Missing Namespaces
 If you're just copy pasting code, often it will not compile because some required namespaces are missing.  You can have the IDE import them by clicking on the red object in question and activating quick fixes (`Ctrl - .` in Visual Studio).
+
 [More Reading](https://github.com/Mutagen-Modding/Mutagen/wiki/Namespaces)
 
 # Construct an Environment
