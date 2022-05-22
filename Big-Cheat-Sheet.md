@@ -18,6 +18,13 @@ If you're just copy pasting code, often it will not compile because some require
 # Construct an Environment
 ```cs
 using var env = GameEnvironment.Typical.Skyrim(SkyrimRelease.SkyrimSE);
+
+Console.WriteLine($"Data folder is: {state.DataFolderPath}");
+Console.WriteLine($"Load order is:");
+foreach (var listing in state.LoadOrder.ListedOrder)
+{
+    Console.WriteLine($"  {listing}");
+}
 ```
 
 # Construct a ModKey
@@ -31,6 +38,7 @@ modKey = new ModKey("Skyrim", ModType.Plugin);
 ## Via MasterReferenceCollection
 ```cs
 var masterCollection = MasterReferenceCollection.FromPath(pathToMod, GameRelease.SkyrimSE);
+
 Console.WriteLine($"The mod {masterCollection.CurrentMod} has masters:");
 foreach (var master in masterCollection.Masters)
 {
@@ -40,6 +48,7 @@ foreach (var master in masterCollection.Masters)
 ## Via Mod Object
 ```cs
 using var mod = SkyrimMod.CreateFromBinaryOverlay(pathToMod, SkyrimRelease.SkyrimSE);
+
 Console.WriteLine($"The mod {mod.ModKey} has masters:");
 foreach (var master in mod.ModHeader.MasterReferences)
 {
@@ -52,5 +61,6 @@ foreach (var master in mod.ModHeader.MasterReferences)
 ```cs
 FormKey formKey = ...;
 IMasterReferenceCollection masterCollection = ...;
+
 FormID formID = masterCollection.GetFormID(formKey);
 ```
