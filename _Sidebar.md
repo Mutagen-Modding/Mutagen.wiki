@@ -1,5 +1,7 @@
 [[Home]]
 <details open>
+  * [[Big Cheat Sheet]]
+
   <summary>[[Plugin Record Suite]]</summary>
 
   * [[ModKey, FormKey, FormLink]]
