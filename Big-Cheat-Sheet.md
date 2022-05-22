@@ -28,6 +28,7 @@ modKey = new ModKey("Skyrim", ModType.Plugin);
 [Related Wiki](https://github.com/Mutagen-Modding/Mutagen/wiki/ModKey%2C-FormKey%2C-FormLink#modkey)
 
 # Get List of Masters From A Mod
+## Via MasterReferenceCollection
 ```cs
 IMasterReferenceCollection masterCollection = MasterReferenceCollection.FromPath(pathToMod, GameRelease.SkyrimSE);
 Console.WriteLine($"The mod {masterCollection.CurrentMod} has masters:");
@@ -36,9 +37,18 @@ foreach (IMasterReferenceGetter master in masterCollection.Masters)
     Console.WriteLine($"  {master.Master.FileName}");
 }
 ```
+## Via Mod Object
+```cs
+using ISkyrimModDisposableGetter mod = SkyrimMod.CreateFromBinaryOverlay(pathToMod, SkyrimRelease.SkyrimSE);
+Console.WriteLine($"The mod {mod.ModKey} has masters:");
+foreach (var master in mod.ModHeader.MasterReferences)
+{
+    Console.WriteLine($"  {master.Master.FileName}");
+}
+```
 
 # Convert FormKey to FormID
-## From Master Collection
+## Via MasterReferenceCollection
 ```cs
 FormKey formKey = ...;
 IMasterReferenceCollection masterCollection = ...;
