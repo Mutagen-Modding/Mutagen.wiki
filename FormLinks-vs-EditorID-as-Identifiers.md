@@ -54,7 +54,7 @@ IFormLinkGetter<IArmorGetter> myFormLink = Skyrim.Armor.ArmorImperialCuriass;
 
 # EditorID Downsides
 As far as code is concerned, it is much more preferable to deal with FormLinks.  Here are some reasons EditorIDs can cause some problems.
-## Overriding Mods Can Cause Problems
+## Overriding Mods Can Ruin Lookups
 Let's say you're looking for the Armor in question `ArmorImperialCuirass`.  You can look it up by EditorID:
 ```cs
 // Looking up to find a winning Armor override with EditorID 
