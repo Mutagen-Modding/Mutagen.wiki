@@ -6,16 +6,14 @@ For example, let's say you want to look up Skyrim's `ArmorImperialCuriass` `0136
 You can either do it via EditorID:
 ```cs
 string editorId = "ArmorImperialCuriass";
-if (myLinkCache.TryResolve<IArmorGetter>(editorId, out var foundArmorRecord))
-{
-    // Use foundArmorRecord
-}
+var foundArmorRecord = myLinkCache.Resolve<IArmorGetter>(editorId);
 ```
 or by FormLink:
 ```cs
 IFormLinkGetter<IArmorGetter> link = FormKey.Factory("0136D5:Skyrim.esm");
 // Or use the FormKeys library to avoid typing the ID by hand
 link = Skyrim.Armor.ArmorImperialCuirass;
+var foundArmorRecord = link.Resolve(myLinkCache);
 ```
 
 Similarly, you can store containers of identifiers via EditorID:
