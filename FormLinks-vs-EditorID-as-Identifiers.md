@@ -5,14 +5,18 @@ For example, let's say you want to look up Skyrim's `ArmorImperialCuriass` `0136
 
 You can either do it via EditorID:
 ```cs
+// EditorIDs are strings
 string editorId = "ArmorImperialCuriass";
+// Look up via EditorID in the cache
 var foundArmorRecord = myLinkCache.Resolve<IArmorGetter>(editorId);
 ```
 or by FormLink:
 ```cs
+// FormLinks contain type and a FormID
 IFormLinkGetter<IArmorGetter> link = FormKey.Factory("0136D5:Skyrim.esm");
-// Or use the FormKeys library to avoid typing the ID by hand
+// Can alternatively use the FormKeys library to avoid typing the ID by hand
 link = Skyrim.Armor.ArmorImperialCuirass;
+// Look up the FormLink against the cache
 var foundArmorRecord = link.Resolve(myLinkCache);
 ```
 
