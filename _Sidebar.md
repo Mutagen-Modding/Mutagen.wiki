@@ -75,7 +75,7 @@
   * [[Getters Everywhere?]]
   * [[FormLinks vs FormID/FormKey as Identifiers]]
   * [[FormLinks vs EditorID as Identifiers]]
-  * [[FormLinks By EditorID Tools]]
+  * [[Reference FormLinks By EditorID]]
   * [[LinkCache Resolution Type Choice]]
   * [[Lists vs HashSet]]
   * [[Enumerable Laziness]]
