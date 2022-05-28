@@ -68,3 +68,22 @@ FormID formID = masterCollection.GetFormID(formKey);
 ```
 
 [Read About FormKeys](https://github.com/Mutagen-Modding/Mutagen/wiki/ModKey%2C-FormKey%2C-FormLink#formkey)
+
+# Iterate Winning Overrides
+```cs
+// Load order is typically retrieved via Synthesis state or Environment systems
+foreach (var keywordGetter in loadOrder.PriorityOrder.Keywords().WinningOverrides())
+{
+   // Process each keyword record's winning override
+}
+```
+
+# Iterate Records' Original Definitions
+```cs
+// By swapping PriorityOrder with ListedOrder, the loop will now iterate over the original definitions of each record
+// Essentially it is viewing the load order backwards, and viewing the original mods as the winning overrides
+foreach (var keywordGetter in loadOrder.ListedOrder.Keywords().WinningOverrides())
+{
+   // Process each keyword record's original definition
+}
+```
