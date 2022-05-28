@@ -19,12 +19,12 @@ link = Skyrim.Armor.ArmorImperialCuirass;
 ```
 
 Similarly, you can store containers of identifiers via EditorID:
-```
+```cs
 var armors = new HashSet<string>();
 armors.Add("ArmorImperialCuriass");
 ```
 or by FormLink:
-```
+```cs
 var armors = new HashSet<IFormLinkGetter<IArmorGetter>>();
 armors.Add(Skyrim.Armor.ArmorImperialCuirass);
 ```
@@ -56,7 +56,7 @@ myEditorIdSet.Add("ArmorImperialCuirass");
 myEditorIdSet.Contains(potentialMatchingArmorRecord.EditorID);
 ```
 
-Both of these operations are fragile.  You're looking up a record by its EditorID, which is a field that mods override and change.  It's not often recommended for mods to do so, but they do it.   So if ModA.esp decided to change `ArmorImperialCuriass` to `ImperialCuriass`, for whatever reason, then your check will fail to find the record.
+Both of these operations are fragile.  You're looking up a record by its EditorID, which is a field that mods are able to override and change.  It's not often recommended for mods to do so, but they do it.  So if ModA.esp decided to change `ArmorImperialCuriass` to `ImperialCuriass`, for whatever reason, then your check will fail to find the record.
 
 EditorID is mutable and inconsistent.  In contrast, a FormLink/FormKey/FormID is a constant immutable aspect of a record, and so lookups via FormLink will never fail, no matter what mods change what values:
 ```cs
@@ -67,7 +67,7 @@ myFormLinkSet.Add(Skyrim.Armor.ArmorImperialCuirass);
 // Checking to see if a given record is within the set, by FormID
 myFormLinkSet.Contains(potentialMatchingArmorRecord);
 ```
-These will more consistently connect with the record you're looking for.
+These will consistently connect with the record you're looking for no matter what mods have done to them.
 
 # Type Info Is Lost, Potentially Losing Speed
 Mutagen gets a lot of its speed by short circuiting work that is unnecessary.  One of the ways it does this is by making use of the Type of record involved.  For example, if you tell the LinkCache it is an Armor you're looking for, then it can skip parsing 99% of `Skyrim.esm`.
@@ -104,6 +104,15 @@ This is more applicable for set building.  If you're compiling a `HashSet<string
 FormIDs are fundamental required data for a record to exist, and so are ensured to always be viable.
 
 # Specialized UI Input Systems
+The Mutagen ecosystem comes with specialized UI record pickers:
+
+![FormKey Picker](https://i.imgur.com/gtlg5Md.gif)
+
+These allow users to search for records easily, and when a record is chosen, the FormLink in question is passed to the code.
+
+The system is not currently set up to bind to EditorIDs in the code backend.  As such, you'd likely have to instead use a list of raw strings.
+
+Theoretically the work could be done to expose it in a similar UI, but it has not been done because EditorIDs are generally less preferable to use for all the other reasons mentioned.
 
 # Typos
 ## For You
@@ -126,5 +135,3 @@ As a bonus, the IDE intellisense can suggest EditorIDs for you and autocomplete:
 
 ## And Your Users
 Users will also have to deal with typos.  With EditorID based input, you're typically going to be exposing these via a list of strings on a UI or in a json file.  As they type in their desired records, they will be very vulnerable to making typos.  It's highly likely they don't realize and might complain to you the developer that your program is broken.  
-
-FormLinks, on the other hand, utilize specialized record pickers
