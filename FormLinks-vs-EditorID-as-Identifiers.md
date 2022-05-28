@@ -31,17 +31,23 @@ armors.Add(Skyrim.Armor.ArmorImperialCuirass);
 
 What are the reasons for choosing one over the other?  **Generally FormLinks are the recommended route.**  This article will go over the differences and reasons why.
 
-# FormLink Mapping
-Before we get into the pros and cons, it's important to cover a concept called FormLink mapping.  This is a system where you can generate helpful mappings so that you can reference and use FormLinks by their EditorID name.
+# Readability and FormLink Mapping
+## EditorIDs are More Readable
+We're going to start out with the one upside that EditorIDs have: readability.
 
-This allows for the best of both worlds, where the code is human readable in the code by writing EditorIDs while still using FormLinks under the hood for all the upsides that will be covered.
+`ArmorImperialCuriass` is much more human readable and understandable compared to `0136D5:Skyrim.esm`.
+
+Generally, this is the reason people initially gravitate towards EditorIDs, as lots of other tooling uses EditorIDs as they are more human friendly.  But that's where the pros end.  As far as code is concerned, EditorIDs are worse across the board.
+
+## FormLink Mapping Brings Readability to FormLink-Based Systems
+[This is a system](https://github.com/Mutagen-Modding/Mutagen/wiki/Reference-FormLinks-By-EditorID) where you can generate helpful mappings so that you can reference and use FormLinks by their EditorID name.
+
+This allows for the best of both worlds, where the code is human readable by writing EditorIDs, while still using FormLinks under the hood for the code to use.
 
 ```cs
 // Left hand side is a FormLink, but right hand side is written and readable like an EditorID
 IFormLinkGetter<IArmorGetter> myFormLink = Skyrim.Armor.ArmorImperialCuriass;
 ```
-
-You can read more about the details of these [here](https://github.com/Mutagen-Modding/Mutagen/wiki/Reference-FormLinks-By-EditorID).
 
 # Overriding Mods Can Cause Problems
 Let's say you're looking for the Armor in question `ArmorImperialCuirass`.  You can look it up by EditorID:
