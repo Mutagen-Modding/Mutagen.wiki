@@ -73,8 +73,8 @@
   <summary>Best Practices and Optimizations</summary>
 
   * [[Getters Everywhere?]]
-  * [[FormLinks vs FormID/FormKey as Identifiers]]
   * [[FormLinks vs EditorID as Identifiers]]
+  * [[FormLinks vs FormID/FormKey as Identifiers]]
   * [[Reference FormLinks By EditorID]]
   * [[LinkCache Resolution Type Choice]]
   * [[Lists vs HashSet]]
