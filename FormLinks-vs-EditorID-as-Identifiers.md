@@ -126,7 +126,7 @@ The system is not currently set up to bind to EditorIDs in the code backend.  As
 Theoretically the work could be done to expose it in a similar UI, but it has not been done because EditorIDs are generally less preferable to use for all the other reasons mentioned.
 
 ## Typos
-### For You
+### You Can Make Typos
 EditorIDs are just raw strings, and so are vulnerable to typos:
 ```cs
 // Will never resolve, as we've misspelled Imperial
@@ -135,16 +135,13 @@ var foundArmorRecord = linkCache.Resolve<IArmorGetter>("ArmorImprialCuirass");
 ```
 
 FormLinks would be vulnerable as well when typing in their ID, except when you're using the FormLink map systems:
-```cs
-// We have a typo, but this will lead to a compiler error that will immediately alert you:
-var foundArmorRecord = Skyrim.Armor.ArmorImprialCuirass.Resolve(linkCache);
-```
+![](https://i.imgur.com/054RXKp.png)
 
 As a bonus, the IDE intellisense can suggest EditorIDs for you and autocomplete:
 
 ![](https://i.imgur.com/fH7YSEa.gif)
 
-### And Your Users
+### Your Users Can Make Typos
 Users will also have to deal with typos.  With EditorID based input, you're typically going to be exposing these via a list of strings on a UI or in a json file.  As they type in their desired records, they will be very vulnerable to making typos.  It's highly likely they don't realize and might complain to you the developer that your program is broken.  
 
 # String Comparisons Are Slower than Int Comparisons
