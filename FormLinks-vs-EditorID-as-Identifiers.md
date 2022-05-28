@@ -135,3 +135,6 @@ As a bonus, the IDE intellisense can suggest EditorIDs for you and autocomplete:
 
 ## And Your Users
 Users will also have to deal with typos.  With EditorID based input, you're typically going to be exposing these via a list of strings on a UI or in a json file.  As they type in their desired records, they will be very vulnerable to making typos.  It's highly likely they don't realize and might complain to you the developer that your program is broken.  
+
+# String Comparisons Are Slower than Int Comparisons
+I put this last, as it's a factor, but is minor compared to the other issues.  Comparing a long string of an EditorID like "ArmorImprialCuirass" is slower than comparing FormLinks which use integers for comparison.   As such, there will be a slight speed penalty.  Nothing to worry about too much, but just another small negative to add to the pile.
