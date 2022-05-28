@@ -42,7 +42,7 @@ Generally, this is the reason people initially gravitate towards EditorIDs, as l
 ## FormLink Mapping Brings Readability to FormLink-Based Systems
 [This is a system](https://github.com/Mutagen-Modding/Mutagen/wiki/Reference-FormLinks-By-EditorID) where you can generate helpful mappings so that you can reference and use FormLinks by their EditorID name.
 
-This allows for the best of both worlds, where the code is human readable by writing EditorIDs, while still using FormLinks under the hood for the code to use.
+This allows for the best of both worlds, where the code is human readable by writing EditorIDs, while still using FormLinks under the hood for the code to use.  These systems mostly nullify the readability problem that FormKeys have.
 
 ```cs
 // Left hand side is a FormLink, but right hand side is written and readable like an EditorID
