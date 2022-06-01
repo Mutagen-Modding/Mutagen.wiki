@@ -41,6 +41,8 @@ if (myLoadOrder.TryGetValue("MyMod.esp", out var mod))
 }
 ```
 
+[Read About Mod Retrieval](https://github.com/Mutagen-Modding/Mutagen/wiki/Load-Order#accessing-specific-listings)
+
 # Construct a ModKey
 ```cs
 var modKey = ModKey.FromFileName("Skyrim.esm");
