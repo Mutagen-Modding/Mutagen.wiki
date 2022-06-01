@@ -29,6 +29,18 @@ foreach (var listing in state.LoadOrder.ListedOrder)
 
 [Read About Environments](https://github.com/Mutagen-Modding/Mutagen/wiki/Environment)
 
+# Retrieve a Mod From a Load Order
+```
+var mod = myLoadOrder["MyMod.esp"];
+```
+or TryGet alternative
+```
+if (myLoadOrder.TryGetValue("MyMod.esp", out var mod))
+{
+    // ..
+}
+```
+
 # Construct a ModKey
 ```cs
 var modKey = ModKey.FromFileName("Skyrim.esm");
