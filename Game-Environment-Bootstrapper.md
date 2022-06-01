@@ -22,3 +22,6 @@ foreach (var weapon in env.LoadOrder.PriorityOrder.Weapon().WinningOverrides())
     }
 }
 ```
+
+# Advanced Usage
+The above example just shows the basic one line environment definition to get the typical environment.  If you have custom requirements or want to mix in output mods, etc, be sure to check out the [Environment Construction](https://github.com/Mutagen-Modding/Mutagen/wiki/Environment-Construction) documentation.
