@@ -30,11 +30,11 @@ foreach (var listing in state.LoadOrder.ListedOrder)
 [Read About Environments](https://github.com/Mutagen-Modding/Mutagen/wiki/Environment)
 
 # Retrieve a Mod From a Load Order
-```
+```cs
 var mod = myLoadOrder["MyMod.esp"];
 ```
 or TryGet alternative
-```
+```cs
 if (myLoadOrder.TryGetValue("MyMod.esp", out var mod))
 {
     // ..
