@@ -40,11 +40,23 @@ using var env = GameEnvironment.Typical.Builder<ISkyrimMod, ISkyrimModGetter>(Ga
 ```
 It uses a fluent API that lets you mix in the modifications you want to make to the environment as it's being built.  In this case the environment given to you will not include any mods that contain "SkipMe", will target a custom data folder specified, and will contain the `outgoing` mod at the end of its LinkCache.
 
-### TransformLoadOrder
-This gives you an Enumerable of mods, and lets you filter some out, or mix some in at your discretion.  You can list multiple `TransformLoadOrder` calls in your builder chain, and the order matters.
+### Transform Load Order
+This gives you an Enumerable of mods, and lets you filter some out, or mix some in at your discretion.
+#### TransformLoadOrderListings
+This call gives you the listings as they appear in the load order files, before the mod objects get created.  Ideally any trimming is done here, rather than after the mods have been created.
+
+Order between multiple `TransformLoadOrderListings` is respected.
+
+#### TransformModListings
+This call gives you the listings after they have been transformed by any `TransformLoadOrderListings` calls, and after mod objects have been created for each listing.  As such, this call can interact with the mod objects as part of its transform logic.
+
+Order between multiple `TransformModListings` is respected, but will always come after any `TransformLoadOrderListings` calls.
 
 ### WithOutputMod
 This lets you mix in a mod that you plan on exporting content with.  It will be added to the end of the LinkCache as a mutable mod that is safe to change.   You can put multiple `WithOutputMod` calls in your builder chain, and the order they appear will determine how they're placed on the Load Order and which ends up being the winning override.
 
 ### WithTargetDataFolder
 Allows you to customize what game folder the environment will be constructed against.  Useful when dealing with [ad-hoc installations](https://github.com/Mutagen-Modding/Mutagen/wiki/Game-Locations#adhoc-installations).
+
+### WithLoadOrder
+This is a `TransformLoadOrderListings` style call that simply discards any existing load order and injects an explicitly provided one.  Will respect the ordering alongside other `TransformLoadOrderListings` phase calls.
