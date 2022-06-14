@@ -119,7 +119,7 @@ if (target.FormKey.Equals(npc.Race))
 INpcGetter npc = ...;
 var targetFormLink = FormKey
    .Factory("013745:Skyrim.esm") // Khajiit Race
-   .AsLink<IRaceGetter>(); // For more type safety
+   .AsLink<IRaceGetter>(); // Convert to a FormLink for more type safety
 if (target.Equals(npc.Race))
 {
 }
