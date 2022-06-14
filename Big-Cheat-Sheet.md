@@ -101,3 +101,38 @@ foreach (var keywordGetter in loadOrder.ListedOrder.Keywords().WinningOverrides(
    // Process each keyword record's original definition
 }
 ```
+
+# Check If A FormLink Points to a Specific Record
+## By FormKey
+```cs
+INpcGetter npc = ...;
+var target = FormKey.Factory("013745:Skyrim.esm"); // Khajiit Race
+if (target.FormKey.Equals(npc.Race))
+{
+}
+```
+
+[Read About FormKeys](https://github.com/Mutagen-Modding/Mutagen/wiki/ModKey%2C-FormKey%2C-FormLink#formkey)
+
+## By FormLink
+```cs
+INpcGetter npc = ...;
+var targetFormLink = FormKey
+   .Factory("013745:Skyrim.esm") // Khajiit Race
+   .AsLink<IRaceGetter>(); // For more type safety
+if (target.Equals(npc.Race))
+{
+}
+```
+
+[Read About FormLinks](https://github.com/Mutagen-Modding/Mutagen/wiki/ModKey%2C-FormKey%2C-FormLink#formlink)
+
+## Using FormKey Mapping Library
+```cs
+INpcGetter npc = ...;
+if (Skyrim.Race.KhajiitRace.Equals(npc.Race))
+{
+}
+```
+
+[Read About FormLink Mapping](https://github.com/Mutagen-Modding/Mutagen.Bethesda.FormKeys)
