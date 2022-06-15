@@ -83,6 +83,15 @@ FormID formID = masterCollection.GetFormID(formKey);
 
 [Read About FormKeys](https://github.com/Mutagen-Modding/Mutagen/wiki/ModKey%2C-FormKey%2C-FormLink#formkey)
 
+# Convert FormKey to FormLink
+```cs
+FormKey formKey = ...;
+// NOTE: Typically want to use the "getter" interfaces for FormLinks
+var npcLink = formKey.ToLink<INpcGetter>();
+```
+
+[Read About FormKeys](https://github.com/Mutagen-Modding/Mutagen/wiki/ModKey%2C-FormKey%2C-FormLink#formkey)
+
 # Iterate Winning Overrides
 ```cs
 // Load order is typically retrieved via Synthesis state or Environment systems
