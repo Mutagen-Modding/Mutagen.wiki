@@ -31,8 +31,10 @@ INpcSetter override = myMod.Npcs.GetOrAddAsOverride(sourceNpc);
 override.Name = "My New Name";
 ```
 
+NOTE:  With this pattern, it is preferable to call `GetOrAddAsOverride` as late as possible, after all filtering has been done and you know you want to override and modify the record.  This avoids adding records to your mod that have no changes.
+
 ## Deep Copy Then Insert
-You can also get a bit more hands on and directly make a copy of the original record and add it yourself.  This is essentially what GetOrAddAsOverride is doing for you if the record doesn't already exist.
+This pattern is an alternative to `GetOrAddAsOverride`.  It is sometimes preferable if it's hard to delay the `GetOrAddAsOverride` call, and you want more control over when a record actually gets added to the outgoing mod.
 
 ```csharp
 INpcGetter sourceNpc = ...;
@@ -45,7 +47,8 @@ npcCopy.Name = "My New Name";
 // a new mod that will be loaded after it
 outputMod.Npcs.Add(npcCopy);
 ```
-This strategy works well if you might change your mind and not add the copied record to the outgoing mod.
+
+This strategy works well if you might change your mind and not add the copied record to the outgoing mod.  It lets you get a mutable version of the record without adding it to your outgoing mod until you are certain you want to include it.
 
 ## Nested Records
 Some records like Placed Objects and Cells are often nested underneath other records.  This makes it harder to follow the above patterns.  For these you will want to make use of the [[ModContexts]] concepts.
