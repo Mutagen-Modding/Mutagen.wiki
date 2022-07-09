@@ -1,5 +1,5 @@
 # Complication
-FormLinks are FormKeys with typing information mixed in as to which record type they should associate with.  As such, they require you specify the typing you want to target.  Assuming you wanted to target Npcs, there are still a few options:
+`FormLinks` are `FormKeys` with typing information mixed in as to which record type they should associate with.  As such, they require you specify the typing you want to target.  Assuming you wanted to target Npcs, there are still a few options:
 - `Npc` -> The direct class
 - `INpc` -> The setter interface
 - `INpcGetter` -> The readonly interface
