@@ -20,7 +20,7 @@ The above still has the generic targeting the getter interface `INpcGetter`, whi
 Consider a [LinkCache resolve](https://github.com/Mutagen-Modding/Mutagen/wiki/Record-Lookup).  A FormLink and a LinkCache are combined to look up a record with a specific FormKey and Type.  
 
 Using a non-getter interface is less ideal, because it limits the scope that the LinkCache can match against.  This might result in a failure to match where it might find the Npc with the target FormKey, but not be able to satisfy the more restrictive type.
-```
+```cs
 IFormLinkGetter<INpc> myTargetNpc = ...;
 if (myTargetNpc.TryResolve(myLinkCache, out var npc))
 {
@@ -30,7 +30,7 @@ if (myTargetNpc.TryResolve(myLinkCache, out var npc))
 The `TryResolve` call wants to return an `INpc` type to you.  But if all it can find is a readonly `INpcGetter` [Binary Overlay](https://github.com/Mutagen-Modding/Mutagen/wiki/Binary-Overlay), it cannot pretend that it's a settable `INpc` interface, and so fails to match.  This is the result of you asking the system to find an Npc that is settable, when the ones that exist are only getters.
 
 You can solve this issue by modifying the TryResolve scope:
-```
+```cs
 IFormLinkGetter<INpc> myTargetNpc = ...;
 if (myTargetNpc.TryResolve<INpcGetter>(myLinkCache, out var npc))
 {
