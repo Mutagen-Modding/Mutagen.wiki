@@ -11,14 +11,14 @@ The best practice is to have your code interact with Getter interfaces as much a
 
 A typical example:
 ```cs
-foreach (var npcGetter in env.LoadOrder.PriorityOrder.Npc().WinningOverrides())
+foreach (INpcGetter npcGetter in env.LoadOrder.PriorityOrder.Npc().WinningOverrides())
 {
     // Do all your filters on the getter version
     if (npcGetter.Configuration.Level < 5) continue;
 
     // Found an Npc we want to modify.
     // Add to the outgoing mod and get a settable version as late as possible
-    var npc = myPatchMod.Npcs.GetOrAddAsOverride(npcGetter);
+    INpc npc = myPatchMod.Npcs.GetOrAddAsOverride(npcGetter);
     npc.Level = 5;  
 }
 ```
