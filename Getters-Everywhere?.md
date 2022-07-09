@@ -52,7 +52,7 @@ The above logic has some unexpected and probably undesirable side effects.  We n
 
 Skyrim.esm should not be so easily modified.  We wanted to modify Orthorn as it was defined in our outgoing patch.  Skyrim.esm should be more or less immutable.
 
-### Intentional Decisions to Become Mutable Increases Clarity and Reduces Bugs
+### Initially Immutable Environment Requires Clearer Intentions
 Take the same situation, but in the actual ecosystem that provides getter interfaces by default:
 ```cs
 // Retrieve an Npc from Skyrim.esm
