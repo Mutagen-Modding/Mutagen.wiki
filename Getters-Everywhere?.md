@@ -69,4 +69,5 @@ orthornSetter.Speed *= 2;
 
 This is better in a few ways:
 - As part of the modification process, we have to indicate which mod is going to "house" those modifications
-- The original Skyrim.esm definition is left intact.  In fact, it cannot possibly be modified as the entire mod object is readonly.
+- The record we are modifying only exists in our outgoing patch
+- The original Skyrim.esm definition is left intact.  In fact, it cannot possibly be modified as the entire mod object is readonly fundamentally.
