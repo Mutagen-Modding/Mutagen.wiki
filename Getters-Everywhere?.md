@@ -29,7 +29,7 @@ A lot of Mutagen's speed comes from short circuiting unnecessary work.  A big wa
 
 As soon as you want to modify something, you have to first convert it to a settable version of the record.  This means creating a more "normal" settable `Npc` class, and reading ALL the data within that record to fill out each field one by one.  This is often a waste of time.
 
-Take a look at our original example, if the Npc in question has a Level higher than 5 all that work and time of reading the other fields is wasted.  Once we find out the level is higher than 5, we no longer care about it anymore, and would prefer to have not parsed any of the other data.  This is just one small example where it is preferable to remain in the fast readonly mode as long as possible.
+Take a look at our original example, if the Npc in question has a Level higher than 5 all that work and time of reading the other fields is wasted.  Once we find out the level is higher than 5, we no longer care about it anymore, and would prefer to have not parsed any of the other data.  This is just one small example where it is preferable to remain in the parse-on-demand readonly mode as long as possible.
 
 ## Adds Clearer Intention to Modifications
 ### A Fully Mutable Ecosystem Has Easy Pitfalls
