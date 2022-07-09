@@ -11,6 +11,7 @@ The best practice is to have your code interact with Getter interfaces as much a
 
 A typical example:
 ```cs
+// Not using `var`, just for clarity in this example
 foreach (INpcGetter npcGetter in env.LoadOrder.PriorityOrder.Npc().WinningOverrides())
 {
     // Do all your filters on the getter version
