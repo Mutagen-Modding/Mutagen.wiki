@@ -73,6 +73,7 @@
   <summary>Best Practices and Optimizations</summary>
 
   * [[Getters Everywhere?]]
+  * [[FormLinks Always Target Getter Interfaces]]
   * [[FormLinks vs EditorID as Identifiers]]
   * [[FormLinks vs FormID/FormKey as Identifiers]]
   * [[Reference FormLinks By EditorID]]
