@@ -34,7 +34,7 @@ Take a look at our original example, if the Npc in question has a Level higher t
 
 ## Adds Clearer Intention to Modifications
 ### A Fully Mutable Ecosystem Has Easy Pitfalls
-Let's pretend for a moment that all records were mutable within the entire ecosystem.  This can lead to some confusion and bugs.
+Let's pretend for a moment that all records were mutable within the entire ecosystem.  This can easily lead to some very subtle bug prone situations.
 
 ```cs
 // Retrieve an Npc from Skyrim.esm
