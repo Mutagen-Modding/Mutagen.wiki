@@ -27,7 +27,7 @@ if (myTargetNpc.TryResolve(myLinkCache, out var npc))
    // Found a INpc!
 }
 ```
-The `TryResolve` call wants to return an `INpc` type to you.  But if all it can find is a readonly `INpcGetter` [Binary Overlay](https://github.com/Mutagen-Modding/Mutagen/wiki/Binary-Overlay), it cannot pretend that it's a settable `INpc` interface, and so fails to match.  This is the result of you asking the system to find an Npc that is settable, when the ones that exist are only getters.
+The `TryResolve` call wants to return an `INpc` type to you.  But if all it can find is a [readonly `INpcGetter`](https://github.com/Mutagen-Modding/Mutagen/wiki/Getters-Everywhere%3F), it cannot pretend that it's a settable `INpc` interface, and so fails to match.  This is the result of you asking the system to find an Npc that is settable, when the ones that exist are only getters.
 
 You can solve this issue by modifying the TryResolve scope:
 ```cs
