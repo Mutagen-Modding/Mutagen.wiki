@@ -92,6 +92,19 @@ var npcLink = formKey.ToLink<INpcGetter>();
 
 [Read About FormKeys](https://github.com/Mutagen-Modding/Mutagen/wiki/ModKey%2C-FormKey%2C-FormLink#formkey)
 
+# Convert MajorRecord to FormLink
+```cs
+INpcGetter npcGetter = ...;
+var npcLink = npcGetter.ToLink();
+
+// If the source major record type is not a getter interface
+// it is recommended to take extra steps to keep the link targeting the getter interface
+INpc npcSetter = ...;
+var npcLink2 = npcSetter.ToLink<INpcGetter>();
+// or
+IFormLinkGetter<INpcGetter> npcLink3 = npcSetter.ToLink();
+```
+
 # Iterate Winning Overrides
 ```cs
 // Load order is typically retrieved via Synthesis state or Environment systems
