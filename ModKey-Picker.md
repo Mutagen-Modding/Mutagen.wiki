@@ -47,7 +47,7 @@ public class MyViewModel : ViewModel
         env.DisposeWith(this);
 
         // Set the ViewModel's available mods to the LoadOrder given by the environment
-        MyAvailableMods = env.LinkCache;
+        MyAvailableMods = env.LoadOrder;
 
         // User can now set the ModKey member, and the viewmodel can see the results
     }
