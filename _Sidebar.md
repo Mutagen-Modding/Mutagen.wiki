@@ -28,7 +28,6 @@
   * [[Environment Construction]]
   * [[Game Locations]]
 </details>
-[[Game Environment Bootstrapper]]
 
 <details open>
   <summary>[[LinkCache]]</summary>
