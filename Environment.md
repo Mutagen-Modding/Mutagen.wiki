@@ -27,7 +27,7 @@ The environment object that is given to you has lots of useful contextual items:
 - Load order file path (Plugins.txt)
 - Creation Club load order file path (Skyrim.ccc)
 
-# Target Game Installation
+# Advanced Usage
 The above example just shows the basic one line environment definition to get the typical environment.  Mutagen by default will construct Game Environments relative the game installation registered by Steam, as [described here](https://github.com/Mutagen-Modding/Mutagen/wiki/Game-Locations#sources). 
 
 If you have custom requirements or want to mix in output mods, etc, be sure to check out the [Environment Construction](https://github.com/Mutagen-Modding/Mutagen/wiki/Environment-Construction) documentation.
