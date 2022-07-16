@@ -1,10 +1,12 @@
-Mutagen has environment bootstrapping API to get situated and coding relative to a game fairly easily.
+When writing a program that is going to interact with Bethesda mods, there are several things you typically want to interact with.  Mutagen comes with a convenience bootstrapper object that constructs them all for a typical installation and exposes them all in one place:
 
 # Typical Single Game Usage
 ```cs
 using (var env = GameEnvironment.Typical.Skyrim(SkyrimRelease.SkyrimSE))
 {
-    // Can access its load order, link cache, or other contextual information from `env`
+    // Now we can get straight to work
+    Console.WriteLine($"Data folder was found to be at: {env.DataFolderPath}");
+    Console.WriteLine($"Load Order has {env.LoadOrder.Count} mods");
     
     // Let's print the load order as an example
     Console.WriteLine($"Load Order:");
@@ -26,11 +28,9 @@ The environment object that is given to you has lots of useful contextual items:
 - Creation Club load order file path (Skyrim.ccc)
 
 # Target Game Installation
-Not everyone has just one installation of their game.  With tools such as [Wabbajack](https://github.com/wabbajack-tools/wabbajack), users might have dozens of game folders scattered around their system.
+The above example just shows the basic one line environment definition to get the typical environment.  Mutagen by default will construct Game Environments relative the game installation registered by Steam, as [described here](https://github.com/Mutagen-Modding/Mutagen/wiki/Game-Locations#sources). 
 
-Mutagen by default will construct Game Environments relative the game installation registered by Steam, as [described here](https://github.com/Mutagen-Modding/Mutagen/wiki/Game-Locations#sources).
-
-If you intend for your tool to target other ad-hoc game folders, you will need to have some way for the user to provide which game folder they wish to target, and then must use the [Game Environment Builder](https://github.com/Mutagen-Modding/Mutagen/wiki/Environment-Construction#game-environment-builder) to specify the exact data folder you wish to target.
+If you have custom requirements or want to mix in output mods, etc, be sure to check out the [Environment Construction](https://github.com/Mutagen-Modding/Mutagen/wiki/Environment-Construction) documentation.
 
 # Synthesis Usage
 If you're coding within a [Synthesis Patcher](https://github.com/Mutagen-Modding/Synthesis), you should not make your own environment as described here.  Synthesis provides its own environment-like object to you in its Run function.
