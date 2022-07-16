@@ -31,3 +31,6 @@ Not everyone has just one installation of their game.  With tools such as [Wabba
 Mutagen by default will construct Game Environments relative the game installation registered by Steam, as [described here](https://github.com/Mutagen-Modding/Mutagen/wiki/Game-Locations#sources).
 
 If you intend for your tool to target other ad-hoc game folders, you will need to have some way for the user to provide which game folder they wish to target, and then must use the [Game Environment Builder](https://github.com/Mutagen-Modding/Mutagen/wiki/Environment-Construction#game-environment-builder) to specify the exact data folder you wish to target.
+
+# Synthesis Usage
+If you're coding within a [Synthesis Patcher](https://github.com/Mutagen-Modding/Synthesis), you do not need to make your own environment.  Synthesis provides its own environment-like object to you in its Run function.
