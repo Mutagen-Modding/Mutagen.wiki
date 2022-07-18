@@ -8,7 +8,7 @@ public class MyDto
 {
     public FormKey MyFormKey { get; set; }
     public IFormLinkGetter<IArmorGetter> MyArmorLink { get; set; } = FormLink<IArmorGetter>.Null;
-    public IFormLinkIdentifier MyAmbiguousLink { get; set; } = FormLink<IMajorRecordGetter>.Null;
+    public IFormLinkIdentifier MyRuntimeLink { get; set; } = FormLink<IMajorRecordGetter>.Null;
     public ModKey MyModKey { get; set; }
 }
 
@@ -22,7 +22,7 @@ var someDto = new MyDto()
 {
     MyFormKey = FormKey.Factory("123456:MyMod.esp"),
     MyArmorLink = FormKey.Factory("000123:MyMod.esp").ToLink<IArmorGetter>(),
-    MyAmbiguousLink = new FormLinkInformation(FormKey.Factory("000456:MyMod.esp"), typeof(IWeaponGetter)),
+    MyRuntimeLink = new FormLinkInformation(FormKey.Factory("000456:MyMod.esp"), typeof(IWeaponGetter)),
     MyModKey = "MyMod.esp",
 };
 
@@ -34,7 +34,7 @@ Prints
 {
   "MyFormKey": "123456:MyMod.esp",
   "MyArmorLink": "000123:MyMod.esp",
-  "MyAmbiguousLink": "000456:MyMod.esp<Skyrim.Weapon>",
+  "MyRuntimeLink": "000456:MyMod.esp<Skyrim.Weapon>",
   "MyModKey ": "MyMod.esp"
 }
 ```
