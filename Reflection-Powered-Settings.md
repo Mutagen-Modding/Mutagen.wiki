@@ -124,7 +124,7 @@ Allows you to list explicitly the types that should be allowed in the picker.  I
 
 ```cs
 [FormLinkPickerCustomization(typeof(IArmorGetter), typeof(IWeaponGetter))]
-public IFormLinkGetter ArmorsAndWeapons { get; set; } = new FormLinkInformation(FormKey.Null, typeof(IMajorRecordGetter));
+public IFormLinkGetter ArmorsAndWeapons { get; set; } = FormLinkInformation.Null;
 ```
 
 # Allowed Field Types
