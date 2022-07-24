@@ -116,6 +116,8 @@ public class TestSettings
 
 Now `MyString` drives the display in the top navigation bar
 
+![](https://i.imgur.com/6M99PZG.gif)
+
 ## FormLinkPickerCustomization
 
 Allows you to list explicitly the types that should be allowed in the picker.  It loses generic type safety, so only preferable if there is not already a LinkInterface or AspectInterface that describes the several types you want to target.
@@ -124,8 +126,6 @@ Allows you to list explicitly the types that should be allowed in the picker.  I
 [FormLinkPickerCustomization(typeof(IArmorGetter), typeof(IWeaponGetter))]
 public IFormLinkGetter ArmorsAndWeapons { get; set; } = new FormLinkInformation(FormKey.Null, typeof(IMajorRecordGetter));
 ```
-
-![](https://i.imgur.com/6M99PZG.gif)
 
 # Allowed Field Types
 - `bool`
