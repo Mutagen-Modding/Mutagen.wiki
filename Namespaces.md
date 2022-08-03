@@ -43,6 +43,7 @@ This is by far the easiest usability, but of course comes with the downside of h
 To turn this on, you need to go into your `Visual Studio` options:
 
 `Visual Studio -> Top Bar -> Tools -> Options -> Text Editor -> C# -> Intellisense -> Show items from unimported namespaces`
+
 ![IntellisenseOption](https://user-images.githubusercontent.com/24981326/182715382-b0b3d125-3cd7-4169-9b23-88bde95dca55.png)
 
 `Rider` has this functionality on by default.
