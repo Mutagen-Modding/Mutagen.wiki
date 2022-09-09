@@ -21,7 +21,7 @@ Duplicating a record is the equivalent of creating a fresh record, and then copy
 ```csharp
 INpcGetter sourceNpc = ...;
 // Add a new record with a new FormKey to our mod, with the given record's data
-INpcSetter copy = myMod.Npcs.DuplicateInAsNewRecord(sourceNpc);
+var copy = myMod.Npcs.DuplicateInAsNewRecord(sourceNpc);
 // Modify the name of our new separate record
 copy.Name = "My Name";
 ```
@@ -34,7 +34,7 @@ The quick any easy way to override a record is to utilize a Group.GetOrAddAsOver
 ```csharp
 INpcGetter sourceNpc = ...;
 // Retrieve or copy-and-add the record to our mod
-INpcSetter override = myMod.Npcs.GetOrAddAsOverride(sourceNpc);
+var override = myMod.Npcs.GetOrAddAsOverride(sourceNpc);
 // Modify the name to be different inside myMod
 override.Name = "My New Name";
 ```
@@ -47,7 +47,7 @@ This pattern is an alternative to `GetOrAddAsOverride`.  It is sometimes prefera
 ```csharp
 INpcGetter sourceNpc = ...;
 // Make a new mutable object that is a copy of the record to override
-INpcSetter npcCopy = sourceNpc.DeepCopy();
+var npcCopy = sourceNpc.DeepCopy();
 // Modify the name
 npcCopy.Name = "My New Name";
 // Add the record to the mod we want to contain it
