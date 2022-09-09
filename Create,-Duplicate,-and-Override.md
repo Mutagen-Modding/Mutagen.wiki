@@ -18,6 +18,14 @@ The new record will have the next available `FormKey` from that mod based on the
 ## By Duplication
 Duplicating a record is the equivalent of creating a fresh record, and then copying in data to match a different record.  This can be done via [CopyIn](Copy-Functionality#deepcopyin) API, but there are some convenience methods for this as well
 
+```csharp
+INpcGetter sourceNpc = ...;
+// Retrieve or copy-and-add the record to our mod
+INpcSetter copy = myMod.Npcs.DuplicateInAsNewRecord(sourceNpc);
+// Modify the name of our new separate record
+copy.Name = "My Name";
+```
+
 # Overriding Records
 It is very common to want to modify a record that is from another mod.  This just entails making a copy of the original record and adding it to your output mod.  The fact that the FormKey doesn't originate from your output mod implicitly means that it's an override.
 
