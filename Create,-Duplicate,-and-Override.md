@@ -20,7 +20,7 @@ Duplicating a record is the equivalent of creating a fresh record, and then copy
 
 ```csharp
 INpcGetter sourceNpc = ...;
-// -and-add a new record with a new FormKey to our mod, with the given record's data
+// Add a new record with a new FormKey to our mod, with the given record's data
 INpcSetter copy = myMod.Npcs.DuplicateInAsNewRecord(sourceNpc);
 // Modify the name of our new separate record
 copy.Name = "My Name";
