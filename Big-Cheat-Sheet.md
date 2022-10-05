@@ -158,3 +158,20 @@ if (Skyrim.Race.KhajiitRace.Equals(npc.Race))
 ```
 
 [Read About FormLink Mapping](https://github.com/Mutagen-Modding/Mutagen.Bethesda.FormKeys)
+
+# Duplicate a Record
+_Copy an existing record with a new FormKey_
+```cs
+var dup = someRecord.Duplicate(newFormKey);
+```
+```cs
+// Assign the next available FormKey the mod has
+var dup = someMod.Npcs.DuplicateInAsNewRecord();
+// Assign a specific FormKey
+var dup2 = someMod.Npcs.DuplicateInAsNewRecord(newFormKey);
+// Hook into the FormID persistence system
+var dup3 = someMod.Npcs.DuplicateInAsNewRecord(someEditorId);
+```
+
+[Read more about duplication](https://github.com/Mutagen-Modding/Mutagen/wiki/Create%2C-Duplicate%2C-and-Override#by-duplication)
+[Read more about FormKey Persistence](https://github.com/Mutagen-Modding/Mutagen/wiki/FormKey-Allocation-and-Persistence)
