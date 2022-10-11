@@ -72,6 +72,26 @@ foreach (var master in mod.ModHeader.MasterReferences)
 }
 ```
 
+# Get Access to Record Data
+If you don't know what records you want to process, and just want to process everything the load order has, then this is typical:
+```
+foreach (var formList in loadOrder.PriorityOrder.FormList.WinningOverrides())
+{
+    // each form list that exists, do something
+}
+```
+If you know ahead of time the ones you want to look for and process, then it's more typical to do this:
+
+```
+var link = FormKey.Factory("123456:Skyrim.esm").AsLink<IFormListGetter>();
+
+if (link.TryResolve(state.LinkCache, out var foundRecord))
+{
+    // Found the specific record we were looking for
+}
+```
+Using the [FormKey Generator](https://github.com/Mutagen-Modding/Mutagen.Bethesda.FormKeys) project output is better than hand writing, in this case.
+
 # Convert FormKey to FormID
 ## Via MasterReferenceCollection
 ```cs
