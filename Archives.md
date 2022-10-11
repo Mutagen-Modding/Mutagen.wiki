@@ -31,3 +31,6 @@ if (reader.TryGetFolder("some/sub/folder", out var archiveFolder))
 ```
 
 Folders have similar API of looping contained files as an Archive Reader
+
+# Finding Applicable Archives
+(Todo)
