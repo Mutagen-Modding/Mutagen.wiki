@@ -20,6 +20,7 @@
   * [[Create, Duplicate, and Override]]
   * [[Abstract Subclassing]]
   * [[Printing]]
+  * [[Generic Newing or Importing Mods]]
 </details>
 
 <details open>
