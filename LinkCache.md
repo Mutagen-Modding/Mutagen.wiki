@@ -1,12 +1,25 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+## Table Of Contents
+
+- [Context](#context)
+- [Mutability](#mutability)
+  - [Immutable Link Caches](#immutable-link-caches)
+  - [Mutable Link Caches](#mutable-link-caches)
+- [Memory Usage](#memory-usage)
+  - [Identifier Only Caches](#identifier-only-caches)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 The LinkCache is the record lookup engine.  It powers a lot of functionality, such as:
 - Looking up records by [FormKey/FormLink](https://github.com/Mutagen-Modding/Mutagen/wiki/ModKey%2C-FormKey%2C-FormLink#resolves)
-- Finding the [Winning Override](Winning-Overrides) in a [Load Order](Load-Order)
-- [Iterating over all versions of a record](Previous-Override-Iteration) within a [Load Order](Load-Order)
+- Finding the [Winning Override](https://github.com/Mutagen-Modding/Mutagen/blob//docs//Winning-Overrides) in a [Load Order](https://github.com/Mutagen-Modding/Mutagen/blob//docs//Load-Order)
+- [Iterating over all versions of a record](https://github.com/Mutagen-Modding/Mutagen/blob//docs//Previous-Override-Iteration) within a [Load Order](https://github.com/Mutagen-Modding/Mutagen/blob//docs//Load-Order)
 
 # Context
 Every LinkCache is created from a context:
 - A single mod
-- A [Load Order](Load-Order)
+- A [Load Order](https://github.com/Mutagen-Modding/Mutagen/blob//docs//Load-Order)
 - Any arbitrary enumeration of mods
 
 ```cs
@@ -64,7 +77,7 @@ Mutable components of Link Caches do not cache records, and so will not use memo
 Since the LinkCache is just an object caching records relative to a context, you can easily release this memory by tossing your LinkCache away for the Garbage Collector to pick up once you're done with it, or want to make a new fresh cache.  (Perhaps a Clear() call will be added in the future, too)
 
 ## Identifier Only Caches
-In some situations like the [FormKey Picker](FormKey-Picker), we only care about the FormKey and EditorID of records.  Caching the entire record is a waste of memory.
+In some situations like the [FormKey Picker](https://github.com/Mutagen-Modding/Mutagen/blob//docs//FormKey-Picker), we only care about the FormKey and EditorID of records.  Caching the entire record is a waste of memory.
 
 ```cs
 var linkCache = myLoadOrder.ToImmutableLinkCache(LinkCachePreferences.OnlyIdentifiers());

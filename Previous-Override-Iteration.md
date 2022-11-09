@@ -1,4 +1,14 @@
-A lot of functionality like [Record Lookup](Record-Lookup) or [Winning Overrides](Winning-Overrides) deals with the "winning" version of a record, as in the record as it exists in the last Mod to override it on the Load Order.
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+## Table Of Contents
+
+- [ResolveAll](#resolveall)
+- [ResolveAllContexts](#resolveallcontexts)
+- [Lazy Enumeration](#lazy-enumeration)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
+A lot of functionality like [Record Lookup](https://github.com/Mutagen-Modding/Mutagen/blob//docs//Record-Lookup) or [Winning Overrides](https://github.com/Mutagen-Modding/Mutagen/blob//docs//Winning-Overrides) deals with the "winning" version of a record, as in the record as it exists in the last Mod to override it on the Load Order.
 
 LinkCache offers an easy way to dig deeper into the load order and access the non-winning versions of records from previous mods.
 
@@ -22,7 +32,7 @@ If you look at the above code snippet, it's not as useful as it could be.  It wi
 
 This is because `ResolveAll` enumerates over records directly, and records do not have knowledge of what mod contained them.  They know what mod defined the record in the first place (as that's part of its FormKey), but that might not be the mod that originated the record's state being interacted with.
 
-`ResolveAllContexts` is an alternative that returns [ModContext](ModContexts) objects instead, which have a lot more information/tooling about where a record came from.
+`ResolveAllContexts` is an alternative that returns [ModContext](https://github.com/Mutagen-Modding/Mutagen/blob//docs//ModContexts) objects instead, which have a lot more information/tooling about where a record came from.
 
 ```cs
 IFormLinkGetter<INpcGetter> npcLink = ...;
@@ -38,7 +48,7 @@ This will now print more interesting information, as we can now tell what mod ma
 However, you will notice that the call is much more complex, and requires you specify a lot more details.  You can read about why [here](https://github.com/Mutagen-Modding/Mutagen/wiki/ModContexts#complex-call-signature).
 
 # Lazy Enumeration
-This is discussed in more detail [here](Enumerable-Laziness), but it is important to only loop over what you need.  This allows the Link Cache to only parse as deep into the Load Order as it needs.
+This is discussed in more detail [here](https://github.com/Mutagen-Modding/Mutagen/blob//docs//Enumerable-Laziness), but it is important to only loop over what you need.  This allows the Link Cache to only parse as deep into the Load Order as it needs.
 
 ```cs
 // Break out of your loops if you're done

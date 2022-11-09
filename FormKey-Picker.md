@@ -1,3 +1,16 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+## Table Of Contents
+
+- [FormKey Picker](#formkey-picker)
+  - [View Side](#view-side)
+  - [ViewModel Side](#viewmodel-side)
+- [FormKey Multipicker](#formkey-multipicker)
+  - [View Side](#view-side-1)
+  - [ViewModel Side](#viewmodel-side-1)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 The FormKey Picker helps users select record(s) by typing in:
 - EditorIDs
 - FormKeys
@@ -7,7 +20,7 @@ The picker can reference a [[LinkCache]] to do lookups to help display and locat
 
 They can also be scoped to only allow or search for specific record types, if desired.
 
-Make sure you've added the [Required Resources](Adding-Required-Resources), or the controls will not have any display.
+Make sure you've added the [Required Resources](https://github.com/Mutagen-Modding/Mutagen/blob//docs//Adding-Required-Resources), or the controls will not have any display.
 
 The Mutagen [Test Display](https://github.com/Mutagen-Modding/Mutagen/tree/release/Mutagen.Bethesda.WPF.TestDisplay) app utilizes the FormKey pickers, and provides a good example of how to use them from within a WPF app.
 
