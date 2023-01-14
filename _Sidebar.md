@@ -23,7 +23,7 @@
   * [[Equality Checks]]
   * [[Translation Masks]]
   * [[Flags and Enums]]
-  * [[What-is-an-AssetLink]]
+  * [[AssetLink]]
   * [[Binary Format Complexity Abstraction]]
   * [[Create, Duplicate, and Override]]
   * [[Abstract Subclassing]]
